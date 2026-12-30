@@ -972,10 +972,6 @@ function renderHero(allBooks) {
       <span class="hero-card-meta">${esc(b.dynasty || '')}</span>
     </button>`).join('');
   return `<div class="shelf-hero has-archive" id="shelf-hero">
-    <figure class="archive-hero-media" aria-hidden="true">
-      <img src="./img/changming-archive-hall-v3.webp" alt="" width="1600" height="900" loading="eager" decoding="async">
-    </figure>
-    <div class="archive-hero-shade" aria-hidden="true"></div>
     <div class="archive-hero-copy">
       <div class="hero-tag">司南 · 古籍</div>
       <div class="hero-headline">选一本你想读的古籍</div>

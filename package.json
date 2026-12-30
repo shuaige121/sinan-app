@@ -1,7 +1,7 @@
 {
   "name": "sinan-app",
   "version": "1.0.0",
-  "description": "司南：古籍引用、指南针罗盘与十干人物叙事",
+  "description": "司南：古籍引用、指南针罗盘、黄历与八字结构",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"

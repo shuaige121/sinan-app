@@ -1,6 +1,6 @@
 # 司南
 
-司南是一个以古籍原文为依据的移动端研究与交互项目，包含指南针罗盘、典籍阁、八字结构展示与“常明城”十干人物创作。
+司南是一个以古籍原文为依据的移动端研究与交互项目，包含指南针罗盘、典籍阁与八字结构展示。“常明城”十干人物创作已于 2026-12-30 拆到 `changming/`，主站不再加载任何人物内容。
 
 产品不把“吉凶”当成简单的好坏判定；页面优先展示古籍出处、结构关系和可复核解释。
 
@@ -18,6 +18,7 @@
 
 - `www/`：Web/PWA 源码，也是 Capacitor 的 Web 入口。
 - `www/dian/`：典籍阁阅读器、数据与译注。
+- `changming/`：从主站拆出的常明城人物页（独立运行，不随 `www/` 部署）。
 - `assets/ten-archetypes/`：常明城人物、故事、PDF、设计源文件与过程资产。
 - `android/`、`ios/`：Capacitor 原生工程。
 
@@ -63,9 +64,9 @@ npx -y wrangler@latest pages deploy www \
 ```bash
 # 1. content-type 对不对  2. 字节数和本地一不一致  3. 阴性对照返回什么
 curl -sL -o /dev/null -w "%{http_code} %{content_type} %{size_download}\n" \
-  https://dao.leonardchow.work/img/ten-archetypes/human/v8/full-body/gui-water.png
+  https://dao.leonardchow.work/icons/icon-512.png
 curl -sL -o /dev/null -w "%{http_code} %{content_type} %{size_download}\n" \
-  https://dao.leonardchow.work/img/ten-archetypes/human/v8/full-body/NOPE-99999.png
+  https://dao.leonardchow.work/icons/NOPE-99999.png
 ```
 
 对照组和「真实资源」返回同样的字节数，就说明那个资源根本不在线上。

@@ -974,13 +974,12 @@ html.embedded .drawer-mask { -webkit-backdrop-filter: blur(2px); backdrop-filter
   html.embedded .passage-block, html.embedded .asent, html.embedded .reader-lazy-sentinel i { animation: none; }
 }
 
-/* ═══════════════ 常明城藏经阁 v2：地下档案馆，而非仿古书皮陈列 ═══════════════ */
+/* ═══════════════ 典籍阁首屏：纯文字抬头 + 精选四本 ═══════════════ */
 .shelf-hero.has-archive {
   isolation: isolate;
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 520px;
   width: calc(100% - 2rem);
   max-width: 960px;
   margin: 1rem auto .25rem;
@@ -992,25 +991,7 @@ html.embedded .drawer-mask { -webkit-backdrop-filter: blur(2px); backdrop-filter
   background: #111613;
   box-shadow: 0 26px 62px rgba(12, 15, 13, .3);
 }
-.archive-hero-media,
-.archive-hero-shade { position: absolute; inset: 0; }
-.archive-hero-media { z-index: -3; margin: 0; }
-.archive-hero-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 48%;
-  filter: saturate(.72) contrast(1.05) brightness(.83);
-  transform: scale(1.002);
-}
-.archive-hero-shade {
-  z-index: -2;
-  background:
-    linear-gradient(180deg, rgba(5, 9, 7, .22) 0%, rgba(5, 9, 7, .08) 36%, rgba(5, 9, 7, .89) 80%, rgba(5, 9, 7, .97) 100%),
-    linear-gradient(90deg, rgba(5, 9, 7, .76), transparent 66%);
-}
-.archive-hero-copy { max-width: 34rem; text-shadow: 0 2px 18px rgba(0, 0, 0, .68); }
+.archive-hero-copy { max-width: 34rem; }
 .shelf-hero.has-archive .hero-tag {
   display: inline-flex;
   width: fit-content;
@@ -1038,7 +1019,7 @@ html.embedded .drawer-mask { -webkit-backdrop-filter: blur(2px); backdrop-filter
   font-size: .8rem;
   line-height: 1.75;
 }
-.archive-hero-picks { margin-top: auto; padding-top: 3.3rem; }
+.archive-hero-picks { padding-top: 1.6rem; }
 .shelf-hero.has-archive .hero-pick-label {
   margin: 0 0 .58rem;
   color: rgba(238, 228, 196, .74);
@@ -1144,16 +1125,13 @@ html:not([data-view="read"]) .license-footer { color: rgba(218, 223, 216, .48); 
 
 @media (max-width: 640px) {
   .shelf-hero.has-archive {
-    min-height: 500px;
     width: calc(100% - 1rem);
     margin-top: .5rem;
     padding: 1.05rem;
     border-radius: 12px;
   }
-  .archive-hero-media img { object-position: 52% 44%; }
   .shelf-hero.has-archive .hero-headline { max-width: 9.8em; font-size: 1.55rem; }
   .shelf-hero.has-archive .hero-sub { max-width: 24em; font-size: .72rem; }
-  .archive-hero-picks { padding-top: 3.2rem; }
   .shelf-hero.has-archive .hero-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shelf-hero.has-archive .hero-card { min-height: 86px; }
   .shelf-hero.has-archive .hero-card-title { font-size: .82rem; }

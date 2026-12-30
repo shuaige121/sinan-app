@@ -18,8 +18,8 @@ MIT 授权允许使用、复制、修改、合并、发布、分发、再授权�
 下列内容**不属于 MIT License**，依 [`LICENSES/CHARACTERS-AND-STORIES.md`](LICENSES/CHARACTERS-AND-STORIES.md) 保留全部权利：
 
 - `assets/ten-archetypes/` 内的人物设定、设计规范、角色图、漫画、合影、故事、世界观、人物志、PDF 与生成过程资产；
-- `www/img/ten-archetypes/` 内的线上人物与叙事视觉资产；
-- `www/js/character-manifest.js` 内的角色姓名、身份、人物小传、伤疤、高光、进行中状态与相关叙事表达；
+- `changming/img/ten-archetypes/` 内的线上人物与叙事视觉资产；
+- `changming/js/character-manifest.js` 内的角色姓名、身份、人物小传、伤疤、高光、进行中状态与相关叙事表达；
 - “常明城”十干人物的具体视觉表达、角色关系剧情、故事文本及其改编表达。
 
 未经权利人书面许可，不得复制、再发布、训练素材化、商品化、制作衍生故事或将上述人物与故事资产用于其他产品。AI 辅助参与制作不表示这些资产被放入 MIT 或 public domain；本项目对人工创作、选择、编排、修改及可受保护的表达保留全部权利。

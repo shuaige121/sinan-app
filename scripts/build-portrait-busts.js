@@ -14,8 +14,8 @@ const path = require('path');
 const sharp = require('sharp');
 
 const ROOT = path.resolve(__dirname, '..');
-const SRC_DIR = path.join(ROOT, 'www/img/ten-archetypes/human/v8/full-body');
-const OUT_DIR = path.join(ROOT, 'www/img/ten-archetypes/human/v8/portraits');
+const SRC_DIR = path.join(ROOT, 'changming/img/ten-archetypes/human/v8/full-body');
+const OUT_DIR = path.join(ROOT, 'changming/img/ten-archetypes/human/v8/portraits');
 
 const OUT_W = 600;
 const OUT_H = 800;            // 3:4 竖版

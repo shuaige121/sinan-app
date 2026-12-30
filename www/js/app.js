@@ -285,20 +285,6 @@
     requestAnimationFrame(() => _termBd.classList.add('shown'));
     document.addEventListener('keydown', termOnKey);
   }
-  // 图片占位微光需要真实的加载状态才能停下来。全局委托：任何带占位样式的 <img>
-  // 加载完成或失败都打上标记，CSS 据此撤掉动画与底色。
-  (function wireImageLoadState() {
-    const SEL = '.bazi-cast-card img, .cm-relation-person img, .cm-relation-story img, .cm-cast-person img, img.character-story-person, img.bazi-persona-art, .relation-story-scene img';
-    const mark = (img, cls) => { if (img && img.matches && img.matches(SEL)) img.classList.add(cls); };
-    document.addEventListener('load', e => mark(e.target, 'is-loaded'), true);
-    document.addEventListener('error', e => mark(e.target, 'is-error'), true);
-    // 已在缓存里、事件早于监听的，补一轮
-    const sweep = () => document.querySelectorAll(SEL).forEach(img => {
-      if (img.complete) img.classList.add(img.naturalWidth ? 'is-loaded' : 'is-error');
-    });
-    document.addEventListener('DOMContentLoaded', sweep);
-    setInterval(sweep, 1200);
-  })();
 
   // 事件委托（capture 相：先于挂点容器自身 click，如时卦折叠钮 —— stopPropagation 免其连带触发）
   function handleTermChip(e) {
@@ -776,11 +762,10 @@
     const fit = baziFitData();                     // 复用缓存：{bz, bazi} 或 null
     const en = isEN();
     if (!fit) {
-      renderTodayCharacterStory(null);
       // 未排盘：一行 CTA（样式借堪舆页 compass-cta），点击切「命」页
       host.innerHTML =
         '<div class="today-cta" role="button" tabindex="0">'
-        + (en ? "Add your birth date and time to see the parts of today that relate to you → Add birth details" : '填写出生日期和时间后，这里会显示今天与你有关的五行、方向和人物 → 去填写')
+        + (en ? "Add your birth date and time to see the parts of today that relate to you → Add birth details" : '填写出生日期和时间后，这里会显示今天与你有关的五行和方向 → 去填写')
         + '</div>';
       const cta = host.querySelector('.today-cta');
       const go = () => switchTab('bazi');
@@ -875,7 +860,6 @@
         + '</div>';
     }
     renderTodayTrigger(host.querySelector('.card')); // 今日触发：流年规则挂卡尾（无则不挂）
-    renderTodayCharacterStory(bazi);
   }
 
   // 流年卡（纯年份推算，与 GPS 无关）：太岁/岁破/三煞/年五黄 + 八方位九宫示意
@@ -7548,343 +7532,9 @@
     pcalRequestBranchRelations(host);
   }
 
-  // ===== 司南十象：五行 × 阴阳 = 十天干角色 =====
-  // 只挂八字结果页；堪舆页继续保持罗盘/地图工具界面。人格名与文案为现代文化创作，非科学诊断。
-
-  const CharacterSystem = window.SinanCharacters || null;
-  let currentCharacterChart = null;
-
-  function selectedThemeStem() {
-    if (!CharacterSystem) return null;
-    try {
-      const stem = localStorage.getItem('changming-theme-stem');
-      return CharacterSystem.get(stem) ? stem : null;
-    } catch (e) { return null; }
-  }
-
-  function characterText(item, key, en) {
-    if (!item || !CharacterSystem) return '';
-    return CharacterSystem.text(item, key, en ? 'en' : 'zh');
-  }
-
-  function setCharacterImageState(image, host) {
-    if (!image || !host) return;
-    const ready = () => {
-      host.classList.remove('image-missing');
-      host.classList.add('asset-ready');
-    };
-    const missing = () => {
-      host.classList.remove('asset-ready');
-      host.classList.add('image-missing');
-    };
-    if (image.complete) (image.naturalWidth ? ready : missing)();
-    else {
-      image.addEventListener('load', ready, { once: true });
-      image.addEventListener('error', missing, { once: true });
-    }
-  }
-
-  function renderBaziArchetype(c) {
-    const host = $('bazi-archetype');
-    const guide = c && CharacterSystem && CharacterSystem.guideFor(c);
-    const selfStem = c && c.dm;
-    const self = selfStem && CharacterSystem && CharacterSystem.get(selfStem);
-    const themeStem = selectedThemeStem();
-    const displayStem = themeStem || (!guide.balanced && guide.pair && guide.pair[0]) || selfStem;
-    const a = displayStem && CharacterSystem && CharacterSystem.get(displayStem);
-    if (!host || !self || !a || !guide) { if (host) host.hidden = true; return; }
-    const en = isEN();
-    const element = en ? elEN(a.element) : a.element;
-    const polarity = en ? (a.yang ? 'Yang' : 'Yin') : (a.yang ? '阳' : '阴');
-    const stem = en ? `${cap1(STEM_PY[displayStem] || displayStem)} ${element}` : `${displayStem}${a.element}`;
-    const name = characterText(a, 'name', en);
-    const role = characterText(a, 'role', en);
-    const tags = en ? a.tagsEn : a.tagsZh;
-    const desc = characterText(a, 'desc', en);
-    const pairZh = (guide.pair && guide.pair.length ? guide.pair : [selfStem]);
-    const pairEn = pairZh.map(s => cap1(STEM_PY[s] || s));
-    const chartCast = CharacterSystem.chartCast ? CharacterSystem.chartCast(c, en ? 'en' : 'zh') : [];
-    const distinctChartPeople = new Set(chartCast.map(slot => slot.stem)).size;
-    const relationCards = CharacterSystem.relationCards(selfStem, en ? 'en' : 'zh');
-    const kicker = themeStem
-      ? (en ? 'YOUR THEME CHARACTER' : '你设置的主题人物')
-      : (guide.balanced ? (en ? 'START WITH YOUR DAY MASTER' : '先从你的日主开始') : (en ? 'START WITH WHAT IS LOWER' : '先看你相对较少的五行'));
-    const worldIntro = en
-      ? `We made one fictional character for each heavenly stem. This is a story, not a prediction.`
-      : '十个天干各有一个虚构人物。这里讲人物故事，不作吉凶判断。';
-    const plain = themeStem
-      ? (en
-        ? `${cap1(STEM_PY[displayStem] || displayStem)} is your chosen theme character. Your Day Master remains ${cap1(STEM_PY[selfStem] || selfStem)}.`
-        : `你选了${displayStem}·${name}作为常用人物；你的日主仍是${selfStem}。`)
-      : (guide.balanced
-        ? (en
-          ? `Your five phases are evenly spread, so the story begins with Day Master ${cap1(STEM_PY[selfStem] || selfStem)}.`
-          : `你的五行分布接近，所以先从日主${selfStem}认识这个人物世界。`)
-        : (en
-          ? `Your Day Master is ${cap1(STEM_PY[selfStem] || selfStem)}. ${elEN(guide.element)} is relatively lower, so ${pairEn.join(' and ')} both appear below; this hero starts with the Yang face.`
-          : `你的日主是${selfStem}；五行里${guide.element}相对少，所以属${guide.element}的${pairZh.join('、')}都会出现。主图先从${displayStem}开始，不表示只缺${displayStem}。`));
-    const basis = guide.balanced
-      ? (en
-        ? 'The five phases are close, so no single phase is shown as the lower pair.'
-        : '五行分布接近，所以没有单独推荐哪一行。')
-      : (en
-        ? `${elEN(guide.element)} is relatively lower, so both ${pairEn.join(' and ')} appear: the Yang and Yin faces of the same phase.`
-        : `你的五行里${guide.element}相对少，所以同时推荐${pairZh.join('、')}；他们分别代表阳${guide.element}和阴${guide.element}。`);
-    const alt = en ? `${stem}, ${name}, ${role}, in Changming City` : `${stem}·${name}·${role}在常明城中的完整场景`;
-    const archHex = C.EL_HEX[a.element] || '#c9a227';
-    const archNum = parseInt(archHex.slice(1), 16);
-    const sceneCard = ({ kind, label, title, note, asset, openStem, targetStem, focus }) => asset ? `<button type="button" class="bazi-cast-card is-${kind}" data-changming-open data-stem="${escapeHtml(openStem || selfStem)}"${targetStem ? ` data-cm-view="relations" data-cm-target="${escapeHtml(targetStem)}"` : ''}>
-      <img src="${escapeHtml(asset)}" alt="${escapeHtml(title)}" loading="lazy" decoding="async" style="--scene-focus:${escapeHtml(focus || '50% 50%')}">
-      <span class="bazi-cast-shade" aria-hidden="true"></span>
-      <span class="bazi-cast-copy"><small>${escapeHtml(label)}</small><b>${escapeHtml(title)}</b><em>${escapeHtml(note)}</em></span>
-    </button>` : '';
-    const relationPlain = {
-      peer: en ? 'similar to you' : '和你相似',
-      output: en ? 'moved by you' : '被你带动',
-      source: en ? 'supports you' : '托住你',
-      control: en ? 'handled by you' : '由你掌握',
-      pressure: en ? 'pushes you' : '推动你'
-    };
-    const selfReasons = [en ? 'WHO YOU ARE · DAY MASTER' : `你是谁 · 日主${selfStem}`];
-    if (!guide.balanced && pairZh.includes(selfStem)) selfReasons.push(en ? `LOWER ${elEN(guide.element)}` : `${guide.element}相对少`);
-    const castCards = [sceneCard({
-      kind: 'self', label: selfReasons.join(' · '), title: `${selfStem}·${characterText(self, 'name', en)}`,
-      note: en ? 'Open your character story' : '从这个人物认识你出生当天的天干',
-      asset: self.heroScene || self.background, openStem: selfStem, focus: self.heroFocus
-    }), ...relationCards.map(card => {
-      const targetStem = card.relatedStems[0];
-      const target = CharacterSystem.get(targetStem);
-      if (!target) return '';
-      const reasons = [];
-      if (!guide.balanced && pairZh.includes(targetStem)) {
-        const side = en ? (target.yang ? 'Yang' : 'Yin') : (target.yang ? '阳' : '阴');
-        reasons.push(en ? `LOWER ${elEN(guide.element)} · ${side}` : `${guide.element}相对少 · ${side}${guide.element}`);
-      }
-      reasons.push(relationPlain[card.relationKey] || card.plain);
-      if (card.kind === 'combine') reasons.push(en ? 'also combines' : '同时相合');
-      if (card.kind === 'clash') reasons.push(en ? 'also clashes' : '同时相冲');
-      return sceneCard({
-        kind: card.kind, label: reasons.join(' · '),
-        title: `${targetStem}·${characterText(target, 'name', en)}`,
-        note: card.title || (en ? `Open the story between ${selfStem} and ${targetStem}` : `看${selfStem}和${targetStem}共同经历的故事`),
-        asset: card.scene || target.heroScene || target.background,
-        openStem: selfStem, targetStem, focus: card.scene ? '50% 50%' : target.heroFocus
-      });
-    })].filter(Boolean).join('');
-    const chartCastMarkup = chartCast.map(slot => {
-      const person = CharacterSystem.get(slot.stem);
-      if (!person) return '';
-      const relation = slot.relation || {};
-      const special = [
-        relation.combine ? (en ? 'They also combine' : `你与${slot.stem}同时相合`) : '',
-        relation.clash ? (en ? 'They also clash' : `你与${slot.stem}同时相冲`) : ''
-      ].filter(Boolean).join(' · ');
-      const slotLabel = slot.part === 'zhi'
-        ? (en ? `${slot.position} · ${slot.source}'s main hidden stem is ${slot.stem}` : `${slot.position} · ${slot.source}的主气是${slot.stem}`)
-        : `${slot.position} · ${slot.source}`;
-      const relationLabel = slot.isSelf
-        ? (en ? 'YOU · DAY MASTER' : '这是你 · 日主')
-        : (en ? `${relation.plain} · traditional term: ${relation.term}` : `${relation.plain}（传统称${relation.term}）`);
-      return `<button type="button" class="bazi-chart-person is-${escapeHtml(relation.key || 'peer')}${slot.isSelf ? ' is-self' : ''}${relation.combine ? ' is-combine' : ''}${relation.clash ? ' is-clash' : ''}" data-changming-open data-stem="${escapeHtml(selfStem)}"${slot.isSelf ? '' : ` data-cm-view="relations" data-cm-target="${escapeHtml(slot.stem)}"`} style="--person-color:${escapeHtml(C.EL_HEX[person.element] || '#c9a227')}">
-        <span class="bazi-chart-position">${escapeHtml(slotLabel)}</span>
-        <span class="bazi-chart-portrait"><i aria-hidden="true"></i><img src="${escapeHtml(person.heroScene || person.background)}" alt="${escapeHtml(slot.stem + '·' + characterText(person, 'name', en))}" loading="eager" decoding="async" style="--scene-focus:${escapeHtml(person.heroFocus || '50% 50%')}"></span>
-        <span class="bazi-chart-name"><b>${escapeHtml(slot.stem + '·' + characterText(person, 'name', en))}</b><small>${escapeHtml(relationLabel)}</small></span>
-        ${special ? `<em>${escapeHtml(special)}</em>` : ''}
-      </button>`;
-    }).join('');
-    const ensemblePoints = [
-      [8, 37, .78, 1], [20, 6, .7, 1], [33, 27, .79, 2], [45, 2, .69, 1],
-      [45, 35, 1.02, 5], [61, 25, .81, 3], [75, 5, .7, 1], [86, 36, .79, 2]
-    ];
-    const selfPoint = ensemblePoints[4];
-    const ensembleLines = chartCast.filter(slot => !slot.isSelf).map(slot => {
-      const point = ensemblePoints[slot.index];
-      const relation = slot.relation || {};
-      return `<line x1="${selfPoint[0] + 6}" y1="${selfPoint[1] + 30}" x2="${point[0] + 6}" y2="${point[1] + 24}" class="is-${escapeHtml(relation.key || 'peer')}${relation.combine ? ' is-combine' : ''}${relation.clash ? ' is-clash' : ''}"></line>`;
-    }).join('');
-    const ensemblePeople = chartCast.map(slot => {
-      const person = CharacterSystem.get(slot.stem);
-      if (!person) return '';
-      const point = ensemblePoints[slot.index];
-      return `<figure class="bazi-ensemble-person${slot.isSelf ? ' is-self' : ''}" style="--x:${point[0]}%;--y:${point[1]}%;--scale:${point[2]};--z:${point[3]}">
-        <img src="${escapeHtml(person.heroScene || person.background)}" alt="" loading="eager" decoding="async"${slot.isSelf ? ' fetchpriority="high"' : ''} style="--scene-focus:${escapeHtml(person.heroFocus || '50% 50%')}">
-        <figcaption>${escapeHtml(slot.isSelf ? (en ? 'YOU' : '你') : slot.position)}</figcaption>
-      </figure>`;
-    }).join('');
-    host.style.setProperty('--arch-color', archHex);
-    host.style.setProperty('--arch-rgb', `${(archNum >> 16) & 255}, ${(archNum >> 8) & 255}, ${archNum & 255}`);
-    host.dataset.stem = displayStem;
-    host.classList.remove('awaken', 'image-missing', 'asset-ready');
-    host.innerHTML = `
-      <p class="bazi-persona-intro">${escapeHtml(worldIntro)}</p>
-      <article class="bazi-persona-hero">
-        <img class="bazi-persona-art" src="${escapeHtml(a.heroScene || a.background)}" alt="${escapeHtml(alt)}" decoding="async" style="--scene-focus:${escapeHtml(a.heroFocus || '50% 50%')}">
-        <span class="bazi-persona-shade" aria-hidden="true"></span>
-        <div class="bazi-arch-copy">
-        <span class="bazi-arch-kicker">${escapeHtml(kicker)}</span>
-        <h2 class="bazi-arch-title"><b>${escapeHtml(stem)}</b><small>${escapeHtml(polarity + ' ' + element + ' · ' + name + ' · ' + role)}</small></h2>
-        <div class="bazi-arch-tags">${tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</div>
-        <p class="bazi-arch-plain">${escapeHtml(plain)}</p>
-        <p class="bazi-arch-desc">${escapeHtml(desc)}</p>
-        <button type="button" class="bazi-arch-enter" data-changming-open data-stem="${escapeHtml(displayStem)}"><span>${en ? `Read ${cap1(STEM_PY[displayStem] || displayStem)}'s story` : `看${displayStem}的故事`}</span><b aria-hidden="true">↗</b></button>
-        <div class="bazi-theme-actions">
-          ${themeStem
-            ? `<button type="button" class="bazi-theme-button" data-bazi-theme-reset>${en ? 'Use the chart default again' : '恢复命盘默认人物'}</button>`
-            : `<button type="button" class="bazi-theme-button" data-bazi-theme-set="${escapeHtml(displayStem)}">${en ? `Set ${displayStem} as my theme` : `把${displayStem}设为我的主题人物`}</button>`}
-          <button type="button" class="bazi-theme-button" data-changming-open data-stem="${escapeHtml(displayStem)}" data-cm-view="relations">${en ? 'Choose any of the ten' : '从十个人里选择其他主题'}</button>
-        </div>
-        </div>
-      </article>
-      <section class="bazi-chart-cast" aria-label="${en ? 'The eight chart positions shown as characters' : '八个命盘位置对应的人物'}">
-        <div class="bazi-cast-heading"><span>${en ? `YOUR EIGHT CHART POSITIONS · ${distinctChartPeople} DISTINCT CHARACTERS` : `你的八个命盘位置 · ${distinctChartPeople}位不同人物`}</span><p>${en ? 'These are eight positions, not necessarily eight different people. A repeated character stays visible in every position where it appears.' : '这是八个位置，不一定是八个不同人物。同一个人物出现多次，代表它在不同位置重复出现。'}</p></div>
-        <p class="bazi-cast-how">${en ? 'Each pillar has a visible stem and a branch. A branch card uses its main hidden stem; for example, 戌 uses 戊. This is only a character mapping, not an extra person added to the chart.' : '年、月、日、时各有一个天干和一个地支。天干直接对应人物；地支用它的“主气藏干”对应人物，例如戌的主气是戊，所以显示戊。这里只是把八个位置翻成人物，不会凭空多算一个人。'}</p>
-        <div class="bazi-ensemble" aria-hidden="true">
-          <span class="bazi-ensemble-sky"></span>
-          <span class="bazi-ensemble-title">${en ? 'EIGHT POSITIONS · ONE SCENE' : '八个位置 · 同场显现'}</span>
-          <svg class="bazi-ensemble-lines" viewBox="0 0 100 100" preserveAspectRatio="none">${ensembleLines}</svg>
-          ${ensemblePeople}
-          <span class="bazi-ensemble-ground"></span>
-        </div>
-        <div class="bazi-chart-stage"><span class="bazi-chart-field" aria-hidden="true"></span><div class="bazi-chart-grid">${chartCastMarkup}</div></div>
-      </section>
-      <div class="bazi-cast-heading"><span>${en ? 'ALL TEN CHARACTERS' : '你、较少的五行与全部关系'}</span><p>${en ? 'One card for you and one for each of the other nine. No person repeats: lower phases, support, output, pressure, control, combine and clash are merged into that person’s reason line.' : '共十张：你自己一张，另外九人各一张，不重复。同一个人如果同时代表“较少的五行”、相生、相制、相合或相冲，会合并写在同一张卡上。'}</p></div>
-      <div class="bazi-cast-grid">${castCards}</div>
-      <p class="bazi-arch-basis is-visible">${escapeHtml(basis)}</p>`;
-    host.hidden = false;
-    const themeSet = host.querySelector('[data-bazi-theme-set]');
-    if (themeSet) themeSet.addEventListener('click', () => {
-      try { localStorage.setItem('changming-theme-stem', themeSet.dataset.baziThemeSet); } catch (e) {}
-      document.dispatchEvent(new CustomEvent('changming-theme-change', { detail: { stem: themeSet.dataset.baziThemeSet } }));
-    });
-    const themeReset = host.querySelector('[data-bazi-theme-reset]');
-    if (themeReset) themeReset.addEventListener('click', () => {
-      try { localStorage.removeItem('changming-theme-stem'); } catch (e) {}
-      document.dispatchEvent(new CustomEvent('changming-theme-change', { detail: { stem: null } }));
-    });
-    setCharacterImageState(host.querySelector('.bazi-persona-art'), host);
-    requestAnimationFrame(() => {
-      void host.offsetWidth;
-      host.classList.add('awaken');
-    });
-  }
-
-  function renderTodayCharacterStory(c) {
-    const host = $('today-character-story');
-    const guide = c && CharacterSystem && CharacterSystem.guideFor(c);
-    const themeStem = selectedThemeStem();
-    const guideStem = c && (themeStem || (guide && !guide.balanced && guide.pair && guide.pair[0]) || c.dm);
-    const a = guideStem && CharacterSystem && CharacterSystem.get(guideStem);
-    if (!host || !a) { if (host) host.hidden = true; return; }
-    const en = isEN();
-    const isTheme = !!themeStem;
-    const isLower = !isTheme && guide && !guide.balanced && guideStem !== c.dm;
-    const label = isTheme
-      ? (en ? `YOUR THEME · DAY MASTER ${cap1(STEM_PY[c.dm] || c.dm)}` : `你常看的角色 · 日主仍是${c.dm}`)
-      : (isLower
-        ? (en ? `LOWER ${elEN(guide.element)} · DAY MASTER ${cap1(STEM_PY[c.dm] || c.dm)}` : `${guide.element}相对少 · 日主仍是${c.dm}`)
-        : (en ? 'YOUR DAY MASTER · A LIFE IN PROGRESS' : '你的日主 · 人物小传'));
-    const readerTitle = characterText(a, 'readerTitle', en);
-    const readerStory = characterText(a, 'readerStory', en);
-    const storyAsset = a.heroScene || a.background;
-    const storyAlt = en
-      ? `${characterText(a, 'name', true)} character-story pose`
-      : `${characterText(a, 'name', false)}人物志动作`;
-    const comic = a.comic;
-    const comicTitle = comic ? (en ? comic.titleEn : comic.titleZh) : '';
-    const comicMarkup = comic ? `<figure class="character-story-comic">
-      <figcaption><span>${en ? 'WORDLESS COMIC · OPEN ENDING' : '无字人物志 · 未完待续'}</span><b>《${escapeHtml(comicTitle)}》</b></figcaption>
-      <img src="${escapeHtml(comic.asset)}" alt="${escapeHtml(en ? `${characterText(a, 'name', true)} wordless four-panel comic` : `${characterText(a, 'name', false)}无字四格人物志`)}" loading="lazy" decoding="async">
-    </figure>` : '';
-    host.innerHTML = `<div class="card character-story-card">
-      <div class="character-story-head">
-        <span class="seal">${escapeHtml(label)}</span>
-        <h3><b>${escapeHtml(guideStem + '·' + characterText(a, 'name', en))}</b><small>${escapeHtml(characterText(a, 'role', en))}</small></h3>
-      </div>
-      <div class="character-story-visual is-full-scene">
-        <img class="character-story-person" src="${escapeHtml(storyAsset)}" alt="${escapeHtml(storyAlt)}" loading="lazy" decoding="async" style="--scene-focus:${escapeHtml(a.heroFocus || '50% 50%')}">
-      </div>
-      <article class="character-reader-story">
-        <h4>${escapeHtml(readerTitle)}</h4>
-        <p>${escapeHtml(readerStory)}</p>
-      </article>
-      <button type="button" class="character-world-link" data-changming-open data-stem="${escapeHtml(guideStem)}"><span>${en ? `See ${cap1(STEM_PY[guideStem] || guideStem)} in Changming` : `看${guideStem}在常明城里的故事`}</span><b aria-hidden="true">↗</b></button>
-      ${comicMarkup}
-    </div>`;
-    const storyImage = host.querySelector('.character-story-person');
-    const imageMissing = () => host.classList.add('story-image-missing');
-    host.classList.remove('story-image-missing');
-    if (storyImage.complete) { if (!storyImage.naturalWidth) imageMissing(); }
-    else storyImage.addEventListener('error', imageMissing, { once: true });
-    const comicImage = host.querySelector('.character-story-comic img');
-    if (comicImage) comicImage.addEventListener('error', () => comicImage.closest('.character-story-comic').remove(), { once: true });
-    host.hidden = false;
-  }
-
-  function renderBaziRelations(c) {
-    const host = $('bazi-character-relations');
-    const cards = c && CharacterSystem ? CharacterSystem.relationCards(c.dm, isEN() ? 'en' : 'zh') : [];
-    if (!host || !cards.length) { if (host) host.hidden = true; return; }
-    const en = isEN();
-    const title = en ? 'Stories between you and the other nine' : '你与另外九人的故事';
-    const sub = en
-      ? 'Every relation is a shared event between two or three characters. Open one to see how they change each other.'
-      : '点一个关系，看他们共同经历的故事。';
-    host.innerHTML = `<div class="card character-relations-card">
-      <span class="seal">${en ? 'CHARACTER STORIES' : '人物关系'}</span>
-      <h3>${escapeHtml(title)}</h3><p class="dim">${escapeHtml(sub)}</p>
-      <button type="button" class="character-world-link is-compact relation-city-entry" data-changming-open data-stem="${escapeHtml(c.dm)}" data-cm-view="relations"><span>${en ? 'Choose any two of the ten characters' : '从十个人里任选两人看关系'}</span><b aria-hidden="true">↗</b></button>
-      <div class="character-relation-tabs" role="tablist">${cards.map((card, index) => `<button type="button" role="tab" aria-selected="${index === 0}" class="${index === 0 ? 'active' : ''}" data-index="${index}">${escapeHtml(card.label)}</button>`).join('')}</div>
-      <div class="character-relation-panel" role="tabpanel" aria-live="polite"></div>
-    </div>`;
-    const panel = host.querySelector('.character-relation-panel');
-    const paint = card => {
-      panel.dataset.kind = card.kind;
-      const sceneStems = [c.dm].concat((card.relatedStems || []).filter(stem => stem !== c.dm));
-      const people = sceneStems.map((stem, index) => {
-        const person = CharacterSystem.get(stem);
-        if (!person) return '';
-        const asset = person.heroScene || person.background;
-        const name = `${stem}·${characterText(person, 'name', en)}`;
-        return `<figure class="relation-character${index === 0 ? ' is-self' : ''}" data-stem="${escapeHtml(stem)}">
-          <img src="${escapeHtml(asset)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async" style="--scene-focus:${escapeHtml(person.heroFocus || '50% 50%')}">
-          <figcaption>${index === 0 ? (en ? 'YOU · ' : '我 · ') : ''}${escapeHtml(name)}</figcaption>
-        </figure>`;
-      }).join('');
-      const visual = card.scene
-        ? `<figure class="relation-story-scene"><img src="${escapeHtml(card.scene)}" alt="${escapeHtml(card.title + ' · ' + sceneStems.join('、'))}" loading="lazy" decoding="async"></figure>`
-        : `<div class="relation-character-scene is-cinematic" aria-label="${escapeHtml(sceneStems.join('、'))}">${people}</div>`;
-      const narrative = card.title && card.story
-        ? `<div class="relation-story-copy"><b>${escapeHtml(card.title)}</b><p>${escapeHtml(card.story)}</p></div>`
-        : '';
-      const relatedLine = card.relatedDetails
-        ? card.relatedDetails.map(detail => `${detail.stem}·${detail.role}`).join(' · ')
-        : card.related;
-      panel.innerHTML = `${visual}${narrative}
-        <p class="relation-plain">${escapeHtml(card.plain)}</p>
-        <div class="relation-panel-meta"><b>${escapeHtml(relatedLine)}</b><span>${en ? 'Traditional relation: ' : '传统关系名：'}${renderTerm(String(card.term).split('·')[0].trim(), card.term)}</span></div>
-        <button type="button" class="character-world-link is-compact" data-changming-open data-stem="${escapeHtml(c.dm)}" data-cm-view="relations" data-cm-target="${escapeHtml(card.relatedStems[0] || '')}"><span>${en ? `Open the story of ${c.dm} and ${card.relatedStems[0] || ''}` : `打开${c.dm}与${card.relatedStems[0] || ''}的完整故事`}</span><b aria-hidden="true">↗</b></button>`;
-      panel.querySelectorAll('.relation-character img').forEach(image => {
-        image.addEventListener('error', () => image.closest('.relation-character')?.classList.add('image-missing'), { once: true });
-      });
-    };
-    paint(cards[0]);
-    host.querySelectorAll('.character-relation-tabs button').forEach(button => {
-      button.addEventListener('click', () => {
-        host.querySelectorAll('.character-relation-tabs button').forEach(item => {
-          const selected = item === button;
-          item.classList.toggle('active', selected);
-          item.setAttribute('aria-selected', String(selected));
-        });
-        paint(cards[parseInt(button.dataset.index, 10)] || cards[0]);
-      });
-    });
-    host.hidden = false;
-  }
-
   function renderBazi(input) {
     let c;
     try { c = C.computeBazi(input); } catch (e) { return; }
-    currentCharacterChart = c;
     $('bazi-form').style.display = 'none';
     const box = $('bazi-result');
     box.style.display = '';
@@ -7907,7 +7557,6 @@
       $('bazi-head').innerHTML = `${genderZh} · ${escapeHtml(solarEcho + c.lunarText)} · <span class="nowrap">生肖${escapeHtml(c.shengXiao)}</span>`;
     }
     renderSolarLine(input); // 真太阳时开启则双行呈现钟表时/真太阳时时辰（异说 chip 复用 diverge 浮层）
-    renderBaziArchetype(c); // 八个字翻成八个人物；日干是「你」，地支按主气藏干翻牌
     // 四柱
     const pr = $('bazi-pillars');
     pr.innerHTML = '';
@@ -7991,7 +7640,6 @@
     } catch (e) { $('bazi-minggua').textContent = ''; }
     if (isEN()) renderVerdictEN($('bazi-master'), verdictLineEN(c), C.masterBazi(c), 'en.verdict.original');
     else typewriter($('bazi-master'), C.masterBazi(c), 24, true); // 断语关键字着色（五行/纳音）
-    renderBaziRelations(c);
     renderPersonalCalendar(input, c); // D1 个人历：排盘后显示，六因子独立月视图
     renderGujiCard(input); // 古籍论断卡（RuleKit 命中 → 双声部；异步加载，失败静默隐藏）
     if (window.AIReading && typeof AIReading.mount === 'function') AIReading.mount(input); // AI 深度解盘（试验）：藏于 ff-ai 旗标后，旗标未开则零痕迹
@@ -8324,19 +7972,5 @@
     initClock();
     initBazi();
     wireShareCards();
-    document.addEventListener('changming-theme-change', () => {
-      let chart = currentCharacterChart;
-      if (!chart) {
-        try {
-          const input = JSON.parse(localStorage.getItem('bazi-input') || 'null');
-          if (input) chart = C.computeBazi(input);
-        } catch (e) { chart = null; }
-      }
-      if (chart) {
-        currentCharacterChart = chart;
-        renderBaziArchetype(chart);
-        renderTodayCharacterStory(chart);
-      }
-    });
   });
 })();
