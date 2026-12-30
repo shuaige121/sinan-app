@@ -15,11 +15,11 @@
 </head>
 <body>
 <h1>隐私政策 / Privacy Policy</h1>
-<p class="en">Sinan ("司南", formerly 玄机道长) — last updated 2026-08-07</p>
+<p class="en">Sinan ("司南", formerly 玄机道长) — last updated 2026-12-30</p>
 
 <div class="key">
-<p><b>一句话版本：您的生辰八字、家族图钉、族谱与房间信息只在自己的设备上演算和存储。我们没有服务器账号体系，不出售个人数据，也不接入广告或追踪 SDK。使用地图或周边分析时，设备会把位置或地图区域直接发送给所选地图与地理数据服务。</b></p>
-<p class="en">TL;DR: Your birth data, family pins, genealogy, and room data are computed and stored on your device. We have no account system, do not sell personal data, and use no advertising or tracking SDK. Map and nearby-analysis features send a location or viewed map region directly to the selected map and geodata providers.</p>
+<p><b>一句话版本：您的生辰八字、家族图钉、族谱与房间信息只在自己的设备上演算和存储。我们没有服务器账号体系，不出售个人数据，也不接入广告或跨站追踪。网页版用 Cloudflare Web Analytics 统计访问量，不含生辰。使用地图或周边分析时，设备会把位置或地图区域直接发送给所选地图与地理数据服务。</b></p>
+<p class="en">TL;DR: Your birth data, family pins, genealogy, and room data are computed and stored on your device. We have no account system, do not sell personal data, and use no advertising or cross-site tracking. The web version counts visits with Cloudflare Web Analytics, which never receives birth data. Map and nearby-analysis features send a location or viewed map region directly to the selected map and geodata providers.</p>
 </div>
 
 <h2>1. 在本机处理、永不离开设备的数据</h2>
@@ -33,13 +33,15 @@
 <ul>
   <li><b>地图底图</b>：向 OpenStreetMap、Esri、新加坡官方 OneMap 或您选择的其他底图服务请求地图瓦片；请求包含当前查看区域的瓦片坐标。</li>
   <li><b>周边形煞、砂水与地标分析</b>（点击使用时）：向 OpenStreetMap Overpass 服务发送当前位置或地图中心附近的坐标范围，以获取公开道路、建筑和地标数据；地形分析还会向公开高程瓦片服务请求附近区域。</li>
+  <li><b>网页程序与字体</b>（仅网页版）：历法库来自 jsDelivr，地图组件来自 unpkg，典籍阁的字体来自 Google Fonts。</li>
+  <li><b>访问统计与安全防护</b>（仅网页版）：网站由 Cloudflare 提供，会加载它的 Web Analytics 和防机器人脚本。统计内容是页面地址、来源网站、国家/地区、设备类型和加载速度。据 Cloudflare 说明，这项统计不使用 cookie 或 localStorage，也不识别个人。</li>
 </ul>
 <p>以上请求由您的设备直接发送给第三方服务商。服务商同时可能接收到网络请求通常包含的 IP 地址与技术信息，并按其各自的隐私政策处理。请求不包含您的生辰、图钉名称、族谱等个人内容，也不附带广告标识符。</p>
 
 <h2>3. 我们不做的事</h2>
 <ul>
-  <li>不接入任何统计/广告 SDK，不使用 IDFA，不做跨应用追踪（隐私清单 NSPrivacyTracking = false）</li>
-  <li>无账号注册，不收集姓名、邮箱、设备信息</li>
+  <li>不接入广告 SDK，不使用 IDFA，不做跨应用追踪（隐私清单 NSPrivacyTracking = false）</li>
+  <li>无账号注册，不收集姓名和邮箱</li>
   <li>不记录位置轨迹；设备朝向只在本机处理。除第 2 节所述的地图与周边分析请求外，我们不上传位置</li>
 </ul>
 
@@ -54,5 +56,6 @@
 <h2>6. 联系</h2>
 <p>隐私问题请联系：joe411708409@gmail.com</p>
 <p class="en">If you have any privacy questions, contact joe411708409@gmail.com.</p>
+<p><a href="./">← 司南</a> · <a href="method.html">计算方法与出处 / How it is calculated</a></p>
 </body>
 </html>

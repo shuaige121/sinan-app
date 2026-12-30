@@ -29,6 +29,19 @@ npm install
 python3 -m http.server 8766 --directory www
 ```
 
+出生时刻换算的回归测试（联网取线上同一份历法库）：
+
+```bash
+npm test
+```
+
+## 时间口径（改排盘前先读）
+
+- 年柱、月柱、大运看出生瞬间，日柱、时柱看当地钟表时或真太阳时。入口是 `www/js/core.js` 的 `birthMoment()`，别处不要自己用 `new Date(年, 月, 日…)` 拼生辰：那会带进设备时区。
+- 历法库给的节气是 UTC+8 的钟点，和本机时间比之前先过 `libToInstant()` / `instantToLib()`。
+- 出生城市的时区存在 `www/data/places/*.json`，由 `scripts/build-place-timezones.py` 和 `scripts/build-place-data.mjs` 依次生成。换了数据格式要改 `birth-places.js` 里的 `?v=`。
+- 对外的算法说明在 `www/method.html`，算法改了要一起改。
+
 原生工程同步：
 
 ```bash

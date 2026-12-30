@@ -6,9 +6,11 @@
  * Inputs are intentionally kept out of git under tmp/place-data/:
  *   - world.json and translations.csv.gz from dr5hn v3.2-export.7
  *   - china-pca.json from modood/Administrative-divisions-of-China
+ *   - city-timezones.json, written by build-place-timezones.py
  *
- * The emitted database contains only display names and longitude. This keeps
- * the browser payload small while retaining the full country/state/city tree.
+ * The emitted database contains only display names, longitude and time zone.
+ * A city is [id, name, Chinese name, longitude, zone], where zone is an index into
+ * the country's zone list `t` and is left out when it is 0.
  */
 
 import fs from 'node:fs';
@@ -22,8 +24,9 @@ const outputDir = path.join(root, 'www', 'data', 'places');
 const worldPath = path.join(inputDir, 'world.json');
 const translationsPath = path.join(inputDir, 'translations.csv.gz');
 const chinaPath = path.join(inputDir, 'china-pca.json');
+const zonesPath = path.join(inputDir, 'city-timezones.json');
 
-for (const input of [worldPath, translationsPath, chinaPath]) {
+for (const input of [worldPath, translationsPath, chinaPath, zonesPath]) {
   if (!fs.existsSync(input)) throw new Error(`Missing input: ${input}`);
 }
 
@@ -119,7 +122,7 @@ function makeChinaStates(country, translations, chinaTree) {
           if (values.length) longitude = values.reduce((sum, value) => sum + value, 0) / values.length;
         }
         if (!Number.isFinite(longitude)) longitude = Number(sourceState.longitude || country.longitude);
-        cities.push([entry.code, entry.name, entry.name, roundLongitude(longitude)]);
+        cities.push([entry.code, entry.name, entry.name, roundLongitude(longitude), 'Asia/Shanghai']);
       }
     }
     return [iso, sourceState.name, province.name, cities];
@@ -128,8 +131,9 @@ function makeChinaStates(country, translations, chinaTree) {
 
 const world = JSON.parse(fs.readFileSync(worldPath, 'utf8'));
 const chinaTree = JSON.parse(fs.readFileSync(chinaPath, 'utf8'));
+const { zones: cityZones, longitudes: cityLongitudes } = JSON.parse(fs.readFileSync(zonesPath, 'utf8'));
 const translations = await loadChineseTranslations();
-const countryZhOverrides = { CN: '中国大陆', HK: '中国香港', MO: '中国澳门', TW: '中国台湾' };
+const countryZhOverrides = { CN: '中国大陆', HK: '中国香港', MO: '中国澳门', TW: '中国台湾', MF: '法属圣马丁', VG: '英属维尔京群岛' };
 const usStateCodes = new Set(['AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY']);
 
 fs.mkdirSync(outputDir, { recursive: true });
@@ -148,20 +152,32 @@ for (const country of world) {
       if (country.iso2 === 'US' && usStateCodes.has(state.iso2) && !/州$/u.test(stateZh)) stateZh += '州';
       let cities = state.cities.map(city => [
         String(city.id), city.name, translations.get(`city:${city.id}`) || city.name,
-        roundLongitude(city.longitude) ?? roundLongitude(state.longitude) ?? roundLongitude(country.longitude)
+        roundLongitude(cityLongitudes[city.id] ?? city.longitude) ?? roundLongitude(state.longitude) ?? roundLongitude(country.longitude),
+        cityZones[city.id]
       ]).filter(city => city[3] !== null);
       if (!cities.length) {
-        cities = [[`s-${country.iso2}-${state.iso2 || slug(state.name)}`, state.name, stateZh, roundLongitude(state.longitude || country.longitude)]];
+        cities = [[`s-${country.iso2}-${state.iso2 || slug(state.name)}`, state.name, stateZh, roundLongitude(state.longitude || country.longitude), state.timezone || (country.iso2 === 'US' ? 'America/New_York' : country.timezones[0].zoneName)]];
       }
       return [state.iso2 || slug(state.name), state.name, stateZh, cities];
     });
     if (!states.length) {
       const cityName = country.capital || country.name;
-      states = [['ALL', 'Entire country / region', '全境', [[`c-${country.iso2}`, cityName, countryZh, roundLongitude(country.longitude)]]]];
+      states = [['ALL', 'Entire country / region', '全境', [[`c-${country.iso2}`, cityName, countryZh, roundLongitude(country.longitude), country.timezones[0].zoneName]]]];
     }
   }
 
-  const file = { v: 1, c: country.iso2, n: country.name, z: countryZh, s: states };
+  const zoneCounts = new Map();
+  for (const state of states) for (const city of state[3]) {
+    if (!city[4]) throw new Error(`No time zone for ${country.iso2} ${city[1]}`);
+    zoneCounts.set(city[4], (zoneCounts.get(city[4]) || 0) + 1);
+  }
+  const zones = [...zoneCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'en')).map(([zone]) => zone);
+  for (const state of states) for (const city of state[3]) {
+    const zone = zones.indexOf(city[4]);
+    if (zone) city[4] = zone; else city.length = 4;
+  }
+
+  const file = { v: 2, c: country.iso2, n: country.name, z: countryZh, t: zones, s: states };
   fs.writeFileSync(path.join(outputDir, `${country.iso2}.json`), JSON.stringify(file));
   const citiesInCountry = states.reduce((sum, state) => sum + state[3].length, 0);
   countries.push([country.iso2, country.name, countryZh, states.length, citiesInCountry]);
@@ -171,7 +187,7 @@ for (const country of world) {
 
 countries.sort((a, b) => a[1].localeCompare(b[1], 'en'));
 fs.writeFileSync(path.join(outputDir, 'countries.json'), JSON.stringify({
-  v: 1,
+  v: 2,
   source: 'dr5hn/countries-states-cities-database v3.2-export.7',
   countries
 }));

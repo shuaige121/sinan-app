@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>计算方法与出处 · 司南</title>
+<style>
+  body { background:#1a1814; color:#f2e9d4; font-family:"Songti SC","Noto Serif SC",serif;
+         max-width:680px; margin:0 auto; padding:28px 20px 60px; line-height:1.85; }
+  h1 { font-size:22px; letter-spacing:2px; } h2 { font-size:17px; color:#c9a227; margin:30px 0 6px; }
+  p, li, td, th { font-size:15px; color:#d9d2bd; } ul { padding-left:20px; } a { color:#c9a227; }
+  table { border-collapse:collapse; width:100%; } td, th { text-align:left; vertical-align:top; padding:7px 8px 7px 0; border-bottom:1px solid rgba(201,162,39,.22); font-weight:normal; }
+  th { color:#f2e9d4; width:34%; } .dim { color:#a79f88; font-size:13px; } nav a { margin-right:16px; }
+  html[lang^="zh"] .en, html[lang="en"] .zh { display:none; }
+</style>
+<script>
+  (function () {
+    var q = /[?&]lang=(zh|en)\b/.exec(location.search), saved = null;
+    try { saved = localStorage.getItem('app-lang'); } catch (e) {}
+    var lang = (q && q[1]) || saved || (/^zh/i.test(navigator.language || '') ? 'zh' : 'en');
+    if (lang === 'en') { document.documentElement.lang = 'en'; document.title = 'How it is calculated · Sinan'; }
+  })();
+</script>
+</head>
+<body>
+<nav class="zh"><a href="./">← 司南</a><a href="?lang=en">English</a></nav>
+<nav class="en"><a href="./">← Sinan</a><a href="?lang=zh">中文</a></nav>
+
+<main class="zh">
+<h1>计算方法与出处</h1>
+<p>司南做三件事：排历、测向、把古籍里的规则对到你的数据上。同样的输入，任何设备算出来都一样。</p>
+
+<h2>页面上的三类内容</h2>
+<table>
+  <tr><th>古籍原文</th><td>标书名，显示原句，下面附白话译文。点书名能看到它在书里的位置。</td></tr>
+  <tr><th>历法推算</th><td>干支、节气、农历、宜忌、建除、值神。由开源历法库 <a href="https://github.com/6tail/lunar-javascript">lunar-javascript</a> 1.7.7 算出。宜忌是库里的对照表，不是从某一部书逐条引来的。</td></tr>
+  <tr><th>今人整理</th><td>术语解释、五行分数、强弱、喜用、时卦的现代提示。</td></tr>
+</table>
+
+<h2>四柱</h2>
+<ul>
+  <li><b>年柱</b>以立春交节的时刻为界，<b>月柱</b>以每月的“节”为界，精确到分钟。比的是出生的那一瞬间：纽约 2 月 3 日 15:02 和北京 2 月 4 日 04:02 是同一刻。</li>
+  <li><b>日柱</b>在 0:00 换日。23:00 到 24:00 出生，日柱仍算当天，时柱按第二天的天干起，也就是“晚子时”一派。另有流派在 23:00 就换日，结果会不同。</li>
+  <li><b>时柱</b>每两小时一换，分界在单数整点。</li>
+  <li>离时辰、换日或交节不到 15 分钟时，结果页会把另一种盘也列出来。</li>
+</ul>
+
+<h2>出生地、时区和真太阳时</h2>
+<ul>
+  <li>选了出生城市，就按那个城市当年的时区和夏令时换算，用的是 IANA 时区资料。例如中国 1986 到 1991 年的夏令时，新加坡 1982 年以前的 UTC+7:30。</li>
+  <li>没有选城市，按北京时间（UTC+8）处理。</li>
+  <li>真太阳时 = 出生瞬间的世界时 + 经度 × 4 分钟 + 均时差。打开后用来定日柱和时柱，年柱和月柱不受影响。</li>
+  <li>用钟表时还是真太阳时，各派做法不同。两种结果不一样时，页面会都写出来。</li>
+</ul>
+
+<h2>核对过什么</h2>
+<table>
+  <tr><th>节气时刻</th><td>1900 到 2099 年共 2400 个“节”，与天文计算程序 PyEphem 比较，相差都不到 1 分钟。</td></tr>
+  <tr><th>真太阳时</th><td>取 5 个不同年份和地点，与<a href="https://aa.usno.navy.mil/data/RS_OneDay">美国海军天文台</a>的太阳中天时间比较，相差都不到 30 秒。</td></tr>
+  <tr><th>设备时区</th><td>1500 组随机生辰，在新加坡、纽约、伦敦三个时区的环境里排盘，结果完全相同。</td></tr>
+</table>
+<p class="dim">最后核对：2026 年 12 月 30 日。</p>
+
+<h2>五行分数与强弱</h2>
+<p>天干各计 1 分；地支藏干按主次计 1、0.5、0.3 分，月支再乘 1.5。与日主同类和生助日主的五行合计达到 45%，标为“偏强”，否则标为“偏弱”。这是现代的简化算法，不是古籍原文；讲究月令旺衰、合化的流派会得出不同判断。</p>
+
+<h2>今日页</h2>
+<p>节气的日期和倒计时按你设备所在地显示，农历日期和宜忌按中国历法，以北京时间为准。所以在海外，交节可能比国内的日历早一天。</p>
+
+<h2>罗盘</h2>
+<p>方向来自手机的磁力计，以磁北为准。钢筋、车辆、磁吸手机壳都会让它偏，读数前请离开金属物并重新校准。我们没有逐一测试各种手机的误差，重要的测量请用实体罗盘复核。</p>
+
+<h2>古籍</h2>
+<p>典籍阁收 244 部书，古籍原文都在公有领域。整理本大多来自<a href="https://zh.wikisource.org/">维基文库</a>（CC BY-SA），其余来自中华典藏、中国哲学书电子化计划等，每部书的页面写明来源。命盘页用到的规则都能点回原句。</p>
+
+<h2>已知的局限</h2>
+<ul>
+  <li>1970 年以前，各地时区资料不完整，个别城市的换算可能有误。</li>
+  <li>战时、边境和自行采用另一套钟点的地区，出生记录可能不是官方时间。</li>
+  <li>农历生日只能填到时辰，不能做真太阳时换算；需要的话请改填阳历。</li>
+</ul>
+
+<h2>谁在做，发现错误怎么办</h2>
+<p>司南由 Leonard Chow 制作。联系方式在<a href="privacy.html">隐私说明</a>里。报告算错的盘时，请附上出生日期、时间、城市和你认为正确的四柱。</p>
+</main>
+
+<main class="en">
+<h1>How it is calculated</h1>
+<p>Sinan does three things: it computes the calendar, reads a direction, and matches rules from classical books to your data. The same input gives the same result on any device.</p>
+
+<h2>Three kinds of content</h2>
+<table>
+  <tr><th>Classical text</th><td>Shows the book and the original Chinese sentence. Tap the title to see where it sits in the book.</td></tr>
+  <tr><th>Calendar computation</th><td>Stems and branches, solar terms, lunar dates, suitable and avoid lists. Computed by the open-source library <a href="https://github.com/6tail/lunar-javascript">lunar-javascript</a> 1.7.7. The suitable and avoid lists come from the library's tables, not from quoting one particular book.</td></tr>
+  <tr><th>Modern notes</th><td>Explanations of terms, Five Phases scores, chart strength, favourable phases and hexagram hints.</td></tr>
+</table>
+
+<h2>The Four Pillars</h2>
+<ul>
+  <li>The <b>year pillar</b> changes at the moment of Lichun (立春), and the <b>month pillar</b> at each <i>jie</i> (節) term, to the minute. The moment of birth is what counts: 15:02 on 3 February in New York and 04:02 on 4 February in Beijing are the same instant.</li>
+  <li>The <b>day pillar</b> changes at midnight. For births from 23:00 to 24:00 the day stays the same and the hour stem follows the next day, the "late Zi hour" convention. Other schools change the day at 23:00 and get a different chart.</li>
+  <li>The <b>hour pillar</b> changes every two hours, on odd hours.</li>
+  <li>Within 15 minutes of an hour, day or solar-term boundary, the result page also lists the other chart.</li>
+</ul>
+
+<h2>Birthplace, time zone and true solar time</h2>
+<ul>
+  <li>With a birth city, the clock time is converted using that city's time zone and daylight saving in that year, from the IANA time zone data. Examples: daylight saving in China from 1986 to 1991, and UTC+7:30 in Singapore before 1982.</li>
+  <li>Without a city, China Standard Time (UTC+8) is assumed.</li>
+  <li>True solar time = universal time of birth + longitude × 4 minutes + equation of time. It sets the day and hour pillars. The year and month pillars do not depend on it.</li>
+  <li>Schools differ on clock time versus true solar time. When the two give different charts, both are shown.</li>
+</ul>
+
+<h2>What has been checked</h2>
+<table>
+  <tr><th>Solar terms</th><td>All 2,400 <i>jie</i> terms from 1900 to 2099 were compared with the astronomy package PyEphem. Every one agreed to within a minute.</td></tr>
+  <tr><th>True solar time</th><td>Five dates and places were compared with solar transit times from the <a href="https://aa.usno.navy.mil/data/RS_OneDay">US Naval Observatory</a>. All agreed to within 30 seconds.</td></tr>
+  <tr><th>Device time zone</th><td>1,500 random births were computed with the device set to Singapore, New York and London. The results were identical.</td></tr>
+</table>
+<p class="dim">Last checked: 30 December 2026.</p>
+
+<h2>Five Phases scores and strength</h2>
+<p>Each heavenly stem counts 1. Hidden stems in the branches count 1, 0.5 and 0.3 in order of weight, and the month branch is multiplied by 1.5. If the day master's own phase and the phase that produces it reach 45% of the total, the chart is marked strong, otherwise weak. This is a modern simplification, not a classical rule. Schools that weigh the season and combinations in detail may judge differently.</p>
+
+<h2>The Today page</h2>
+<p>Solar-term dates and countdowns follow your device's location. Lunar dates and the suitable and avoid lists follow the Chinese calendar, which is set on Beijing time. Outside Asia, a solar term can therefore fall one day earlier than in a printed Chinese almanac.</p>
+
+<h2>The compass</h2>
+<p>Headings come from the phone's magnetometer and refer to magnetic north. Steel, vehicles and magnetic phone cases pull it off, so step away from metal and recalibrate first. We have not measured the error of individual phone models. Check important measurements with a physical compass.</p>
+
+<h2>The books</h2>
+<p>The library holds 244 books, all in the public domain, in Chinese. Most editions come from <a href="https://zh.wikisource.org/">Chinese Wikisource</a> (CC BY-SA), the rest from other online collections, and each book's page names its source. Every rule used on the chart page links back to its sentence.</p>
+
+<h2>Known limits</h2>
+<ul>
+  <li>Time zone records before 1970 are incomplete, so some cities may be converted wrongly.</li>
+  <li>In wartime, in border areas, and where people kept a different clock, a birth record may not use official time.</li>
+  <li>Lunar birth dates are entered by two-hour period only, so true solar time is not available for them. Enter the solar date instead.</li>
+</ul>
+
+<h2>Who makes this, and how to report an error</h2>
+<p>Sinan is made by Leonard Chow. Contact details are on the <a href="privacy.html">privacy page</a>. If a chart looks wrong, please send the birth date, time and city, and the pillars you expected.</p>
+</main>
+</body>
+</html>

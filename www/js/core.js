@@ -217,11 +217,27 @@
   }
 
   // ===== 黄历 =====
-  function dailyAlmanac(date) {
+  // d 之后（或当天）的节气按当地日期归日：同一个交节瞬间，在北京和纽约可能不是同一天。
+  // offset 是当地与 UTC 的差（毫秒），缺省取本机；看某人出生那天的黄历时传出生地的。
+  function solarTermsAround(d, offset) {
+    const shift = offset == null ? -d.getTimezoneOffset() * MINUTE_MS : offset;
+    const today = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    const list = [wallSolar(today - 17 * 864e5).getLunar().getPrevJieQi(false)];   // 往前够两个节气，其中必有一个「节」
+    while (list.length < 5) list.push(list[list.length - 1].getSolar().getLunar().getNextJieQi(false));
+    const terms = list.map(jq => {
+      const at = libToInstant(jq.getSolar()), day = new Date(at + shift);
+      return { name: jq.getName(), isJie: jq.isJie(), at, day: Math.floor((at + shift) / 864e5) * 864e5, month: day.getUTCMonth() + 1, date: day.getUTCDate() };
+    });
+    const current = terms.filter(t => t.day <= today).pop(), next = terms.find(t => t.day > today);
+    return { current, next, today: current.day === today ? current : null, jie: terms.filter(t => t.isJie && t.day <= today).pop() };
+  }
+
+  function dailyAlmanac(date, offset) {
     const d = date || new Date();
     const solar = Solar.fromDate(d);
     const lunar = solar.getLunar();
-    const prev = lunar.getPrevJieQi(true), next = lunar.getNextJieQi(true);
+    const terms = solarTermsAround(d, offset);
+    const monthGZ = instantToLib(terms.jie.at + MINUTE_MS).getLunar().getMonthInGanZhiExact();
     let taoYear = '', taoFest = [];
     try {
       const tao = Tao.fromLunar(lunar);
@@ -232,12 +248,12 @@
       solarText: `${solar.getYear()}年${solar.getMonth()}月${solar.getDay()}日`,
       weekText: `星期${solar.getWeekInChinese()}`,
       lunarText: `农历${lunar.getYearInGanZhi()}年${lunar.getMonthInChinese()}月${lunar.getDayInChinese()}`,
-      ganZhiText: `${lunar.getYearInGanZhi()}年 ${lunar.getMonthInGanZhi()}月 ${lunar.getDayInGanZhi()}日`,
+      ganZhiText: `${lunar.getYearInGanZhi()}年 ${monthGZ}月 ${lunar.getDayInGanZhi()}日`,
       shengXiao: lunar.getYearShengXiao(),
-      jieQiToday: lunar.getJieQi(),
-      currentJieQi: prev.getName(),
-      nextJieQi: next.getName(),
-      nextJieQiDate: `${next.getSolar().getMonth()}月${next.getSolar().getDay()}日`,
+      jieQiToday: terms.today ? terms.today.name : '',
+      currentJieQi: terms.current.name,
+      nextJieQi: terms.next.name,
+      nextJieQiDate: `${terms.next.month}月${terms.next.date}日`,
       yi: lunar.getDayYi().slice(0, 6),
       ji: lunar.getDayJi().slice(0, 6),
       taoYear, taoFest,
@@ -246,47 +262,134 @@
   }
 
   // ===== 八字 =====
-  // ===== 真太阳时换算（诸家异说·两法并列，本引擎不裁决）=====
-  // 真太阳时 = 输入钟表时 + (12:00 − 当日 solarNoon 的钟表时刻)。
-  // solarNoon 取 SunCalc.getTimes(出生日, 任意纬度1.35, 经度).solarNoon（solarNoon 对纬度不敏感）。
-  // 仅公历输入生效；幂等（返回对象置 solarTime=false，避免 computeBazi/ChartFacts 多处消费时重复换算）。
-  // 局限（如实标注于表单小字）：按本设备时区解释所填钟表时，不还原历史时区/夏令时差异。
+  // ===== 出生时刻 =====
+  // 两件事分开算，都不看设备时区：
+  //   出生瞬间（UTC）→ 年柱、月柱、大运。交节是全球同一瞬间，要拿出生瞬间去比。
+  //   当地钟表时，或由它换算的真太阳时 → 日柱、时柱。
+  // input.timeZone 是出生地的 IANA 时区名，自带历史时区与夏令时；没有出生地时按 UTC+8 理解所填钟点。
+  // 历法库的节气一律写成 UTC+8 的钟点，所以查节气前先把瞬间换成 UTC+8。
+  const MINUTE_MS = 6e4;
+  const LIB_OFFSET = 8 * 60 * MINUTE_MS;
+  const zoneFormats = new Map();
+  function zoneFormat(timeZone) {
+    if (!zoneFormats.has(timeZone)) {
+      zoneFormats.set(timeZone, new Intl.DateTimeFormat('en-US', {
+        timeZone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric',
+        hour: 'numeric', minute: 'numeric', second: 'numeric', timeZoneName: 'long',
+      }));
+    }
+    return zoneFormats.get(timeZone);
+  }
+  function zoneAt(utc, timeZone) {
+    const v = {};
+    zoneFormat(timeZone).formatToParts(new Date(utc)).forEach(p => { v[p.type] = p.value; });
+    const wall = Date.UTC(+v.year, v.month - 1, +v.day, +v.hour, +v.minute, +v.second);
+    return { offset: wall - Math.floor(utc / 1000) * 1000, dst: /Daylight|Summer/.test(v.timeZoneName || '') };
+  }
+  // 钟表时 → 瞬间。拨回那一小时同一钟点出现两次（取第一次），拨快那一小时钟点不存在。
+  function wallToInstant(wall, timeZone) {
+    const day = 1440 * MINUTE_MS;
+    const before = zoneAt(wall - day, timeZone).offset, after = zoneAt(wall + day, timeZone).offset;
+    const fits = [...new Set([before, after])].filter(o => zoneAt(wall - o, timeZone).offset === o);
+    const offset = fits.length ? Math.max(...fits) : before;
+    return { utc: wall - offset, offset, dst: zoneAt(wall - offset, timeZone).dst, repeated: fits.length > 1, skipped: !fits.length };
+  }
+  // 均时差（分钟）。Meeus《Astronomical Algorithms》第 28 章，即 NOAA 太阳计算器所用公式。
+  function equationOfTime(utc) {
+    const T = (utc / 864e5 + 2440587.5 - 2451545) / 36525, rad = Math.PI / 180;
+    const L = (280.46646 + T * (36000.76983 + 0.0003032 * T)) * rad;
+    const M = (357.52911 + T * (35999.05029 - 0.0001537 * T)) * rad;
+    const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+    const tilt = 23.439291 - T * (0.013004 + T * (1.64e-7 - 5.04e-7 * T)) + 0.00256 * Math.cos((125.04 - 1934.136 * T) * rad);
+    const y = Math.tan(tilt * rad / 2) ** 2;
+    return 4 / rad * (y * Math.sin(2 * L) - 2 * e * Math.sin(M) + 4 * e * y * Math.sin(M) * Math.cos(2 * L)
+      - 0.5 * y * y * Math.sin(4 * L) - 1.25 * e * e * Math.sin(2 * M));
+  }
+  const solarWall = s => Date.UTC(s.getYear(), s.getMonth() - 1, s.getDay(), s.getHour(), s.getMinute(), s.getSecond());
+  function wallSolar(ms) {
+    const d = new Date(ms);
+    return Solar.fromYmdHms(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds());
+  }
+  const instantToLib = utc => wallSolar(utc + LIB_OFFSET);              // 瞬间 → 历法库的 UTC+8 钟点
+  const libToInstant = solar => solarWall(solar) - LIB_OFFSET;          // 历法库给的交节钟点 → 瞬间
+
+  // 返回 { utc 出生瞬间, wall 所填钟表时, local 定日柱时柱用的时间, … }；wall/local 是写成 UTC 毫秒的钟点。
+  function birthMoment(input) {
+    const typed = input.isLunar
+      ? solarWall(Lunar.fromYmdHms(input.year, input.month, input.day, input.hour, input.minute || 0, 0).getSolar())
+      : Date.UTC(input.year, input.month - 1, input.day, input.hour, input.minute || 0);
+    if (typeof input.birthUtc === 'number') return { utc: input.birthUtc, wall: typed, local: typed, timeZone: input.timeZone || null };
+    const timeZone = (!input.isLunar && input.timeZone) || null;
+    const at = timeZone ? wallToInstant(typed, timeZone)
+      : { utc: typed - LIB_OFFSET, offset: LIB_OFFSET, dst: false, repeated: false, skipped: false };
+    const moment = Object.assign(at, { wall: typed, local: typed, timeZone, solarTime: false });
+    if (input.solarTime === true && timeZone && Number.isFinite(input.longitude)) {
+      moment.solarTime = true;
+      moment.local = at.utc + (input.longitude * 4 + equationOfTime(at.utc)) * MINUTE_MS;
+    }
+    return moment;
+  }
+  // 把换算结果写回 input，供多处复用；birthUtc 保证重复调用不会再换算一次。
   function solarAdjustInput(input) {
-    if (!input || input.isLunar || input.solarTime !== true) return input;
-    const lng = input.longitude;
-    if (typeof lng !== 'number' || !isFinite(lng)) return input;
-    const SC = (typeof window !== 'undefined' && window.SunCalc) ? window.SunCalc
-      : (typeof SunCalc !== 'undefined' ? SunCalc : null);
-    if (!SC || typeof SC.getTimes !== 'function') return input;
-    const base = new Date(input.year, input.month - 1, input.day, input.hour, input.minute || 0, 0);
-    if (isNaN(base.getTime())) return input;
-    const t = SC.getTimes(base, 1.35, lng);
-    const sn = t && t.solarNoon;
-    if (!(sn instanceof Date) || isNaN(sn.getTime())) return input;
-    const localNoon = new Date(input.year, input.month - 1, input.day, 12, 0, 0, 0);
-    const adj = new Date(base.getTime() + (localNoon.getTime() - sn.getTime())); // Date 算术天然处理跨日界（23:xx→次日→日柱进位）
-    if (isNaN(adj.getTime())) return input;
+    if (!input || input.isLunar || typeof input.birthUtc === 'number' || !input.timeZone) return input;
+    const m = birthMoment(input), d = new Date(m.local);
     return Object.assign({}, input, {
-      solarTime: false,
-      year: adj.getFullYear(), month: adj.getMonth() + 1, day: adj.getDate(),
-      hour: adj.getHours(), minute: adj.getMinutes()
+      solarTime: false, birthUtc: m.utc,
+      year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(),
+      hour: d.getUTCHours(), minute: d.getUTCMinutes(),
     });
+  }
+  // local 定日柱、时柱、农历日期；term 定年柱、月柱、大运。
+  function birthSolars(input) {
+    const m = birthMoment(input);
+    return { local: wallSolar(m.local), term: instantToLib(m.utc) };
+  }
+  // 出生时间离换柱的分界有多近：差几分钟就会变成另一张盘的，把另一张盘也算出来。
+  // 没有出生地时，按 UTC+8 比节气可能差出十几小时，所以交节前后一天内单独提醒。
+  const EDGE_MINUTES = 15;
+  function birthEdges(input) {
+    const m = birthMoment(input), fixed = Object.assign({}, solarAdjustInput(input), { birthUtc: m.utc });
+    const pillarsOf = change => computeBazi(Object.assign({}, fixed, change)).pillars.map(p => p.gz);
+    const now = pillarsOf({}), edges = [];
+    const add = (kind, minutes, gz, extra) => {
+      const changed = [0, 1, 2, 3].filter(i => gz[i] !== now[i]);
+      if (changed.length) edges.push(Object.assign({ kind, minutes, changed, pillars: gz }, extra));
+    };
+    // 农历只填到时辰，没有分钟可比；交节放宽到一小时。
+    const slack = input.isLunar ? 60 : EDGE_MINUTES;
+    const dayStart = Math.floor(m.local / 864e5) * 864e5;
+    const minute = Math.floor((m.local - dayStart) / MINUTE_MS);
+    if (!input.isLunar) [0, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 24].forEach(hour => {
+      const gap = hour * 60 - minute;                                   // >0 还没到分界，≤0 已过
+      if (gap > EDGE_MINUTES || gap < -EDGE_MINUTES) return;
+      const d = new Date(dayStart + (hour * 60 - (gap > 0 ? 0 : 1)) * MINUTE_MS);
+      add(hour % 24 ? 'hour' : 'day', gap, pillarsOf({
+        isLunar: false, year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(),
+        hour: d.getUTCHours(), minute: d.getUTCMinutes(),
+      }), { hour: hour % 24 });
+    });
+    const lunar = instantToLib(m.utc).getLunar();
+    [lunar.getPrevJie(), lunar.getNextJie()].forEach(jie => {
+      const at = libToInstant(jie.getSolar());
+      const gap = Math.round((at - m.utc) / MINUTE_MS);
+      const near = Math.abs(gap) <= slack;
+      const placeMatters = !m.timeZone && gap >= -6 * 60 && gap <= 20 * 60;   // 各地时区 UTC−12 至 +14
+      if (near || placeMatters) {
+        add(near ? 'term' : 'place', gap, pillarsOf({ birthUtc: at + (gap > 0 ? 1 : -1) * MINUTE_MS }),
+          { term: jie.getName(), at, atWall: at + m.offset });
+      }
+    });
+    return edges;
   }
 
   function computeBazi(input) {
-    // input: {name, gender:'乾造'|'坤造', isLunar, year, month, day, hour, minute, solarTime?, longitude?}
-    input = solarAdjustInput(input); // 开启真太阳时则重排至换算后时刻（时柱/子时跨日的日柱由 lunar 重算）
-    let solar;
-    if (input.isLunar) {
-      solar = Lunar.fromYmdHms(input.year, input.month, input.day, input.hour, input.minute || 0, 0).getSolar();
-    } else {
-      solar = Solar.fromYmdHms(input.year, input.month, input.day, input.hour, input.minute || 0, 0);
-    }
-    const lunar = solar.getLunar();
-    const ec = lunar.getEightChar();
+    // input: {name, gender:'乾造'|'坤造', isLunar, year, month, day, hour, minute, timeZone?, solarTime?, longitude?}
+    const { local, term } = birthSolars(input);
+    const lunar = local.getLunar(), termLunar = term.getLunar();
+    const ec = lunar.getEightChar(), termEc = termLunar.getEightChar();
     const pillars = [
-      mkPillar('年柱', ec.getYear(), ec.getYearGan(), ec.getYearZhi(), ec.getYearHideGan(), ec.getYearNaYin()),
-      mkPillar('月柱', ec.getMonth(), ec.getMonthGan(), ec.getMonthZhi(), ec.getMonthHideGan(), ec.getMonthNaYin()),
+      mkPillar('年柱', termEc.getYear(), termEc.getYearGan(), termEc.getYearZhi(), termEc.getYearHideGan(), termEc.getYearNaYin()),
+      mkPillar('月柱', termEc.getMonth(), termEc.getMonthGan(), termEc.getMonthZhi(), termEc.getMonthHideGan(), termEc.getMonthNaYin()),
       mkPillar('日柱', ec.getDay(), ec.getDayGan(), ec.getDayZhi(), ec.getDayHideGan(), ec.getDayNaYin()),
       mkPillar('时柱', ec.getTime(), ec.getTimeGan(), ec.getTimeZhi(), ec.getTimeHideGan(), ec.getTimeNaYin()),
     ];
@@ -312,7 +415,7 @@
       ? [CONTROLS[dmEl], GENERATES[dmEl], CONTROLLED_BY[dmEl]]
       : [GENERATED_BY[dmEl], dmEl];
     const unfavorable = isStrong ? [dmEl, GENERATED_BY[dmEl]] : [CONTROLLED_BY[dmEl], CONTROLS[dmEl], GENERATES[dmEl]];
-    const sx = typeof lunar.getYearShengXiaoByLiChun === 'function' ? lunar.getYearShengXiaoByLiChun() : lunar.getYearShengXiao();
+    const sx = typeof termLunar.getYearShengXiaoByLiChun === 'function' ? termLunar.getYearShengXiaoByLiChun() : termLunar.getYearShengXiao();
     return {
       pillars, dm, dmEl, scores, ratio, isStrong, favorable, unfavorable,
       shengXiao: sx,
@@ -362,16 +465,9 @@
   function computeBaZhai(input) {
     // 风水年（立春为界）：直接取八字年柱天干（EightChar 以精确立春时刻定年），
     // 与本引擎八字年柱同源、精确到时刻；公历年 Y 的年干恒为 GAN_CHARS[(Y-4)%10]，对不上即生于立春前、归上一年。
-    input = solarAdjustInput(input); // 与八字盘同口径：开启真太阳时则用换算后时刻定风水年
-    let solar;
-    if (input.isLunar) {
-      solar = Lunar.fromYmdHms(input.year, input.month, input.day, input.hour, input.minute || 0, 0).getSolar();
-    } else {
-      solar = Solar.fromYmdHms(input.year, input.month, input.day, input.hour, input.minute || 0, 0);
-    }
-    const lunar = solar.getLunar();
-    const y = solar.getYear();
-    const ecYearGan = lunar.getEightChar().getYearGan(); // 立春时刻级年干，与八字年柱口径一致
+    const { term } = birthSolars(input);
+    const y = term.getYear();
+    const ecYearGan = term.getLunar().getEightChar().getYearGan(); // 立春时刻级年干，与八字年柱口径一致
     const fsYear = GAN_CHARS[((y - 4) % 10 + 10) % 10] === ecYearGan ? y : y - 1;
     const gua = mingGua(fsYear, input.gender);
     const isEast = EAST_GROUP.includes(gua);
@@ -1277,11 +1373,12 @@
   function dayElements(date) {
     const d = date || new Date();
     const ec = Solar.fromDate(d).getLunar().getEightChar();
+    const termEc = instantToLib(d.getTime()).getLunar().getEightChar();
     const scores = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 };
     const add = (el, w) => { if (el && scores[el] != null) scores[el] += w; };
     const gw = [0.8, 1.0, 1.4, 1.2];             // 年/月/日/时
-    [ec.getYearGan(), ec.getMonthGan(), ec.getDayGan(), ec.getTimeGan()].forEach((g, i) => add(GAN_EL[g], gw[i]));
-    [ec.getYearZhi(), ec.getMonthZhi(), ec.getDayZhi(), ec.getTimeZhi()].forEach((z, i) => add(ZHI_EL[z], gw[i] * 0.8));
+    [termEc.getYearGan(), termEc.getMonthGan(), ec.getDayGan(), ec.getTimeGan()].forEach((g, i) => add(GAN_EL[g], gw[i]));
+    [termEc.getYearZhi(), termEc.getMonthZhi(), ec.getDayZhi(), ec.getTimeZhi()].forEach((z, i) => add(ZHI_EL[z], gw[i] * 0.8));
     const h = meihuaByDate(d);
     if (TRIGRAMS[h.upper]) add(TRIGRAMS[h.upper].el, 0.8);
     if (TRIGRAMS[h.lower]) add(TRIGRAMS[h.lower].el, 0.8);
@@ -1857,7 +1954,7 @@
     TRIGRAMS, TRIGRAM_LINES, HOUTIAN_ORDER, MOUNTAINS, MOUNTAIN_EL,
     norm, mountainAt, trigramAt, directionReading,
     meihuaCast, meihuaByDate, quoteOfDay, selectOpeningQuote, dailyAlmanac,
-    computeBazi, solarAdjustInput, GOALS, adviseGoal,
+    computeBazi, solarAdjustInput, birthMoment, birthSolars, birthEdges, instantToLib, libToInstant, GOALS, adviseGoal,
     mingGua, bazhaiStar, computeBaZhai, BAZHAI_STARS,
     xkGetYun, xkPeriodPlate, xkFlyStars, xkComputeXuanKong, xkStarVigor, xkChartPattern, xkHeShiPattern, xkLianzhuSanBan, xkFuMuSanBan, xkFuyinFanyin, xkMonthFuyinFanyin, xkDoubleStarPattern, xkJiaoJianSha, xkLingZhengPattern, xkChengMenJue, xkCuiWang, xkAnnualPlateOverview, xkMonthPlateOverview, xkTriplateOverview, XK_TRIG_DIR,
     mountain24At, xkComputeXuanKong24, XK_MTN24,

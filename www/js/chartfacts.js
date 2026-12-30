@@ -1,6 +1,6 @@
 // ChartFacts —— 八字事实层（命理域 RuleKit 谓词的唯一输入）。
 //
-// 输入：排盘 input（{gender:'乾造'|'坤造', isLunar, year, month, day, hour, minute}）。
+// 输入：排盘 input（{gender:'乾造'|'坤造', isLunar, year, month, day, hour, minute, timeZone?}）。
 // 依赖：全局 Lunar/Solar（lunar-javascript，提供十神/十二长生/大运）+ window.DaoCore（五行表、computeBazi、computeBaZhai）。
 // 产出：一个纯数据 facts 对象，供 RuleKit.evaluate 逐谓词查表求值（无 DOM、无判断）。
 //
@@ -126,11 +126,7 @@
   function build(input, opts) {
     opts = opts || {};
     var tables = opts.tables || { branch: null, shensha: null };
-    var solar = input.isLunar
-      ? Lunar.fromYmdHms(input.year, input.month, input.day, input.hour, input.minute || 0, 0).getSolar()
-      : Solar.fromYmdHms(input.year, input.month, input.day, input.hour, input.minute || 0, 0);
-    var lunar = solar.getLunar();
-    var ec = lunar.getEightChar();
+    var termEc = C.birthSolars(input).term.getLunar().getEightChar();   // 只用来起大运：顺逆与起运岁数看出生瞬间离交节多远
     var bz = C.computeBazi(input);
     var bazhai = null;
     try { bazhai = C.computeBaZhai(input); } catch (_) {}
@@ -143,14 +139,11 @@
     var dayGan = bz.dm;
 
     // 十神
-    var tenGodGan = {
-      year: ec.getYearShiShenGan(), month: ec.getMonthShiShenGan(),
-      day: ec.getDayShiShenGan(), hour: ec.getTimeShiShenGan()
-    };
-    var tenGodZhi = {
-      year: ec.getYearShiShenZhi() || [], month: ec.getMonthShiShenZhi() || [],
-      day: ec.getDayShiShenZhi() || [], hour: ec.getTimeShiShenZhi() || []
-    };
+    var tenGodGan = {}, tenGodZhi = {};
+    POS_KEYS.forEach(function (p) {
+      tenGodGan[p] = p === 'day' ? '日主' : shiShen(dayGan, pillars[p].gan);
+      tenGodZhi[p] = pillars[p].hidden.map(function (g) { return shiShen(dayGan, g); });
+    });
     var tenGodAll = [];
     POS_KEYS.forEach(function (p) {
       if (tenGodGan[p] && tenGodGan[p] !== '日主') tenGodAll.push(tenGodGan[p]);
@@ -168,11 +161,10 @@
     // 大运（当前）
     var luck = null;
     try {
-      var yun = ec.getYun(input.gender === '乾造' ? 1 : 0);
+      var yun = termEc.getYun(input.gender === '乾造' ? 1 : 0);
       var list = yun.getDaYun(10);
       var now = opts.now || new Date();
-      var nowEc = Solar.fromDate(now).getLunar().getEightChar();
-      var calYear = now.getFullYear();
+            var calYear = now.getFullYear();
       var cur = null;
       for (var i = 0; i < list.length; i++) {
         var d = list[i];
@@ -194,7 +186,7 @@
     // 流年（当前立春年）
     var year = null;
     try {
-      var yEc = (opts.now ? Solar.fromDate(opts.now) : Solar.fromDate(new Date())).getLunar().getEightChar();
+      var yEc = C.instantToLib((opts.now || new Date()).getTime()).getLunar().getEightChar();
       year = { gan: yEc.getYearGan(), zhi: yEc.getYearZhi(), calYear: (opts.now || new Date()).getFullYear() };
     } catch (_) { year = null; }
 

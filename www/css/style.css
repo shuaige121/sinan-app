@@ -150,6 +150,8 @@ body {
 h1.page-title { font-size: 17px; letter-spacing: 5px; text-align: center; padding: 12px 0 14px; font-weight: 600; }
 .dim { color: var(--paper-dim); font-size: 13px; }
 .gold { color: var(--gold); }
+.site-foot { font-size: 12px; text-align: center; padding: 6px 4px 14px; }
+.site-foot a { color: var(--gold-soft); display: inline-block; padding: 8px 10px; }
 .disclaimer { font-size: 11px; color: rgba(201, 192, 168, .72); line-height: 1.7; padding: 2px 4px 10px; }
 
 /* ===== 底部 tab ===== */
@@ -511,20 +513,17 @@ h1.page-title { font-size: 17px; letter-spacing: 5px; text-align: center; paddin
   padding-bottom: 5px; margin-bottom: 6px; border-bottom: var(--hairline) solid var(--border-soft);
 }
 .gjl-group-title em { font-style: normal; color: var(--paper-dim); font-size: 11px; margin-left: 6px; }
-/* 单条论断：第一眼是“与你有关”的白话；古文只在 evidence 中出现。 */
+/* 单条：书名 → 原文 → 白话译文 */
 .gjl-item {
   margin: 8px 0; padding: 11px 12px 10px; border-radius: var(--radius-sm);
   border: var(--hairline) solid rgba(201, 162, 39, .18); background: rgba(255, 255, 255, .018);
 }
 .gjl-personal-head { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
-.gjl-you { font-size: 10px; color: var(--ink); background: var(--gold-soft); border-radius: var(--radius-pill); padding: 2px 7px; letter-spacing: .08em; }
 .gjl-topic { font-size: 11px; color: var(--paper-dim); letter-spacing: .05em; }
-.gjl-personal-text { font-size: 14px; color: var(--paper); line-height: 1.75; margin: 0; }
-.gjl-evidence { margin-top: 8px; }
-.gjl-evidence > summary { color: var(--gold-soft); font-size: 11px; cursor: pointer; list-style: none; padding: 3px 0; }
-.gjl-evidence > summary::-webkit-details-marker { display: none; }
-.gjl-evidence > summary::before { content: '＋ '; }
-.gjl-evidence[open] > summary::before { content: '－ '; }
+.gjl-quote { font-family: "Songti SC", "Noto Serif SC", "STSong", serif; font-size: 16px; line-height: 1.7; color: var(--paper); margin: 0; }
+.gjl-personal-text { font-size: 13px; color: var(--paper-dim); line-height: 1.75; margin: 5px 0 0; }
+.gjl-by { font-size: 11px; border: var(--hairline) solid var(--border-soft); border-radius: 3px; padding: 0 4px; margin-right: 6px; }
+.gjl-personal-head .gjl-src { color: var(--gold-soft); border-bottom-color: currentColor; }
 /* 衡符（极小极性点，负面无红底无动效；−2 仅一圈朱砂 hairline 外环） */
 .gjl-pol { flex: none; width: 8px; height: 8px; border-radius: 50%; position: relative; box-sizing: border-box; }
 .gjl-pol.gjl-p2 { background: var(--gold); }
@@ -533,10 +532,6 @@ h1.page-title { font-size: 17px; letter-spacing: 5px; text-align: center; paddin
 .gjl-pol.gjl-n1 { background: #6b6252; }
 .gjl-pol.gjl-n2 { background: #4a453c; box-shadow: 0 0 0 1px var(--cinnabar); }
 /* 纸面缩略笺：--paper 底、繁体原字、金无（除溯源 chip） */
-.gjl-jian {
-  background: var(--paper); border-radius: var(--radius-sm); box-shadow: var(--paper-lift);
-  margin: 6px 0 0; padding: 9px 11px 8px;
-}
 .gjl-orig { font-family: "Songti SC", "Noto Serif SC", "STSong", serif; font-size: var(--fs-4); line-height: 1.5; color: var(--ink); letter-spacing: .02em; }
 .gjl-bai { font-size: var(--fs-1); line-height: 1.6; color: #4a453c; margin: 5px 0 0 1px; padding-left: 8px; border-left: var(--hairline) solid #b9af94; }
 .gjl-cite { display: flex; align-items: center; gap: 8px; margin-top: 7px; }

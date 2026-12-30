@@ -7,13 +7,14 @@
   const countryPromises = new Map();
 
   async function fetchJson(path) {
-    const response = await fetch(path, { cache: 'force-cache' });
+    // 数据格式换过一次（加了时区），版本号让浏览器不再拿旧缓存。
+    const response = await fetch(`${path}?v=2`, { cache: 'force-cache' });
     if (!response.ok) throw new Error(`Place data request failed: ${response.status}`);
     return response.json();
   }
 
   global.SinanBirthPlaces = Object.freeze({
-    version: 1,
+    version: 2,
     loadCountries() {
       if (!countriesPromise) countriesPromise = fetchJson(`${BASE}/countries.json`).then(data => data.countries || []);
       return countriesPromise;

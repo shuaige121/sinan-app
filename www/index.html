@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
-<link rel="stylesheet" href="css/style.css?v=20261230a">
+<link rel="stylesheet" href="css/style.css?v=20261230b">
 </head>
 <body>
 
@@ -137,7 +137,7 @@
       <div class="tl-detail" id="today-liunian"></div>
     </div>
   </div>
-  <p class="disclaimer"></p>
+  <p class="site-foot"><a href="method.html" data-i18n="foot.method">计算方法与出处</a><a href="privacy.html" data-i18n="foot.privacy">隐私说明</a></p>
 </section>
 
 <!-- 堪舆：地图打底 + 悬浮 HUD 罗盘 -->
@@ -539,7 +539,7 @@
       </div>
       <input type="hidden" id="bazi-datetime">
       <details class="bz-adv" id="bazi-solar-adv">
-        <summary data-i18n="bazi.adv_summary">按出生地校正时间（选填）</summary>
+        <summary data-i18n="bazi.adv_summary">出生城市与太阳时间（选填）</summary>
         <div class="bz-adv-body">
           <label class="bz-adv-toggle" data-i18n-node="bazi.solar_toggle"><input type="checkbox" id="bazi-solar-toggle"> 按出生地校正太阳时间<span class="dim" data-i18n="bazi.solar_toggle_hint">（不确定就保持关闭）</span></label>
           <div class="bz-place-row">
@@ -551,7 +551,7 @@
             <input type="number" id="bazi-lng" step="0.1" min="-180" max="180" inputmode="decimal" placeholder="城市经度自动填入（可精确修改）">
             <button type="button" id="bazi-lng-locate" class="bz-lng-locate" data-i18n="bazi.lng_locate">用当前定位填入</button>
           </div>
-          <p class="form-hint" data-i18n="bazi.solar_formula_hint">只有开启上面的校正时才需要选择出生地。系统会按当地经度调整时间；很早的历史时区与夏令时可能仍有误差。</p>
+          <p class="form-hint" data-i18n="bazi.solar_formula_hint">选了出生城市，会按当地当年的时区和夏令时核对交节时刻；再打开上面的开关，日柱和时柱改按太阳时间排。没选城市就按北京时间核对。</p>
         </div>
       </details>
     </div>
@@ -611,7 +611,7 @@
     </div>
     <button class="burn" id="btn-burn" data-i18n="bazi.btn_burn">删除这份本机八字资料</button>
   </div>
-  <p class="disclaimer"></p>
+  <p class="site-foot"><a href="method.html" data-i18n="foot.method">计算方法与出处</a><a href="privacy.html" data-i18n="foot.privacy">隐私说明</a></p>
 </section>
 
 <!-- 藏书阁：典籍阁 iframe。首次切到本 tab 才 lazy 加载（app.js loadShuge）；加载前显骨架；
@@ -715,8 +715,8 @@
 <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.7/lunar.js" integrity="sha384-CkiJVUh8zHLFNZYeiszeRw7KEWYDIf1yIZ+jVnZt+omUzQLv2ilCE94w1VItn8uH" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet-rotate@0.2.8/dist/leaflet-rotate.js" integrity="sha384-MtIdllebpZyms2pw9K3YJl8BEqrKNQCdSFAySjeglab6z2PkeFdF4Lb9cDsnxQuG" crossorigin="anonymous"></script>
-<script src="js/i18n/zh.js?v=20261230a"></script>
-<script src="js/i18n/en.js?v=20260813f"></script>
+<script src="js/i18n/zh.js?v=20261230b"></script>
+<script src="js/i18n/en.js?v=20261230b"></script>
 <script src="js/i18n.js?v=20260706a"></script>
 <script src="js/vendor/suncalc.js?v=20260703a"></script>
 <script src="js/quotes-bazhai.js?v=20260703a"></script>
@@ -724,8 +724,8 @@
 <script src="js/cite-popover.js?v=20260703a"></script>
 <script src="js/plain-glossary.js?v=20260813f"></script>
 <script src="js/quotes-opening.js?v=20260703a"></script>
-<script src="js/core.js?v=20260815b"></script>
-<script src="js/chartfacts.js?v=20260705a"></script>
+<script src="js/core.js?v=20261230b"></script>
+<script src="js/chartfacts.js?v=20261230b"></script>
 <script src="js/rulekit.js?v=20260705a"></script>
 <script src="js/personal-calendar.js?v=20260815b"></script>
 <script src="js/xingsha.js?v=20260703a"></script>
@@ -733,8 +733,8 @@
 <script src="js/floorplan.js?v=20260703a"></script>
 <script src="js/ai-reading.js?v=20260706a"></script>
 <script src="js/share-card.js?v=20260707a"></script>
-<script src="js/birth-places.js?v=20260812a"></script>
-<script src="js/app.js?v=20261230a"></script>
+<script src="js/birth-places.js?v=20261230b"></script>
+<script src="js/app.js?v=20261230b"></script>
 <script src="js/qa-engine.js?v=20260706a"></script>
 <script src="js/ics-export.js?v=20260703a"></script>
 </body>

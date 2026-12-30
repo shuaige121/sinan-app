@@ -932,18 +932,16 @@
     冬: '冬三月，此謂閉藏。水冰地坼，無擾乎陽。',
   };
   // 节气推算（下一节气名 + 精确交节时刻 + 倒计时粒度）：供节气卡与「岁时」摘要共用，不重复两份。
-  // lunar-js 直取 getNextJieQi/getPrevJieQi（与黄历卡同源）；交节时刻由 JieQi.getSolar() 组 JS Date。
+  // lunar-js 直取 getNextJieQi/getPrevJieQi；库里的钟点是 UTC+8，经 C.libToInstant 换成瞬间后，倒计时和显示才符合本机所在地。
   function computeJieqi(now) {
     now = now || new Date();
     if (typeof Solar === 'undefined') return null;
     let nextName = '', curName = '', jqDate = null;
     try {
-      const lunar = Solar.fromDate(now).getLunar();
-      const nj = lunar.getNextJieQi(true), pj = lunar.getPrevJieQi(true);
+      const lunar = C.instantToLib(now.getTime()).getLunar();
+      const nj = lunar.getNextJieQi(false), pj = lunar.getPrevJieQi(false);
       nextName = nj.getName(); curName = pj.getName();
-      const s = nj.getSolar();
-      jqDate = new Date(s.getYear(), s.getMonth() - 1, s.getDay(), s.getHour(), s.getMinute(),
-        typeof s.getSecond === 'function' ? s.getSecond() : 0);
+      jqDate = new Date(C.libToInstant(nj.getSolar()));
     } catch (e) { return null; }
     if (!nextName || !jqDate || isNaN(jqDate.getTime())) return null;
     const diffMs = jqDate.getTime() - now.getTime();
@@ -2415,11 +2413,11 @@
   const BZQ_SCHOOL = { 'yangzhai-sanyao': '阳宅 · 三要', 'bazhai-mingjing': '八宅 · 游年', 'yangzhai-shishu': '阳宅 · 十书' };
   const TEASER_MAX = 14;                        // teaser 原句摘要字数上限（超出加省略号）
   let quoteOverlayShown = false, bzqTrigram = null, bzqLayer = null;
-  // EN 引文卡辅助：原句照排 + site translation 行（§5.1）；八星站方注英译；无译文回落 forthcoming。
+  // EN 引文卡辅助：原句照排 + site translation 行（§5.1）；八星站方注英译；没有译文就只显示原句。
   function quoteSiteTrEN(orig) {
     if (!orig) return '';
     const k = 'en.quote.tr.' + orig;
-    return hasKey(k) ? (tt('en.quote.site_tr_prefix') + tt(k)) : tt('en.quote.forthcoming');
+    return hasKey(k) ? (tt('en.quote.site_tr_prefix') + tt(k)) : '';
   }
   function bzqStarNoteEN(star, fallback) {
     const k = 'en.bazhai.star.' + star;
@@ -3208,7 +3206,7 @@
       ['二十四山向环', '罗盘定向说明', null, ''],
       ['游年八星环', '《八宅明镜》', 'bazhai-dayouniange', ''],
       ['流年方位弧', '《协纪辨方书》卷三', 'xinji-bianfang', ''],
-      ['宜忌 · 吉神体系', '《协纪辨方书》', 'xinji-bianfang', '现代页面呈现'],
+      ['宜忌 · 吉神', '历法库 lunar-javascript 推算', null, ''],
       ['时辰 · 月建游标', '传统干支纪时', null, ''],
     ];
     let h = '<button class="db-close" type="button" aria-label="翻回盘面">✕</button>';
@@ -6412,6 +6410,11 @@
       hintEl.setAttribute('role', isError ? 'alert' : 'status');
     }
     function daysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
+    // 只拆字段，不经过 Date：本机时区拨快那一小时里的钟点会被 Date 悄悄改掉。
+    function birthFields(value) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value || '');
+      return m && { year: +m[1], month: +m[2], day: +m[3], hour: +m[4], minute: +m[5] };
+    }
     function syncBirthDateTime(markInvalid) {
       const values = birthSegments.map(part => part.el.value);
       // 分钟可留空：时辰的分界都在整点，分钟只在开「真太阳时」时才影响结果。
@@ -6432,10 +6435,8 @@
       let valid = complete && !problem;
       if (valid) {
         const y = +values[0], m = +values[1], d = +values[2], h = +values[3], minute = +values[4];
-        const check = new Date(y, m - 1, d, h, minute);
-        valid = check.getFullYear() === y && check.getMonth() === m - 1 && check.getDate() === d
-          && check.getHours() === h && check.getMinutes() === minute;
-        if (valid && check.getTime() > Date.now()) {
+        valid = d <= daysInMonth(y, m);
+        if (valid && new Date(y, m - 1, d, h, minute).getTime() > Date.now()) {
           // 还没到的时刻不能排盘：原校验只卡年份 ≤ 今年，于是今年更晚的日期照样放行，
           // 等于给一个还没出生的人出命盘。
           valid = false;
@@ -6533,7 +6534,14 @@
     const countryInput = $('bazi-country-search'), regionInput = $('bazi-region-search'), cityInput = $('bazi-city-search');
     const countryList = $('bazi-country-options'), regionList = $('bazi-region-options'), cityList = $('bazi-city-options');
     const birthPlaceApi = window.SinanBirthPlaces;
-    let birthCountries = [], activeBirthCountry = null, birthPlaceToken = 0;
+    let birthCountries = [], activeBirthCountry = null, birthPlaceToken = 0, birthTimeZone = null;
+    // 经度和时区总是一起定、一起清。
+    function setBirthPlace(longitude, timeZone) {
+      $('bazi-lng').value = longitude == null ? '' : longitude;
+      birthTimeZone = timeZone || null;
+    }
+    const cityTimeZone = city => (city && activeBirthCountry && activeBirthCountry.t || [])[city && city[4] || 0] || null;
+    const setBirthCity = city => setBirthPlace(city ? Number(city[3]).toFixed(2) : null, cityTimeZone(city));
     const usStateCodes = new Set('AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC'.split(' '));
     const legacyCnCities = {
       beijing: '北京市', shanghai: '上海市', guangzhou: '广州市', shenzhen: '深圳市', chengdu: '成都市',
@@ -6693,7 +6701,7 @@
         if (!String(value || '').trim()) {
           countrySel.value = '';
           clearBirthRegions();
-          $('bazi-lng').value = '';
+          setBirthPlace(null);
         }
         return;
       }
@@ -6701,7 +6709,7 @@
       if (countrySel.value === country[0] && activeBirthCountry) return;
       countrySel.value = country[0];
       await fillBirthRegions(country[0], '', '');
-      $('bazi-lng').value = '';
+      setBirthPlace(null);
     }
     function chooseBirthRegion(value) {
       const region = regionsForCountry(activeBirthCountry).find(row => matchesPlace(value, row));
@@ -6709,14 +6717,14 @@
         if (!String(value || '').trim()) {
           regionSel.value = '';
           fillBirthCities('', '');
-          $('bazi-lng').value = '';
+          setBirthPlace(null);
         }
         return;
       }
       regionInput.value = regionLabel(region);
       regionSel.value = region[0];
       fillBirthCities(region[0], '');
-      $('bazi-lng').value = '';
+      setBirthPlace(null);
     }
     function chooseBirthCity(value) {
       const region = activeBirthCountry && (activeBirthCountry.s || []).find(item => item[0] === regionSel.value);
@@ -6724,13 +6732,13 @@
       if (!city) {
         if (!String(value || '').trim()) {
           citySel.value = '';
-          $('bazi-lng').value = '';
+          setBirthPlace(null);
         }
         return;
       }
       cityInput.value = cityInputLabel(city, region[3] || []);
       citySel.value = city[0];
-      $('bazi-lng').value = Number(city[3]).toFixed(2);
+      setBirthCity(city);
     }
     clearBirthRegions();
     fillBirthCountries('');
@@ -6748,15 +6756,15 @@
     });
     countrySel.addEventListener('change', async () => {
       await fillBirthRegions(countrySel.value, '', '');
-      $('bazi-lng').value = '';
+      setBirthPlace(null);
     });
     regionSel.addEventListener('change', () => {
       fillBirthCities(regionSel.value, '');
-      $('bazi-lng').value = '';
+      setBirthPlace(null);
     });
     citySel.addEventListener('change', () => {
       const city = selectedBirthCity();
-      $('bazi-lng').value = city ? Number(city[3]).toFixed(2) : '';
+      setBirthCity(city);
     });
     // 排盘可用性：两种模式都必须真的填过才放行。
     // 此前农历模式的四个下拉被预填成 1995/6/15/午时，勾一下「农历」就能一个字不输地
@@ -6854,8 +6862,8 @@
       const v = $('bazi-datetime').value;
       if (!v || typeof window.Solar === 'undefined') return;
       try {
-        const dt = new Date(v);
-        const l = window.Solar.fromYmdHms(dt.getFullYear(), dt.getMonth() + 1, dt.getDate(), dt.getHours(), dt.getMinutes(), 0).getLunar();
+        const f = birthFields(v);
+        const l = window.Solar.fromYmdHms(f.year, f.month, f.day, f.hour, f.minute, 0).getLunar();
         ySel.value = String(l.getYear());
         fillMonths(l.getYear());
         const lm = String(l.getMonth());           // 负数=闰月
@@ -6863,7 +6871,7 @@
         fillDays(l.getYear(), +mSel.value);
         const ld = String(l.getDay());
         if (Array.prototype.some.call(dSel.options, o => o.value === ld)) dSel.value = ld;
-        scSel.value = String(Math.floor(((dt.getHours() + 1) % 24) / 2)); // 子时含 23:00 与 00:00
+        scSel.value = String(Math.floor(((f.hour + 1) % 24) / 2)); // 子时含 23:00 与 00:00
       } catch (e) { /* 换算不出来就保持空，绝不填默认值 */ }
     }
 
@@ -6887,9 +6895,19 @@
       } else {
         setBirthSegments(input);
         const hasLng = typeof input.longitude === 'number' && isFinite(input.longitude);
-        if ($('bazi-lng')) $('bazi-lng').value = hasLng ? input.longitude : '';
-        fillBirthCountries(input.country || '').then(() => fillBirthRegions(input.country || '', input.region || '', input.city || ''));
-        if ($('bazi-solar-toggle')) $('bazi-solar-toggle').checked = !!(input.solarTime && hasLng);
+        setBirthPlace(hasLng ? input.longitude : null, input.timeZone);
+        fillBirthCountries(input.country || '')
+          .then(() => fillBirthRegions(input.country || '', input.region || '', input.city || ''))
+          .then(() => {
+            // 早先存下的生辰没有时区：城市还在，就补上并重排一次。
+            const zone = !input.timeZone && savedInput === input ? cityTimeZone(selectedBirthCity()) : null;
+            if (!zone) return;
+            birthTimeZone = input.timeZone = zone;
+            localStorage.setItem('bazi-input', JSON.stringify(input));
+            renderBazi(input);
+            renderToday();
+          });
+        if ($('bazi-solar-toggle')) $('bazi-solar-toggle').checked = !!input.solarTime;
         const adv = $('bazi-solar-adv'); if (adv) adv.open = !!(input.solarTime || hasLng);
       }
       updatePaipanState();
@@ -6906,7 +6924,7 @@
       lngLocateBtn.disabled = true; lngLocateBtn.textContent = '定位中…';
       navigator.geolocation.getCurrentPosition(
         pos => {
-          if ($('bazi-lng')) $('bazi-lng').value = Math.round(pos.coords.longitude * 100) / 100;
+          setBirthPlace(Math.round(pos.coords.longitude * 100) / 100, Intl.DateTimeFormat().resolvedOptions().timeZone);
           countrySel.value = '';
           countryInput.value = '';
           clearBirthRegions();
@@ -6950,16 +6968,23 @@
         const i = parseInt(scSel.value, 10);
         input = { gender, isLunar: true, year: +ySel.value, month: +mSel.value, day: +dSel.value, hour: i === 0 ? 0 : i * 2, minute: 0 };
       } else {
-        const v = $('bazi-datetime').value;
-        if (!v) return;
-        const dt = new Date(v);
-        input = { gender, isLunar: false, year: dt.getFullYear(), month: dt.getMonth() + 1, day: dt.getDate(), hour: dt.getHours(), minute: dt.getMinutes() };
-        // 高级·真太阳时：仅公历输入生效；经度缺省即视同关（不换算）。持久化进 bazi-input，下游 ChartFacts/规则命中跟随所选时刻。
+        const fields = birthFields($('bazi-datetime').value);
+        if (!fields) return;
+        input = Object.assign({ gender, isLunar: false }, fields);
+        // 出生地时区定年柱、月柱；打开开关后再按经度算真太阳时，定日柱、时柱。都存进 bazi-input，下游口径一致。
         const solarOn = $('bazi-solar-toggle') && $('bazi-solar-toggle').checked;
         const lngRaw = $('bazi-lng') ? $('bazi-lng').value.trim() : '';
         const lng = lngRaw === '' ? NaN : parseFloat(lngRaw);
         input.longitude = isFinite(lng) ? lng : null;
-        input.solarTime = !!(solarOn && input.longitude != null);
+        input.timeZone = birthTimeZone;
+        input.solarTime = !!solarOn;
+        if (solarOn && (input.longitude == null || !input.timeZone)) {
+          // 开了校正却没有出生城市：以前会悄悄按钟表时排，用户以为已经校正过。
+          $('bazi-solar-adv').open = true;
+          setHint(isEN() ? 'True solar time needs a birth city — choose one, or switch the option off' : '开了太阳时间校正，还差出生城市；不需要就把开关关掉', true);
+          (countrySel.value ? (regionSel.value ? cityInput : regionInput) : countryInput).focus();
+          return;
+        }
         input.country = countrySel.value || null;
         input.region = regionSel.value || null;
         input.city = citySel.value || null;
@@ -7050,20 +7075,15 @@
     const citeAttr = key ? ` data-cite="${escapeHtml(key)}" role="button" tabindex="0"` : '';
     const school = escapeHtml(r.school || '');
     const quote = escapeHtml(r.quote || '');
+    // 白话是今人写的，和原文分开标；英文没有译文就只留原文，不放占位句。
     const plainRaw = isEN() ? quoteSiteTrEN(r.quote) : plainRuleZh(r.bai || ((r.then && r.then.text) || ''));
-    const plain = escapeHtml(shortenText(plainRaw, isEN() ? 180 : 88));
+    const plain = plainRaw ? `<p class="gjl-personal-text">${isEN() ? '' : '<span class="gjl-by">白话译文</span>'}${escapeHtml(shortenText(plainRaw, isEN() ? 180 : 88))}</p>` : '';
     const topic = escapeHtml(friendlyConsequence(cls || ((r.then && r.then.consequence_class) || '中性其他')));
     const confTag = r.conf === 'medium' ? '<span class="gjl-conf">孤证待校</span>' : '';
-    const you = isEN() ? 'For you' : '与你有关';
-    const lead = plain;
-    const evidence = isEN() ? `View the source in 《${school}》` : `查看《${school}》典籍依据`;
     return '<article class="gjl-item">'
-      + `<div class="gjl-personal-head">${polMark(r.polarity)}<span class="gjl-you">${you}</span><span class="gjl-topic">${topic}</span></div>`
-      + `<p class="gjl-personal-text">${lead}</p>`
-      + `<details class="gjl-evidence"><summary>${evidence}</summary><div class="gjl-jian">`
-      + `<div class="gjl-orig">${quote}</div>`
-      + `<div class="gjl-cite"><span class="cite-chip gjl-src"${citeAttr}>《${school}》</span>${confTag}</div>`
-      + '</div></details>'
+      + `<div class="gjl-personal-head">${polMark(r.polarity)}<span class="cite-chip gjl-src"${citeAttr}>《${school}》</span><span class="gjl-topic">${topic}</span>${confTag}</div>`
+      + `<p class="gjl-quote" lang="zh-Hant">${quote}</p>`
+      + plain
       + '</article>';
   }
 
@@ -7112,9 +7132,9 @@
     const citeAttr = key ? ` data-cite="${escapeHtml(key)}" role="button" tabindex="0"` : '';
     const school = escapeHtml(r.school || '');
     const quote = escapeHtml(r.quote || '');
-    // EN：对峙笺白话 → site translation 行（原句照排；对峙卡为 §5 人工英译目标，无译文回落 forthcoming）
+    // EN：对峙笺白话 → site translation 行；没有译文就只显示原句
     const bai = isEN()
-      ? `<div class="gjl-bai gjl-sitetr">${escapeHtml(quoteSiteTrEN(r.quote))}</div>`
+      ? (quoteSiteTrEN(r.quote) && `<div class="gjl-bai gjl-sitetr">${escapeHtml(quoteSiteTrEN(r.quote))}</div>`)
       : (r.bai ? `<div class="gjl-bai">${escapeHtml(shortenText(r.bai, 40))}</div>` : '');
     return '<div class="gjl-dp-leaf">'
       + `<div class="gjl-dp-book"><span class="gjl-dp-seal">《${school}》</span></div>`
@@ -7146,7 +7166,9 @@
     Promise.all([RuleKit.load(), ChartFacts.buildAsync(eff), loadBookEra()]).then(([rules, facts, bookEra]) => {
       if (!rules || !RuleKit.isLoaded() || !facts) return;           // 规则库加载失败 → 静默隐藏
       const res = RuleKit.evaluate(facts);
-      const natal = res.hits.filter(r => !RuleKit.usesPredicate(r, ['year_zhi', 'year_gan']));
+      const matched = res.hits.filter(r => !RuleKit.usesPredicate(r, ['year_zhi', 'year_gan']));
+      const natal = matched;
+      const disputed = res.disputed;
       if (!natal.length) return;                                      // 命中 0 → 隐藏
       const groups = {};
       natal.forEach(r => { const k = (r.then && r.then.consequence_class) || '中性其他'; (groups[k] = groups[k] || []).push(r); });
@@ -7167,13 +7189,13 @@
       }
       const highlighted = new Set(highlights.map(x => x.rule));
       const remainingCount = natal.length - highlighted.size;
-      let html = '<div class="gjl-head"><span class="seal">' + (enG ? 'For You' : '与你有关') + '</span>'
-        + `<span class="gjl-sub">${enG ? 'How traditional readers might read your chart · every source remains traceable' : '你的命盘，古人会怎么看 · 每条都可追溯'}</span></div>`
-        + `<p class="gjl-intro">${enG ? '<b>Read the summary first.</b> Source text stays folded until you want to inspect it.' : '<b>先看结论，需要时再展开原文。</b>以下是与你这张命盘直接对应的重点。'}</p>`
+      let html = '<div class="gjl-head"><span class="seal">' + (enG ? 'Classical text' : '古籍原话') + '</span>'
+        + `<span class="gjl-sub">${enG ? 'What the old books say about chart structures like this one' : '古书里对这类命盘结构的说法'}</span></div>`
+        + `<p class="gjl-intro">${enG ? 'Original wording first; tap a book title to see the passage in context. Lines marked “site translation” are modern.' : '先列古籍原文，再附白话译文；点书名可以看上下文。'}</p>`
         + '<div class="gjl-highlights">'
         + highlights.map(x => renderRuleItem(x.rule, x.cls)).join('')
         + '</div>';
-      const hasLibrary = remainingCount > 0 || res.disputed.length > 0;
+      const hasLibrary = remainingCount > 0 || disputed.length > 0;
       if (hasLibrary) {
         html += `<details class="gjl-library"><summary>${enG ? 'See more source notes and different readings' : '查看更多古籍说法与依据'}</summary>`;
         CONSEQ_ORDER.forEach(cls => {
@@ -7184,9 +7206,9 @@
           html += '</div>';
         });
       }
-      if (res.disputed.length) {
+      if (disputed.length) {
         // 同前件·反极性 → 对峙对（对称双笺）；未配对 disputed 维持既有单条渲染。
-        const dp = RuleKit.pairDisputed(res.disputed);
+        const dp = RuleKit.pairDisputed(disputed);
         const singles = dp.unpaired.slice();
         let pairHtml = '';
         dp.pairs.forEach(pair => {
@@ -7196,7 +7218,7 @@
           const ord = orderPairByEra(pair, bookEra || {});
           pairHtml += renderDisputePair(ord[0], ord[1]);
         });
-        html += `<details class="gjl-disputed"><summary>${enG ? 'Divergence among schools (' + res.disputed.length + ')' : '诸家异说（' + res.disputed.length + '）'}</summary>`
+        html += `<details class="gjl-disputed"><summary>${enG ? 'Divergence among schools (' + disputed.length + ')' : '诸家异说（' + disputed.length + '）'}</summary>`
           + `<p class="gjl-disputed-note">${enG ? 'Each reading has its own source. Use them as cultural references.' : '每种说法都有自己的出处，请把它们当作传统文化参考。'}</p>`
           + pairHtml
           + singles.map(r => renderRuleItem(r, (r.then && r.then.consequence_class) || '中性其他')).join('')
@@ -7239,38 +7261,69 @@
     }).catch(() => { /* 静默 */ });
   }
 
-  // 真太阳时结果呈现：钟表时 vs 真太阳时的时柱地支双行对照。
-  // 时辰相异 → 双行 + 「两法异说」chip；相同 → 单行 + 小注「两法同时辰」；未开启/无经度 → 整块隐去。
-  // 本 App 两法并列不裁决（今人整理）。四柱盘随所选时刻（input.solarTime）已在 computeBazi 内换算。
-  function renderSolarLine(input) {
+  // 排盘用了哪个时间、离另一张盘有多近。
+  // 换算过就把换算前后都写出来；离时辰、子夜或交节只差几分钟，就把另一种结果也列出来。
+  function renderBirthTime(input) {
     const box = $('bazi-solar-line');
     if (!box) return;
-    const dual = $('bazi-solar-dual');
     const divBtn = $('bazi-solar-diverge-btn'), divPop = $('bazi-solar-diverge-pop');
-    const resetDiv = () => { if (divBtn) { divBtn.hidden = true; divBtn.setAttribute('aria-expanded', 'false'); } if (divPop) divPop.hidden = true; };
-    const active = input.solarTime === true && !input.isLunar
-      && typeof input.longitude === 'number' && isFinite(input.longitude);
-    if (!active) { box.style.display = 'none'; resetDiv(); return; }
-    let clockZhi = '', solarZhi = '';
-    try { clockZhi = C.computeBazi(Object.assign({}, input, { solarTime: false })).pillars[3].zhi; } catch (e) {}
-    try { solarZhi = C.computeBazi(Object.assign({}, input, { solarTime: true })).pillars[3].zhi; } catch (e) {}
-    if (!clockZhi || !solarZhi) { box.style.display = 'none'; resetDiv(); return; }
-    box.style.display = '';
-    if (clockZhi === solarZhi) {
-      dual.innerHTML = `<span class="bz-solar-tag">钟表时＝真太阳时</span><span class="bz-solar-zhi">${escapeHtml(solarZhi)}时</span>`
-        + `<span class="bz-solar-note">两法同时辰</span>`;
-      resetDiv();
-    } else {
-      dual.innerHTML = `<div><span class="bz-solar-tag">钟表时</span><span class="bz-solar-zhi">${escapeHtml(clockZhi)}时</span></div>`
-        + `<div><span class="bz-solar-tag">真太阳时</span><span class="bz-solar-zhi">${escapeHtml(solarZhi)}时</span></div>`;
-      if (divPop) { divPop.textContent = '传统排盘对使用钟表时间还是真太阳时有不同做法。这里把两种结果都列出来，并始终按你选定的时间生成命盘。'; divPop.hidden = true; }
-      if (divBtn) { divBtn.hidden = false; divBtn.setAttribute('aria-expanded', 'false'); }
+    divBtn.hidden = true; divBtn.setAttribute('aria-expanded', 'false'); divPop.hidden = true;
+    const en = isEN(), m = C.birthMoment(input), rows = [];
+    const at = ms => new Date(ms);
+    const clock = ms => `${pad2(at(ms).getUTCHours())}:${pad2(at(ms).getUTCMinutes())}`;
+    const day = ms => en ? at(ms).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }) : `${at(ms).getUTCMonth() + 1}月${at(ms).getUTCDate()}日`;
+    const gzOf = o => C.computeBazi(o).pillars.map(p => p.gz);
+    const pillarName = en ? ['year', 'month', 'day', 'hour'] : ['年柱', '月柱', '日柱', '时柱'];
+    const names = list => list.map(i => pillarName[i]).join(en ? ' and ' : '、') + (en ? ` pillar${list.length > 1 ? 's' : ''}` : '');
+    const values = e => e.changed.map(i => e.pillars[i]).join(' ');
+    const offset = () => {
+      const min = Math.round(Math.abs(m.offset) / 6e4), h = Math.floor(min / 60);
+      return `UTC${m.offset < 0 ? '−' : '+'}${h}${min % 60 ? ':' + pad2(min % 60) : ''}${m.dst ? (en ? ', daylight saving' : '，夏令时') : ''}`;
+    };
+    if (m.solarTime) {
+      const shift = Math.floor(m.local / 864e5) - Math.floor(m.wall / 864e5);
+      const solar = (shift ? day(m.local) + ' ' : '') + clock(m.local);
+      const mine = gzOf(input), byClock = gzOf(Object.assign({}, input, { solarTime: false }));
+      const diff = [2, 3].filter(i => mine[i] !== byClock[i]);
+      rows.push(en ? `Clock time <b>${clock(m.wall)}</b> (${offset()}) → true solar time <b>${solar}</b>`
+        : `钟表时 <b>${clock(m.wall)}</b>（${offset()}）→ 真太阳时 <b>${solar}</b>`);
+      rows.push(diff.length
+        ? (en ? `This chart uses true solar time. By clock time the ${names(diff)} would be ${diff.map(i => byClock[i]).join(' ')}.` : `本盘按真太阳时排。按钟表时，${names(diff)}是 ${diff.map(i => byClock[i]).join(' ')}。`)
+        : (en ? 'Both times give the same chart.' : `两种时间同属${mine[3][1]}时，排出的盘相同。`));
+      if (diff.length) {
+        divPop.textContent = en ? 'Schools differ on whether to use clock time or true solar time. Both results are shown; the chart follows the one you chose.'
+          : '传统排盘对使用钟表时间还是真太阳时有不同做法。这里把两种结果都列出来，并始终按你选定的时间生成命盘。';
+        divBtn.hidden = false;
+      }
+    } else if (input.solarTime) {
+      rows.push(en ? 'No birth city, so true solar time was not applied; this chart uses clock time. Edit the birth data to choose a city.'
+        : '还没有出生城市，没有做太阳时间校正，这张盘按钟表时排。点“修改生辰”可以选城市。');
+    } else if (m.timeZone) {
+      rows.push(en ? `Birthplace clock time <b>${clock(m.wall)}</b> (${offset()})` : `按出生地钟表时 <b>${clock(m.wall)}</b>（${offset()}）排盘`);
     }
+    if (m.repeated) rows.push(en ? `Clocks went back that day, so ${clock(m.wall)} happened twice. The first one is used here.` : `那天时钟拨回过，${clock(m.wall)} 出现了两次，这里按第一次算。`);
+    if (m.skipped) rows.push(en ? `Clocks went forward that day, so ${clock(m.wall)} did not exist. Please check the birth time.` : `那天时钟拨快过，${clock(m.wall)} 这个钟点不存在，请核对出生时间。`);
+    const edges = C.birthEdges(input);
+    edges.forEach(e => {
+      const n = Math.abs(e.minutes), later = e.minutes > 0;
+      if (e.kind === 'place') {
+        rows.push(en ? `${jieqiDisp(e.term)} began close to this birth (${day(e.atWall)} ${clock(e.atWall)}, China Standard Time). Without a birth city this chart assumes China Standard Time; elsewhere the ${names(e.changed)} may be ${values(e)}. ${input.isLunar ? 'Enter the solar date and choose a birth city.' : 'Please choose a birth city.'}`
+          : `出生前后正逢${e.term}交节（北京时间 ${day(e.atWall)} ${clock(e.atWall)}）。没有出生城市，这里按北京时间排；在其他时区出生的话，${names(e.changed)}可能是 ${values(e)}。${input.isLunar ? '请改填阳历生日并选出生城市。' : '请补选出生城市。'}`);
+        return;
+      }
+      const edge = e.kind === 'term' ? (en ? `the start of ${jieqiDisp(e.term)} (${day(e.atWall)} ${clock(e.atWall)})` : `${e.term}交节（${day(e.atWall)} ${clock(e.atWall)}）`)
+        : `${pad2(e.hour)}:00`;
+      rows.push(en ? `${n ? `${n} min ${later ? 'before' : 'after'}` : 'Exactly at'} ${edge}. ${later ? 'Slightly later' : 'Slightly earlier'}, the ${names(e.changed)} would be ${values(e)}.`
+        : `${n ? `${later ? '再过' : '刚过'}${later ? ` ${n} 分钟就到 ${edge}` : ` ${edge} ${n} 分钟`}` : `正好在 ${edge}`}；${later ? '晚一点' : '早一点'}出生，${names(e.changed)}就是 ${values(e)}。`);
+    });
+    if (edges.some(e => e.kind !== 'place')) rows.push(en ? 'A few minutes change this chart, so check the recorded birth time.' : '差几分钟就是另一张盘，请核对出生记录上的时间。');
+    box.style.display = rows.length ? '' : 'none';
+    $('bazi-solar-dual').innerHTML = rows.map(r => `<div>${r}</div>`).join('');
   }
 
   // ===== B1 生辰黄历回放卡（命盘卡之后）=====
   // 出生当日 干支/宜忌/时卦/节气，lunar-js 以出生日期回算；真太阳时口径跟随现有排盘（复用 C.solarAdjustInput）。
-  // 出处同黄历卡：宜忌=lunar-js 黄历（协纪辨方书体系，chip 走既有 xinji-bianfang 键）；时卦=梅花易数（今人方法）。
+  // 出处同黄历卡：宜忌=lunar-js 推算，不挂古籍出处；时卦=梅花易数（今人方法）。
   function renderBirthdayCard(input, c) {
     const host = $('bazi-birthday');
     if (!host) return;
@@ -7285,7 +7338,7 @@
       bdate = new Date(solar.getYear(), solar.getMonth() - 1, solar.getDay(), solar.getHour(), solar.getMinute(), 0);
       if (isNaN(bdate.getTime())) return;
       blunar = Solar.fromDate(bdate).getLunar();
-      alm = C.dailyAlmanac(bdate);
+      alm = C.dailyAlmanac(bdate, C.birthMoment(input).offset);
       hex = C.meihuaByDate(bdate);
     } catch (e) { return; }                                                       // 回算失败静默隐藏
     const yearGZ = (c && c.pillars && c.pillars[0]) ? c.pillars[0].gz : blunar.getYearInGanZhi();
@@ -7310,7 +7363,7 @@
         + `<span class="dim">${escapeHtml(bIso)}</span></div>`
         + `<p class="bday-phrase">${sentence}</p>`
         + `<p class="bday-meta">${meta}</p>`
-        + '<div class="bday-foot"><span>Yí / jì follow the almanac <span class="cite-chip" data-cite="xinji-bianfang" role="button" tabindex="0" style="margin:0 3px">《协纪辨方书》</span> tradition · hour hexagram by 梅花易数 Méihuā Yìshù (' + escapeHtml(tt('common.modern_method')) + ')</span>'
+        + '<div class="bday-foot"><span>Yí / jì computed by the lunar-javascript calendar library · hour hexagram by 梅花易数 Méihuā Yìshù (modern method)</span>'
         + '<span class="bday-share">Press and hold to screenshot · share with a friend</span></div>'
         + '</div>';
       return;
@@ -7328,7 +7381,7 @@
       + `<span class="dim">${escapeHtml(alm.solarText)}</span></div>`
       + `<p class="bday-phrase">${sentence}</p>`
       + `<p class="bday-meta">${meta}</p>`
-      + '<div class="bday-foot"><span>黄历项参考<span class="cite-chip" data-cite="xinji-bianfang" role="button" tabindex="0" style="margin:0 3px">《协纪辨方书》</span>；卦象由出生时间排出，仅作传统文化参考</span>'
+      + '<div class="bday-foot"><span>宜忌由历法库 lunar-javascript 推算；卦象按梅花易数由出生时间排出（今人方法）</span>'
       + '<span class="bday-share">长按可保存这张卡</span></div>'
       + '</div>';
   }
@@ -7556,7 +7609,7 @@
       const genderZh = input.gender === '坤造' ? '女' : '男';
       $('bazi-head').innerHTML = `${genderZh} · ${escapeHtml(solarEcho + c.lunarText)} · <span class="nowrap">生肖${escapeHtml(c.shengXiao)}</span>`;
     }
-    renderSolarLine(input); // 真太阳时开启则双行呈现钟表时/真太阳时时辰（异说 chip 复用 diverge 浮层）
+    renderBirthTime(input); // 真太阳时开启则双行呈现钟表时/真太阳时时辰（异说 chip 复用 diverge 浮层）
     // 四柱
     const pr = $('bazi-pillars');
     pr.innerHTML = '';
