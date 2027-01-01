@@ -79,7 +79,7 @@ button { cursor: pointer; border: none; outline: none; font-family: inherit; col
 
 /* ─── 视图切换动画（仅翻页时）─── */
 @keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.view-anim { animation: viewIn 0.22s ease both; }
+.view-anim { animation: viewIn 0.22s ease backwards; }
 
 /* ─── 书架顶部 ─── */
 .shelf-chrome { position: sticky; top: 52px; z-index: 80; background: var(--bg-card); border-bottom: 1px solid var(--border); }
@@ -789,8 +789,8 @@ html.embedded .header-btn {
 html.embedded .header-btn + .header-btn { margin-left: 0; }
 
 html.embedded #app { min-height: calc(100dvh - 48px); transform-origin: 50% 22%; }
-html.embedded #app.view-forward { animation: archiveForward .34s var(--archive-ease) both; }
-html.embedded #app.view-back { animation: archiveBack .30s var(--archive-ease) both; }
+html.embedded #app.view-forward { animation: archiveForward .34s var(--archive-ease) backwards; }   /* 不能用 both：动画留着 transform，里面的固定层（字号框、回顶、目录）会钉在文章开头 */
+html.embedded #app.view-back { animation: archiveBack .30s var(--archive-ease) backwards; }
 @keyframes archiveForward {
   from { opacity: 0; transform: translate3d(24px,0,0) scale(.985); filter: blur(2px); }
   to { opacity: 1; transform: none; filter: none; }
@@ -1227,3 +1227,9 @@ input[type="search"]::-webkit-search-cancel-button { display: none; }
 /* 夜间阅读页：顶栏的返回键和章名要看得清 */
 [data-theme="night"] .reader-toolbar .back-btn, html.embedded[data-theme="night"][data-view="read"] .reader-toolbar .back-btn { color: #e0c078; opacity: 1; }
 [data-theme="night"] .reader-toolbar .breadcrumb { color: #cdb98d; }
+.hit { font-weight: inherit; background: color-mix(in srgb, var(--accent-light) 26%, transparent); border-radius: 3px; }
+.find-copy { margin-left: .8rem; padding: .3rem .8rem; border: 1px solid var(--border); border-radius: 999px; font-size: .82rem; color: var(--text-muted); }
+.asent-detail > .cite-copy { margin: .2rem 0 .5rem; }
+/* 夜间解释框：小标题和来源链接要看得清 */
+[data-theme="night"] .sd-row > b { color: #cdb98d; }
+[data-theme="night"] .sd-src a { color: #d8b77a; }

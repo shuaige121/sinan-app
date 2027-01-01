@@ -600,7 +600,11 @@
 
   // ===== Tab 切换 =====
   let kanyuInited = false;
+  let shugeScroll = null;
+  function shugeWin() { const f = $('shuge-frame'); try { return f && f.contentWindow && f.contentWindow.document ? f.contentWindow : null; } catch (e) { return null; } }
   function switchTab(name) {
+    const inLib = $('page-shuge') && $('page-shuge').classList.contains('active'), lib = shugeWin();
+    if (inLib && name !== 'shuge' && lib) shugeScroll = { hash: lib.location.hash, y: lib.scrollY };
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + name));
     document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
     if (name === 'kanyu') {
@@ -611,7 +615,11 @@
       hideQuoteOverlay();
     }
     // 藏书阁：首次切入才 lazy 加载 iframe（已加载则常驻，保阅读进度）
-    if (name === 'shuge') loadShuge();
+    if (name === 'shuge') {
+      loadShuge();
+      const back = !inLib && shugeScroll; shugeScroll = null;
+      if (back && lib) requestAnimationFrame(() => { if (lib.location.hash === back.hash) lib.scrollTo({ top: back.y, behavior: 'instant' }); });
+    }
     // 气韵粒子层：仅堪舆页运行，离页暂停省电
     if (window._qiField) window._qiField.setActive(name === 'kanyu');
     // 五行流光引擎：与粒子层同一生命周期（仅堪舆页且可见时活）
@@ -3367,12 +3375,15 @@
     const head = askdirG2Head(res.year, en);
     if (!res.loaded) return head + '<p class="askdir-note">' + (en ? 'Rule library not ready.' : '规则库未就绪。') + '</p>';
     const all = (res.hits || []).concat(res.disputed || []);
-    if (!all.length) return head + '<p class="askdir-note askdir-empty">' + (en ? 'No almanac entry for this sector this year.' : '本方位今年无历书条目') + '</p>';
+    // 太岁、岁破、三煞按年支推出，与罗盘上的年方标记同源；规则库里没有的也要写出来
+    const role = tripleYearRole(res.mtn);
+    const roleHtml = role ? '<p class="askdir-note">' + (en ? { '太岁': 'Taisui (太岁) sits in this sector this year.', '岁破': 'Suipo (岁破), opposite Taisui, falls here this year.', '三煞': 'One of the Three Killings (三煞) falls here this year.' }[role] : '今年' + role + '在' + res.mtn + '，就是这个方位。') + '</p>' : '';
+    if (!all.length) return head + (roleHtml || '<p class="askdir-note askdir-empty">' + (en ? 'No entry for this sector this year.' : '今年的太岁、岁破、三煞都不在这个方位') + '</p>');
     all.sort(function (a, b) { return ruleWeight(b) - ruleWeight(a); });
     const src = '<p class="askdir-g2-src">' + (en ? 'From ' : '据 ')
       + '<span class="cite-chip" data-cite="xinji-bianfang" role="button" tabindex="0">《钦定协纪辨方书》</span>'
       + (en ? ' annual directions · deterministic at runtime' : '流年方位 · 运行时确定') + '</p>';
-    return head + '<div class="askdir-g2-list">' + all.map(renderRuleItem).join('') + '</div>' + src;
+    return head + roleHtml + '<div class="askdir-g2-list">' + all.map(renderRuleItem).join('') + '</div>' + src;
   }
   // 典籍阁「查原句」里讲到这个方位的句子数（data/lookup.json，只有句址）。取不到索引就不显示入口。
   let askdirLookupP = null;
@@ -3409,7 +3420,7 @@
     body.scrollTop = 0;
     askdirRuleHits(bearing, function (res) {
       if (tk !== askdirToken) return;                       // 已切到别的方位：丢弃过期结果
-      const g2 = $('askdir-g2'); if (g2) g2.innerHTML = askdirG2Html(res, en);
+      const g2 = $('askdir-g2'); if (g2) g2.innerHTML = askdirG2Html(Object.assign({ mtn: r.facing.name }, res), en);
     });
     if (bd) bd.classList.add('shown');
     sheet.classList.add('shown');
