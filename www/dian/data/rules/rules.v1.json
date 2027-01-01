@@ -87,7 +87,8 @@
   "patches": [
    "2026-07-05: sanming-tonghui/ch12 三条「X年生人」规则 year_zhi(流年)误编修正为 pillar_zhi(pos=year)（原句语义=出生年柱，RuleKit 接线时发现）",
    "2026-07-06: B3 重编 (rebound v1.1)。v1 的 318 条 review_fix_downgrade skips 送 B3 语义重写→过闸拒 1(红线)→草案 133。8 shard 盲审(134 审核行/132 唯一 id, 全 keep), 缺审 1 条(xinji-bianfang/ch02/13#c3#r1) 保守剔除。追加 132 条过审规则 (unreviewed=false, review_verdict=keep, 保留 rebound_from 溯源), 规则总数 384→516。对应 132 条 skips 记录 stage 改标 rebound_v1.1; 未审/红线拒不改标。原 384 条逐字不变(sha256 逐条比对)。",
-   "2026-07-06: r36 落停。18 shard 缺审 36 条(unreviewed=true)由 codex 补审 -> keep 34(删 unreviewed、置 review_verdict=keep) / reject 2(移出 rules 并入 skips stage=r36_reject)。规则总数 516->514。其余规则逐字不变(sha256 逐条比对)、既有 skips 逐条不变。"
+   "2026-07-06: r36 落停。18 shard 缺审 36 条(unreviewed=true)由 codex 补审 -> keep 34(删 unreviewed、置 review_verdict=keep) / reject 2(移出 rules 并入 skips stage=r36_reject)。规则总数 516->514。其余规则逐字不变(sha256 逐条比对)、既有 skips 逐条不变。",
+   "2027-01-01: 八宅明镜两条规则原引网站自撰的书目说明，改引原书上卷（ch04/6）；协纪辨方书译注归位卷十七（ch18）。"
   ],
   "corpus_manifest_legacy": {
    "bazhai-mingjing.json": "3c7403458252998a545b5290f8a11d2acc9d89b34ebb7ab69f16f8c7759a69f9",
@@ -115,11 +116,11 @@
   },
   "corpus_hash_legacy": "sha256:69bc415c21e6a9ab95203306d8e9209a0ab959330b263d5181da443912597e31",
   "corpus_manifest_semantic": {
-   "bazhai-mingjing.json": "sha256:519984a45e89e274d397c9146335b7bf6ec63daa4fd13d1e296240ad6246b14e",
-   "boshan-pian.json": "sha256:fa65fda826b562a057fb7eb1e05e79ba1141533397512a1e564191ca32feb085",
+   "bazhai-mingjing.json": "sha256:b1a8e63518e9ca3e7e2b3d30f6622ddeb7f9265075763fa34e55da1ce02f6e28",
+   "boshan-pian.json": "sha256:ebe8fed54ebfb8fd4beac6ff18961a0600542b6110133e9b79a834253739d06d",
    "dili-bianzheng.json": "sha256:5a34feb816330daf59c46dca5fa73cb52dc935b0f52c0ed4e4d80db98816d514",
    "dili-renzi.json": "sha256:3fa58a5dca6e64e2cee295d194681f7ffebf412e16fc1d48c521339e9a0efc78",
-   "dili-wujue.json": "sha256:1ae83309b902964e11d350b1d9838ab52683dceccec2c8885a5d51b4066be5cb",
+   "dili-wujue.json": "sha256:354895ce8e28772c40f73e9ad6d74364d1dcc01faed10321213395bf3547b16c",
    "ditiansui.json": "sha256:86ff1280550b09d18e306580e3164bb82fd326c8d395a6c5fd01d69b1bd5be3c",
    "fawei-lun.json": "sha256:27d1f98d6c6ec440891a0d04d2d7e3b5763c2e3511b196eb1ae51002735bce05",
    "hanlong-jing.json": "sha256:40cadb21bde9bf69c832e812676b5c3c72e5a83958e830f7f55c291b499eeb8e",
@@ -131,15 +132,15 @@
    "shenfeng-tongkao.json": "sha256:2eff08c9c448647aaa2bb1efb4fb71b4dcf456111e597f2e587a7856395cc238",
    "shenshi-xuankong.json": "sha256:df89a3004c4194f105c33b0bf48c0c2a50e5a339320459516364eca98f9ca251",
    "tonghua-lu.json": "sha256:a0df6013f2855b6b80d647f774729f6c3526406eca77940392b8df27486d5e9f",
-   "xinji-bianfang.json": "sha256:00596253e770ab03882ff707df2abcfc49d6f55b74fb94670e206e3b749d9400",
+   "xinji-bianfang.json": "sha256:0824c7acec05a3ff7539ae5dd95953f6fb92cb39ede08b5ed45498e3a1f76323",
    "yangzhai-sanyao.json": "sha256:6933b2fc060ed373e2f4ee746c5edab2eacab52b280f6ec63455a6c3991373a7",
-   "yangzhai-shishu.json": "sha256:63f466e6225e038f09dd96fd167f8bd9fca2cb5911ae0a6af004fc2362abc89f",
+   "yangzhai-shishu.json": "sha256:2529b92eb4fa379579b48e5852aa9fa3ca0833112b042344be98e8d8083bf658",
    "yilong-jing.json": "sha256:57daca9c83b6141cbd325c2c7caa23780edfaa07e614ec879836aeb0dab5e944",
    "yuanhai-ziping.json": "sha256:bc47138c7b462c554bc59edf0c880a3b1a1d225c8781216ea6d015ff59309921",
    "zangshu.json": "sha256:de7d7da50afadcb92b7ddadaf1cfbb0df827ad7a1ff37d3e3fa7b26453fdf6a5",
    "ziping-zhenquan.json": "sha256:d8ec696f542b5aca3409dded2a03dbb158e7369be903a50867e2bd5b401e3225"
   },
-  "corpus_hash_semantic": "sha256:3357a1dbaccd6db50cfcd7f443c41734e27c013aa604d05ebb7365e90aa27a0a",
+  "corpus_hash_semantic": "sha256:2124229af3454b0b2b5b86c526dac6289aefae92fa5d24192dfadc58f9632066",
   "provenance_note": "语义 hash = canonical JSON of [{book,ch,i,NFC(orig)}] 的 sha256；只绑原文，注释层(bai/gloss)编辑不影响。verify: provenance_tool.py verify。旧整文件 hash 存于 *_legacy 仅作存档。"
  },
  "rules": [
@@ -15523,15 +15524,15 @@
    "disputed_note": "原句支持“二杀二子”，但精确子数断言应标 status=disputed/断言腔。"
   },
   {
-   "id": "bazhai-mingjing/intro/0#c1",
+   "id": "bazhai-mingjing/ch04/6#c2",
    "src": {
     "book": "bazhai-mingjing",
-    "ch": "intro",
-    "i": 0,
-    "clause": 1
+    "ch": "ch04",
+    "i": 6,
+    "clause": 2
    },
-   "quote": "乾、兑、艮、坤（西四宅）",
-   "bai": "坐乾、坐兑、坐艮、坐坤的住宅归为西四宅。",
+   "quote": "乾坤艮兑为西四宅",
+   "bai": "乾、坤、艮、兑为西四宅。",
    "when": {
     "any": [
      {
@@ -15577,15 +15578,15 @@
    "review_verdict": "keep"
   },
   {
-   "id": "bazhai-mingjing/intro/0#c2",
+   "id": "bazhai-mingjing/ch04/6#c1",
    "src": {
     "book": "bazhai-mingjing",
-    "ch": "intro",
-    "i": 0,
-    "clause": 2
+    "ch": "ch04",
+    "i": 6,
+    "clause": 1
    },
-   "quote": "震、巽、离、坎（东四宅）",
-   "bai": "坐震、坐巽、坐离、坐坎的住宅归为东四宅。",
+   "quote": "坎离震巽为东四宅",
+   "bai": "坎、离、震、巽为东四宅。",
    "when": {
     "any": [
      {
@@ -15631,11 +15632,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch03/12#c1",
+   "id": "xinji-bianfang/ch18/30#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch03",
-    "i": 12,
+    "ch": "ch18",
+    "i": 30,
     "clause": 1
    },
    "quote": "坐煞向煞（庚辛　甲乙）",
@@ -15707,11 +15708,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch03/12#c2",
+   "id": "xinji-bianfang/ch18/30#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch03",
-    "i": 12,
+    "ch": "ch18",
+    "i": 30,
     "clause": 2
    },
    "quote": "坐煞向煞（庚辛　甲乙）",
@@ -15783,11 +15784,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch03/13#c1",
+   "id": "xinji-bianfang/ch18/31#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch03",
-    "i": 13,
+    "ch": "ch18",
+    "i": 31,
     "clause": 1
    },
    "quote": "年尅山家（震艮巳山）",
@@ -15876,11 +15877,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch03/13#c2",
+   "id": "xinji-bianfang/ch18/31#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch03",
-    "i": 13,
+    "ch": "ch18",
+    "i": 31,
     "clause": 2
    },
    "quote": "隂府太歲（兌乾）",
@@ -15952,11 +15953,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch03/13#c3",
+   "id": "xinji-bianfang/ch18/31#c3",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch03",
-    "i": 13,
+    "ch": "ch18",
+    "i": 31,
     "clause": 3
    },
    "quote": "六害（子）",
@@ -16007,11 +16008,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch03/13#c5",
+   "id": "xinji-bianfang/ch18/31#c5",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch03",
-    "i": 13,
+    "ch": "ch18",
+    "i": 31,
     "clause": 5
    },
    "quote": "灸退（午）",
@@ -16062,11 +16063,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch03/14#c1",
+   "id": "xinji-bianfang/ch18/32#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch03",
-    "i": 14,
+    "ch": "ch18",
+    "i": 32,
     "clause": 1
    },
    "quote": "巡山羅㬋（坤）",
@@ -16117,11 +16118,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch03/14#c2",
+   "id": "xinji-bianfang/ch18/32#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch03",
-    "i": 14,
+    "ch": "ch18",
+    "i": 32,
     "clause": 2
    },
    "quote": "病符（午）",
@@ -16172,11 +16173,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch05/13#c1",
+   "id": "xinji-bianfang/ch18/63#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch05",
-    "i": 13,
+    "ch": "ch18",
+    "i": 63,
     "clause": 1
    },
    "quote": "年尅山家（離壬丙乙）",
@@ -16282,11 +16283,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch05/13#c2",
+   "id": "xinji-bianfang/ch18/63#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch05",
-    "i": 13,
+    "ch": "ch18",
+    "i": 63,
     "clause": 2
    },
    "quote": "隂府太歲（山乾）",
@@ -16337,11 +16338,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch05/13#c3",
+   "id": "xinji-bianfang/ch18/63#c3",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch05",
-    "i": 13,
+    "ch": "ch18",
+    "i": 63,
     "clause": 3
    },
    "quote": "六害（離）",
@@ -16392,11 +16393,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch05/13#c5",
+   "id": "xinji-bianfang/ch18/63#c5",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch05",
-    "i": 13,
+    "ch": "ch18",
+    "i": 63,
     "clause": 5
    },
    "quote": "灸退（寅）",
@@ -16447,11 +16448,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch05/15#c11",
+   "id": "xinji-bianfang/ch18/65#c11",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch05",
-    "i": 15,
+    "ch": "ch18",
+    "i": 65,
     "clause": 11
    },
    "quote": "豹尾（丑）",
@@ -16511,11 +16512,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch07/11#c2",
+   "id": "xinji-bianfang/ch18/93#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch07",
-    "i": 11,
+    "ch": "ch18",
+    "i": 93,
     "clause": 2
    },
    "quote": "歲破（巳）",
@@ -16576,11 +16577,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch07/11#c3",
+   "id": "xinji-bianfang/ch18/93#c3",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch07",
-    "i": 11,
+    "ch": "ch18",
+    "i": 93,
     "clause": 3
    },
    "quote": "三煞（申酉戌）",
@@ -16699,11 +16700,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch07/12#c1",
+   "id": "xinji-bianfang/ch18/94#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch07",
-    "i": 12,
+    "ch": "ch18",
+    "i": 94,
     "clause": 1
    },
    "quote": "坐煞向煞（庚辛　甲乙）",
@@ -16775,11 +16776,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch07/12#c2",
+   "id": "xinji-bianfang/ch18/94#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch07",
-    "i": 12,
+    "ch": "ch18",
+    "i": 94,
     "clause": 2
    },
    "quote": "坐煞向煞（庚辛　甲乙）",
@@ -16851,11 +16852,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch07/12#c3",
+   "id": "xinji-bianfang/ch18/94#c3",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch07",
-    "i": 12,
+    "ch": "ch18",
+    "i": 94,
     "clause": 3
    },
    "quote": "浮天空亡（乾甲）",
@@ -16947,11 +16948,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch07/13#c1",
+   "id": "xinji-bianfang/ch18/95#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch07",
-    "i": 13,
+    "ch": "ch18",
+    "i": 95,
     "clause": 1
    },
    "quote": "年尅山家（震艮巳山）",
@@ -17040,11 +17041,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch07/13#c2",
+   "id": "xinji-bianfang/ch18/95#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch07",
-    "i": 13,
+    "ch": "ch18",
+    "i": 95,
     "clause": 2
    },
    "quote": "隂府太歲（巽艮）",
@@ -17116,11 +17117,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch07/13#c3",
+   "id": "xinji-bianfang/ch18/95#c3",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch07",
-    "i": 13,
+    "ch": "ch18",
+    "i": 95,
     "clause": 3
    },
    "quote": "六害（申）",
@@ -17171,11 +17172,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch07/13#c5",
+   "id": "xinji-bianfang/ch18/95#c5",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch07",
-    "i": 13,
+    "ch": "ch18",
+    "i": 95,
     "clause": 5
    },
    "quote": "灸退（午）",
@@ -17226,11 +17227,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch07/14#c1",
+   "id": "xinji-bianfang/ch18/96#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch07",
-    "i": 14,
+    "ch": "ch18",
+    "i": 96,
     "clause": 1
    },
    "quote": "巡山羅㬋（壬）",
@@ -17281,11 +17282,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch07/14#c2",
+   "id": "xinji-bianfang/ch18/96#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch07",
-    "i": 14,
+    "ch": "ch18",
+    "i": 96,
     "clause": 2
    },
    "quote": "病符（戌）",
@@ -17336,11 +17337,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch08/11#c3",
+   "id": "xinji-bianfang/ch18/109#c3",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch08",
-    "i": 11,
+    "ch": "ch18",
+    "i": 109,
     "clause": 3
    },
    "quote": "三煞（巳午未）",
@@ -17467,11 +17468,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch08/12#c1",
+   "id": "xinji-bianfang/ch18/110#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch08",
-    "i": 12,
+    "ch": "ch18",
+    "i": 110,
     "clause": 1
    },
    "quote": "坐煞向煞（丙丁　壬癸）",
@@ -17545,11 +17546,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch08/12#c2",
+   "id": "xinji-bianfang/ch18/110#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch08",
-    "i": 12,
+    "ch": "ch18",
+    "i": 110,
     "clause": 2
    },
    "quote": "坐煞向煞（丙丁　壬癸）",
@@ -17623,11 +17624,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch08/12#c3",
+   "id": "xinji-bianfang/ch18/110#c3",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch08",
-    "i": 12,
+    "ch": "ch18",
+    "i": 110,
     "clause": 3
    },
    "quote": "浮天空亡（兌丁）",
@@ -17721,11 +17722,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch08/14#c1",
+   "id": "xinji-bianfang/ch18/112#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch08",
-    "i": 14,
+    "ch": "ch18",
+    "i": 112,
     "clause": 1
    },
    "quote": "巡山羅㬋（癸）",
@@ -17772,11 +17773,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch08/14#c2",
+   "id": "xinji-bianfang/ch18/112#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch08",
-    "i": 14,
+    "ch": "ch18",
+    "i": 112,
     "clause": 2
    },
    "quote": "病符（亥）",
@@ -17823,11 +17824,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/2#c1",
+   "id": "xinji-bianfang/ch18/116#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 2,
+    "ch": "ch18",
+    "i": 116,
     "clause": 1
    },
    "quote": "歲徳（丙）",
@@ -17884,11 +17885,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/2#c2",
+   "id": "xinji-bianfang/ch18/116#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 2,
+    "ch": "ch18",
+    "i": 116,
     "clause": 2
    },
    "quote": "歲徳合（辛）",
@@ -17945,11 +17946,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/2#c3",
+   "id": "xinji-bianfang/ch18/116#c3",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 2,
+    "ch": "ch18",
+    "i": 116,
     "clause": 3
    },
    "quote": "歲枝徳（午）",
@@ -18006,11 +18007,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/3#c1",
+   "id": "xinji-bianfang/ch18/117#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 3,
+    "ch": "ch18",
+    "i": 117,
     "clause": 1
    },
    "quote": "陽貴人（寅）",
@@ -18067,11 +18068,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/3#c2",
+   "id": "xinji-bianfang/ch18/117#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 3,
+    "ch": "ch18",
+    "i": 117,
     "clause": 2
    },
    "quote": "隂貴人（午）",
@@ -18128,11 +18129,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/3#c3",
+   "id": "xinji-bianfang/ch18/117#c3",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 3,
+    "ch": "ch18",
+    "i": 117,
     "clause": 3
    },
    "quote": "歲禄（酉）",
@@ -18189,11 +18190,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/4#c1",
+   "id": "xinji-bianfang/ch18/118#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 4,
+    "ch": "ch18",
+    "i": 118,
     "clause": 1
    },
    "quote": "歲馬（亥）",
@@ -18250,11 +18251,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/4#c2",
+   "id": "xinji-bianfang/ch18/118#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 4,
+    "ch": "ch18",
+    "i": 118,
     "clause": 2
    },
    "quote": "奏書（乾）",
@@ -18311,11 +18312,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/4#c3",
+   "id": "xinji-bianfang/ch18/118#c3",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 4,
+    "ch": "ch18",
+    "i": 118,
     "clause": 3
    },
    "quote": "博士（巽）",
@@ -18372,11 +18373,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/6#c1",
+   "id": "xinji-bianfang/ch18/120#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 6,
+    "ch": "ch18",
+    "i": 120,
     "clause": 1
    },
    "quote": "貪狼（艮丙）",
@@ -18470,11 +18471,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/6#c2",
+   "id": "xinji-bianfang/ch18/120#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 6,
+    "ch": "ch18",
+    "i": 120,
     "clause": 2
    },
    "quote": "巨門（巽辛）",
@@ -18568,11 +18569,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/6#c3",
+   "id": "xinji-bianfang/ch18/120#c3",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 6,
+    "ch": "ch18",
+    "i": 120,
     "clause": 3
    },
    "quote": "武曲（兌丁巳丑）",
@@ -18732,11 +18733,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/6#c4",
+   "id": "xinji-bianfang/ch18/120#c4",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 6,
+    "ch": "ch18",
+    "i": 120,
     "clause": 4
    },
    "quote": "文曲（離壬寅戌）",
@@ -18896,11 +18897,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/9#c1",
+   "id": "xinji-bianfang/ch18/123#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 9,
+    "ch": "ch18",
+    "i": 123,
     "clause": 1
    },
    "quote": "太陽（寅）",
@@ -18957,11 +18958,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/9#c2",
+   "id": "xinji-bianfang/ch18/123#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 9,
+    "ch": "ch18",
+    "i": 123,
     "clause": 2
    },
    "quote": "太隂（辰）",
@@ -19018,11 +19019,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/9#c3",
+   "id": "xinji-bianfang/ch18/123#c3",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 9,
+    "ch": "ch18",
+    "i": 123,
     "clause": 3
    },
    "quote": "龍徳（申）",
@@ -19079,11 +19080,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/9#c4",
+   "id": "xinji-bianfang/ch18/123#c4",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 9,
+    "ch": "ch18",
+    "i": 123,
     "clause": 4
    },
    "quote": "福徳（戌）",
@@ -19140,11 +19141,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/11#c3",
+   "id": "xinji-bianfang/ch18/125#c3",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 11,
+    "ch": "ch18",
+    "i": 125,
     "clause": 3
    },
    "quote": "三煞（寅卯辰）",
@@ -19270,11 +19271,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/12#c1",
+   "id": "xinji-bianfang/ch18/126#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 12,
+    "ch": "ch18",
+    "i": 126,
     "clause": 1
    },
    "quote": "坐煞向煞（甲乙　庚辛）",
@@ -19347,11 +19348,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/12#c2",
+   "id": "xinji-bianfang/ch18/126#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 12,
+    "ch": "ch18",
+    "i": 126,
     "clause": 2
    },
    "quote": "坐煞向煞（甲乙　庚辛）",
@@ -19424,11 +19425,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/12#c3",
+   "id": "xinji-bianfang/ch18/126#c3",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 12,
+    "ch": "ch18",
+    "i": 126,
     "clause": 3
    },
    "quote": "浮天空亡（艮丙）",
@@ -19521,11 +19522,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/14#c1",
+   "id": "xinji-bianfang/ch18/128#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 14,
+    "ch": "ch18",
+    "i": 128,
     "clause": 1
    },
    "quote": "巡山羅㬋（艮）",
@@ -19571,11 +19572,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/14#c2",
+   "id": "xinji-bianfang/ch18/128#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 14,
+    "ch": "ch18",
+    "i": 128,
     "clause": 2
    },
    "quote": "病符（子）",
@@ -19621,11 +19622,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/15#c1",
+   "id": "xinji-bianfang/ch18/129#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 15,
+    "ch": "ch18",
+    "i": 129,
     "clause": 1
    },
    "quote": "天官符（申）",
@@ -19681,11 +19682,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/15#c2",
+   "id": "xinji-bianfang/ch18/129#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 15,
+    "ch": "ch18",
+    "i": 129,
     "clause": 2
    },
    "quote": "地官符（巳）",
@@ -19741,11 +19742,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/15#c3",
+   "id": "xinji-bianfang/ch18/129#c3",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 15,
+    "ch": "ch18",
+    "i": 129,
     "clause": 3
    },
    "quote": "大煞（酉）",
@@ -19801,11 +19802,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/15#c4",
+   "id": "xinji-bianfang/ch18/129#c4",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 15,
+    "ch": "ch18",
+    "i": 129,
     "clause": 4
    },
    "quote": "大將軍（酉）",
@@ -19861,11 +19862,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/15#c5",
+   "id": "xinji-bianfang/ch18/129#c5",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 15,
+    "ch": "ch18",
+    "i": 129,
     "clause": 5
    },
    "quote": "力士（艮）",
@@ -19921,11 +19922,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/15#c6",
+   "id": "xinji-bianfang/ch18/129#c6",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 15,
+    "ch": "ch18",
+    "i": 129,
     "clause": 6
    },
    "quote": "蠶室（坤）",
@@ -19981,11 +19982,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/15#c7",
+   "id": "xinji-bianfang/ch18/129#c7",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 15,
+    "ch": "ch18",
+    "i": 129,
     "clause": 7
    },
    "quote": "蠶官（未）",
@@ -20041,11 +20042,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/15#c8",
+   "id": "xinji-bianfang/ch18/129#c8",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 15,
+    "ch": "ch18",
+    "i": 129,
     "clause": 8
    },
    "quote": "蠶命（申）",
@@ -20101,11 +20102,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/15#c9",
+   "id": "xinji-bianfang/ch18/129#c9",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 15,
+    "ch": "ch18",
+    "i": 129,
     "clause": 9
    },
    "quote": "歲刑（戌）",
@@ -20161,11 +20162,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch09/15#c10",
+   "id": "xinji-bianfang/ch18/129#c10",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 15,
+    "ch": "ch18",
+    "i": 129,
     "clause": 10
    },
    "quote": "黄幡（丑）",
@@ -20221,11 +20222,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch10/12#c1",
+   "id": "xinji-bianfang/ch18/142#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch10",
-    "i": 12,
+    "ch": "ch18",
+    "i": 142,
     "clause": 1
    },
    "quote": "坐煞向煞（壬癸　丙丁）",
@@ -20299,11 +20300,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch10/12#c2",
+   "id": "xinji-bianfang/ch18/142#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch10",
-    "i": 12,
+    "ch": "ch18",
+    "i": 142,
     "clause": 2
    },
    "quote": "坐煞向煞（壬癸　丙丁）",
@@ -20377,11 +20378,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch10/14#c1",
+   "id": "xinji-bianfang/ch18/144#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch10",
-    "i": 14,
+    "ch": "ch18",
+    "i": 144,
     "clause": 1
    },
    "quote": "巡山羅㬋（甲）",
@@ -20428,11 +20429,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch10/14#c2",
+   "id": "xinji-bianfang/ch18/144#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch10",
-    "i": 14,
+    "ch": "ch18",
+    "i": 144,
     "clause": 2
    },
    "quote": "病符（丑）",
@@ -20479,11 +20480,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch11/12#c1",
+   "id": "xinji-bianfang/ch18/158#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch11",
-    "i": 12,
+    "ch": "ch18",
+    "i": 158,
     "clause": 1
    },
    "quote": "坐煞向煞（庚辛　甲乙）",
@@ -20557,11 +20558,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch11/12#c2",
+   "id": "xinji-bianfang/ch18/158#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch11",
-    "i": 12,
+    "ch": "ch18",
+    "i": 158,
     "clause": 2
    },
    "quote": "坐煞向煞（庚辛　甲乙）",
@@ -20635,11 +20636,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch11/14#c1",
+   "id": "xinji-bianfang/ch18/160#c1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch11",
-    "i": 14,
+    "ch": "ch18",
+    "i": 160,
     "clause": 1
    },
    "quote": "巡山羅㬋（午）",
@@ -20686,11 +20687,11 @@
    "review_verdict": "keep"
   },
   {
-   "id": "xinji-bianfang/ch11/14#c2",
+   "id": "xinji-bianfang/ch18/160#c2",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch11",
-    "i": 14,
+    "ch": "ch18",
+    "i": 160,
     "clause": 2
    },
    "quote": "病符（乙）",
@@ -26885,11 +26886,11 @@
    "rebound_from": "yuanhai-ziping/ch17/3#c1"
   },
   {
-   "id": "xinji-bianfang/ch02/11#c1#r1",
+   "id": "xinji-bianfang/ch18/13#c1#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch02",
-    "i": 11,
+    "ch": "ch18",
+    "i": 13,
     "clause": 1
    },
    "quote": "太歲（午）",
@@ -26954,14 +26955,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch02/11#c1"
+   "rebound_from": "xinji-bianfang/ch18/13#c1"
   },
   {
-   "id": "xinji-bianfang/ch02/11#c2#r1",
+   "id": "xinji-bianfang/ch18/13#c2#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch02",
-    "i": 11,
+    "ch": "ch18",
+    "i": 13,
     "clause": 2
    },
    "quote": "歲破（子）",
@@ -27026,14 +27027,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch02/11#c2"
+   "rebound_from": "xinji-bianfang/ch18/13#c2"
   },
   {
-   "id": "xinji-bianfang/ch02/11#c3#r1",
+   "id": "xinji-bianfang/ch18/13#c3#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch02",
-    "i": 11,
+    "ch": "ch18",
+    "i": 13,
     "clause": 3
    },
    "quote": "三煞（亥子丑）",
@@ -27156,14 +27157,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch02/11#c3"
+   "rebound_from": "xinji-bianfang/ch18/13#c3"
   },
   {
-   "id": "xinji-bianfang/ch02/12#c1#r1",
+   "id": "xinji-bianfang/ch18/14#c1#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch02",
-    "i": 12,
+    "ch": "ch18",
+    "i": 14,
     "clause": 1
    },
    "quote": "坐煞向煞（壬癸　丙丁）",
@@ -27239,14 +27240,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch02/12#c1"
+   "rebound_from": "xinji-bianfang/ch18/14#c1"
   },
   {
-   "id": "xinji-bianfang/ch02/12#c2#r1",
+   "id": "xinji-bianfang/ch18/14#c2#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch02",
-    "i": 12,
+    "ch": "ch18",
+    "i": 14,
     "clause": 2
    },
    "quote": "坐煞向煞（壬癸　丙丁）",
@@ -27322,14 +27323,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch02/12#c2"
+   "rebound_from": "xinji-bianfang/ch18/14#c2"
   },
   {
-   "id": "xinji-bianfang/ch02/12#c3#r1",
+   "id": "xinji-bianfang/ch18/14#c3#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch02",
-    "i": 12,
+    "ch": "ch18",
+    "i": 14,
     "clause": 3
    },
    "quote": "浮天空亡（離壬）",
@@ -27425,14 +27426,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch02/12#c3"
+   "rebound_from": "xinji-bianfang/ch18/14#c3"
   },
   {
-   "id": "xinji-bianfang/ch02/13#c1#r1",
+   "id": "xinji-bianfang/ch18/15#c1#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch02",
-    "i": 13,
+    "ch": "ch18",
+    "i": 15,
     "clause": 1
    },
    "quote": "年尅山家（甲寅辰巽戌坎辛申丑癸坤庚未山）",
@@ -27695,14 +27696,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch02/13#c1"
+   "rebound_from": "xinji-bianfang/ch18/15#c1"
   },
   {
-   "id": "xinji-bianfang/ch02/13#c2#r1",
+   "id": "xinji-bianfang/ch18/15#c2#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch02",
-    "i": 13,
+    "ch": "ch18",
+    "i": 15,
     "clause": 2
    },
    "quote": "隂府太歲（艮巽）",
@@ -27778,14 +27779,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch02/13#c2"
+   "rebound_from": "xinji-bianfang/ch18/15#c2"
   },
   {
-   "id": "xinji-bianfang/ch02/13#c5#r1",
+   "id": "xinji-bianfang/ch18/15#c5#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch02",
-    "i": 13,
+    "ch": "ch18",
+    "i": 15,
     "clause": 5
    },
    "quote": "灸退（酉）",
@@ -27840,14 +27841,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch02/13#c5"
+   "rebound_from": "xinji-bianfang/ch18/15#c5"
   },
   {
-   "id": "xinji-bianfang/ch02/14#c1#r1",
+   "id": "xinji-bianfang/ch18/16#c1#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch02",
-    "i": 14,
+    "ch": "ch18",
+    "i": 16,
     "clause": 1
    },
    "quote": "巡山羅㬋（丁）",
@@ -27902,14 +27903,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch02/14#c1"
+   "rebound_from": "xinji-bianfang/ch18/16#c1"
   },
   {
-   "id": "xinji-bianfang/ch02/14#c2#r1",
+   "id": "xinji-bianfang/ch18/16#c2#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch02",
-    "i": 14,
+    "ch": "ch18",
+    "i": 16,
     "clause": 2
    },
    "quote": "病符（巳）",
@@ -27964,14 +27965,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch02/14#c2"
+   "rebound_from": "xinji-bianfang/ch18/16#c2"
   },
   {
-   "id": "xinji-bianfang/ch03/12#c3#r1",
+   "id": "xinji-bianfang/ch18/30#c3#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch03",
-    "i": 12,
+    "ch": "ch18",
+    "i": 30,
     "clause": 3
    },
    "quote": "浮天空亡（坎癸）",
@@ -28041,14 +28042,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch03/12#c3"
+   "rebound_from": "xinji-bianfang/ch18/30#c3"
   },
   {
-   "id": "xinji-bianfang/ch06/12#c1#r1",
+   "id": "xinji-bianfang/ch18/78#c1#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch06",
-    "i": 12,
+    "ch": "ch18",
+    "i": 78,
     "clause": 1
    },
    "quote": "坐煞向煞（壬癸　丙丁）",
@@ -28124,14 +28125,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch06/12#c1"
+   "rebound_from": "xinji-bianfang/ch18/78#c1"
   },
   {
-   "id": "xinji-bianfang/ch06/12#c2#r1",
+   "id": "xinji-bianfang/ch18/78#c2#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch06",
-    "i": 12,
+    "ch": "ch18",
+    "i": 78,
     "clause": 2
    },
    "quote": "坐煞向煞（壬癸　丙丁）",
@@ -28207,14 +28208,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch06/12#c2"
+   "rebound_from": "xinji-bianfang/ch18/78#c2"
   },
   {
-   "id": "xinji-bianfang/ch06/13#c1#r1",
+   "id": "xinji-bianfang/ch18/79#c1#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch06",
-    "i": 13,
+    "ch": "ch18",
+    "i": 79,
     "clause": 1
    },
    "quote": "年尅山家（甲寅辰巽戌坎辛申丑癸坤庚未山）",
@@ -28477,14 +28478,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch06/13#c1"
+   "rebound_from": "xinji-bianfang/ch18/79#c1"
   },
   {
-   "id": "xinji-bianfang/ch06/13#c2#r1",
+   "id": "xinji-bianfang/ch18/79#c2#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch06",
-    "i": 13,
+    "ch": "ch18",
+    "i": 79,
     "clause": 2
    },
    "quote": "隂府太歲（坤震）",
@@ -28560,14 +28561,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch06/13#c2"
+   "rebound_from": "xinji-bianfang/ch18/79#c2"
   },
   {
-   "id": "xinji-bianfang/ch06/13#c3#r1",
+   "id": "xinji-bianfang/ch18/79#c3#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch06",
-    "i": 13,
+    "ch": "ch18",
+    "i": 79,
     "clause": 3
    },
    "quote": "六害（酉）",
@@ -28622,14 +28623,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch06/13#c3"
+   "rebound_from": "xinji-bianfang/ch18/79#c3"
   },
   {
-   "id": "xinji-bianfang/ch06/13#c5#r1",
+   "id": "xinji-bianfang/ch18/79#c5#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch06",
-    "i": 13,
+    "ch": "ch18",
+    "i": 79,
     "clause": 5
    },
    "quote": "灸退（酉）",
@@ -28684,14 +28685,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch06/13#c5"
+   "rebound_from": "xinji-bianfang/ch18/79#c5"
   },
   {
-   "id": "xinji-bianfang/ch06/14#c1#r1",
+   "id": "xinji-bianfang/ch18/80#c1#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch06",
-    "i": 14,
+    "ch": "ch18",
+    "i": 80,
     "clause": 1
    },
    "quote": "巡山羅㬋（乾）",
@@ -28746,14 +28747,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch06/14#c1"
+   "rebound_from": "xinji-bianfang/ch18/80#c1"
   },
   {
-   "id": "xinji-bianfang/ch06/14#c2#r1",
+   "id": "xinji-bianfang/ch18/80#c2#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch06",
-    "i": 14,
+    "ch": "ch18",
+    "i": 80,
     "clause": 2
    },
    "quote": "病符（酉）",
@@ -28808,14 +28809,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch06/14#c2"
+   "rebound_from": "xinji-bianfang/ch18/80#c2"
   },
   {
-   "id": "xinji-bianfang/ch08/11#c1#r1",
+   "id": "xinji-bianfang/ch18/109#c1#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch08",
-    "i": 11,
+    "ch": "ch18",
+    "i": 109,
     "clause": 1
    },
    "quote": "太歲（子）",
@@ -28870,14 +28871,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch08/11#c1"
+   "rebound_from": "xinji-bianfang/ch18/109#c1"
   },
   {
-   "id": "xinji-bianfang/ch08/11#c2#r1",
+   "id": "xinji-bianfang/ch18/109#c2#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch08",
-    "i": 11,
+    "ch": "ch18",
+    "i": 109,
     "clause": 2
    },
    "quote": "歲破（午）",
@@ -28932,14 +28933,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch08/11#c2"
+   "rebound_from": "xinji-bianfang/ch18/109#c2"
   },
   {
-   "id": "xinji-bianfang/ch09/11#c1#r1",
+   "id": "xinji-bianfang/ch18/125#c1#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 11,
+    "ch": "ch18",
+    "i": 125,
     "clause": 1
    },
    "quote": "太歲（丑）",
@@ -28994,14 +28995,14 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch09/11#c1"
+   "rebound_from": "xinji-bianfang/ch18/125#c1"
   },
   {
-   "id": "xinji-bianfang/ch09/11#c2#r1",
+   "id": "xinji-bianfang/ch18/125#c2#r1",
    "src": {
     "book": "xinji-bianfang",
-    "ch": "ch09",
-    "i": 11,
+    "ch": "ch18",
+    "i": 125,
     "clause": 2
    },
    "quote": "歲破（未）",
@@ -29056,7 +29057,7 @@
    "group": "G2",
    "unreviewed": false,
    "review_verdict": "keep",
-   "rebound_from": "xinji-bianfang/ch09/11#c2"
+   "rebound_from": "xinji-bianfang/ch18/125#c2"
   }
  ]
 }

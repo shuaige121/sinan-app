@@ -1,6 +1,6 @@
-/* 司南·典籍阁 Service Worker — 离线缓存 v20261230a */
+/* 司南·典籍阁 Service Worker — 离线缓存 v20270102a */
 'use strict';
-const CACHE = 'djg-v20261230-a';
+const CACHE = 'djg-v20270102-a';
 const SHELL = ['./', './css/style.css', './js/app.js', './data/registry.json', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {

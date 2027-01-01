@@ -290,7 +290,7 @@ window.OPENING_QUOTES = [
   "el": "水",
   "mood": "守静",
   "book": "boshan-pian",
-  "ch": "ch-lunshui",
+  "ch": "ch05",
   "i": 14
  },
  {
@@ -2600,7 +2600,7 @@ window.OPENING_QUOTES = [
   "el": null,
   "mood": "观照",
   "book": "boshan-pian",
-  "ch": "ch-lunxue",
+  "ch": "ch03",
   "i": 10
  },
  {
@@ -2610,7 +2610,7 @@ window.OPENING_QUOTES = [
   "el": null,
   "mood": "进取",
   "book": "boshan-pian",
-  "ch": "ch-lunxue",
+  "ch": "ch03",
   "i": 21
  },
  {

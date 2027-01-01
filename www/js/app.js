@@ -3364,6 +3364,23 @@
       + (en ? ' annual directions · deterministic at runtime' : '流年方位 · 运行时确定') + '</p>';
     return head + '<div class="askdir-g2-list">' + all.map(renderRuleItem).join('') + '</div>' + src;
   }
+  // 典籍阁「查原句」里讲到这个方位的句子数（data/lookup.json，只有句址）。取不到索引就不显示入口。
+  let askdirLookupP = null;
+  function askdirFindLinks(names, en, cb) {
+    shugeBaseP().then(base => {
+      const root = String(base).replace(/\/+$/, '');
+      if (!askdirLookupP) askdirLookupP = fetch(root + '/data/lookup.json').then(x => { if (!x.ok) throw new Error('http ' + x.status); return x.json(); });
+      return askdirLookupP.then(idx => {
+        const rows = names.filter((n, i) => names.indexOf(n) === i).map(n => {
+          const hit = (idx.dir || {})[n] || {};
+          const count = Object.keys(hit).reduce((a, b) => a + hit[b].length, 0);
+          return count ? '<a class="bzq-ctx askdir-find-link" target="_blank" rel="noopener" href="' + root + '/#/find/-/' + encodeURIComponent(n) + '">'
+            + (en ? count + ' passages in the classics mention ' + escapeHtml(n) : '古籍里讲到「' + escapeHtml(n) + '」的原句 ' + count + ' 条') + ' ›</a>' : '';
+        }).join('');
+        cb(rows);
+      });
+    }).catch(() => { askdirLookupP = null; });
+  }
   function askdirOpen(bearing) {
     askdirEnsure();
     const sheet = $('askdir-sheet'), bd = $('askdir-backdrop'), body = $('askdir-body');
@@ -3375,7 +3392,11 @@
     sheet.setAttribute('aria-label', en ? 'Sector dossier' : '方位档案');
     const title = $('askdir-title'); if (title) title.innerHTML = renderTerm(r.facing.name) + (en ? ' Mtn' : '山');
     body.innerHTML = askdirHeaderHtml(r, en) + askdirFitHtml(r, en)
-      + '<div id="askdir-g2">' + askdirG2Head(askdirYearGZ(), en) + '<p class="askdir-note">' + (en ? 'Checking almanac…' : '查历书中…') + '</p></div>';
+      + '<div id="askdir-g2">' + askdirG2Head(askdirYearGZ(), en) + '<p class="askdir-note">' + (en ? 'Checking almanac…' : '查历书中…') + '</p></div>'
+      + '<div id="askdir-find"></div>';
+    askdirFindLinks([r.facing.name, r.trigram], en, function (html) {
+      const box = $('askdir-find'); if (tk === askdirToken && box) box.innerHTML = html;
+    });
     body.scrollTop = 0;
     askdirRuleHits(bearing, function (res) {
       if (tk !== askdirToken) return;                       // 已切到别的方位：丢弃过期结果

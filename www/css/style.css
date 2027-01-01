@@ -2397,6 +2397,7 @@ input[type=radio], input[type=checkbox] { accent-color: var(--gold); }
 .askdir-g2-head { display: flex; align-items: baseline; gap: 8px; font-size: 12px; color: var(--gold-soft); letter-spacing: .04em; }
 .askdir-gz { font-size: 11px; color: var(--paper-dim); font-variant-numeric: tabular-nums; }
 .askdir-g2-list { margin-top: 2px; }
+.askdir-find-link { display: block; padding: 10px 0; min-height: 44px; box-sizing: border-box; font-size: 13px; color: var(--gold-soft); }
 .askdir-g2-src { font-size: 11px; color: var(--paper-dim); margin: 8px 0 0; }
 @media (prefers-reduced-motion: reduce) {
   #askdir-sheet, #askdir-backdrop { transition: none; }

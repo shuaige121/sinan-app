@@ -42,6 +42,14 @@ npm test
 - 出生城市的时区存在 `www/data/places/*.json`，由 `scripts/build-place-timezones.py` 和 `scripts/build-place-data.mjs` 依次生成。换了数据格式要改 `birth-places.js` 里的 `?v=`。
 - 对外的算法说明在 `www/method.html`，算法改了要一起改。
 
+## 译注与查句（改古籍数据前先读）
+
+- 译注在 `www/dian/data/annotated/<书>.json`，章的 `id` 必须和 `data/texts/<书>.json` 里的同一章一致，否则读者看不到译文，或者译文会顶掉别的章。`tools/check_links.py` 会查这件事。
+- 一句的 `kind` 缺省是原书正文；`标题`、`按语`（今人解说，不是原书文字）、`残字` 要标出来。疑似错字写进 `note`（校记），`orig` 不改。
+- `obj`、`dir` 是物象和方位标签，供典籍阁的「按物象、方位查原句」（`#/find`）使用。标签对应的字必须出现在原文里。
+- 改了译注就跑 `python3 www/dian/tools/build_lookup.py`（重建 `lookup.json` 和每部书的译文占比），再跑 `bash www/dian/tools/check.sh`。
+- 原文有增删时，还要跑 `python3 www/dian/tools/i18n/provenance_tool.py rehash`。
+
 原生工程同步：
 
 ```bash

@@ -24,6 +24,12 @@ else
   echo "  ✗ surface 口径变了（rules 引用面变动，需人工确认后更新期望值）"; FAIL=1
 fi
 
+echo "▶ 句址体检（译注、规则、英译、主站引文都指到真实的章句）"
+python3 "$D/tools/check_links.py" || FAIL=1
+
+echo "▶ 查句索引与译文占比（lookup.json / registry.baiPct 是否最新）"
+python3 "$D/tools/build_lookup.py" --check || FAIL=1
+
 echo "▶ glossary lint（禁语/声调/三源对比，advisory）"
 python3 "$D/tools/i18n/glossary_lint.py" || echo "  (lint 报告了问题；当前 advisory 不阻断 check，放量翻译前转 enforce)"
 

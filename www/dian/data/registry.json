@@ -433,7 +433,8 @@
       "statusNote": "已据维基文库原文补全篇章（17章），逐字保留繁体原文。",
       "chapterCount": 17,
       "charCount": 6562,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 100
     },
     {
       "id": "sanming-tonghui",
@@ -452,7 +453,8 @@
       "statusNote": "已据维基文库原文补全篇章（12章），逐字保留繁体原文。",
       "chapterCount": 12,
       "charCount": 19706,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 100
     },
     {
       "id": "ditiansui",
@@ -472,7 +474,8 @@
       "statusNote": "已据维基文库原文补全篇章（32章），逐字保留繁体原文。",
       "chapterCount": 32,
       "charCount": 11203,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 100
     },
     {
       "id": "ziping-zhenquan",
@@ -494,7 +497,8 @@
       "chapterCount": 1,
       "charCount": 27452,
       "cjkCount": 22941,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 0
     },
     {
       "id": "shenfeng-tongkao",
@@ -513,7 +517,8 @@
       "statusNote": "已据维基文库原文补全篇章（13章），逐字保留繁体原文。",
       "chapterCount": 13,
       "charCount": 22705,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 100
     },
     {
       "id": "zangshu",
@@ -540,7 +545,8 @@
       "hasTextData": true,
       "chapterCount": 6,
       "charCount": 2021,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 100
     },
     {
       "id": "hanlong-jing",
@@ -561,7 +567,8 @@
       "statusNote": "⚠️ 版本关系：本条目实为三书合刊——ch01-11 为《撼龙经》本身，ch12-17 为《疑龙经》全文，ch18-23 为《葬法倒杖》。另有独立条目 yilong-jing 只收《疑龙十问》，是本条 ch17 的子集。待拆分为三部独立条目。 已据维基文库原文补全篇章（23章），逐字保留繁体原文。",
       "chapterCount": 23,
       "charCount": 29597,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 99
     },
     {
       "id": "yilong-jing",
@@ -581,7 +588,8 @@
       "statusNote": "⚠️ 版本关系：本条目仅收《疑龙十问》十问，而本阁《撼龙经》（hanlong-jing）条目实为三书合刊——撼龙经十一章 + 疑龙经六章（含上中下篇、变星篇、卫龙篇、疑龙十问）+ 葬法倒杖六章，本条内容是其真子集。搜索同一句会出两条，属已知重复，待拆分为三部独立条目后修正。 已据维基文库原文补全篇章（10章），逐字保留繁体原文。",
       "chapterCount": 10,
       "charCount": 3111,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 100
     },
     {
       "id": "xuexin-fu",
@@ -623,7 +631,8 @@
       "hasTextData": true,
       "chapterCount": 19,
       "charCount": 12306,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 100
     },
     {
       "id": "boshan-pian",
@@ -645,7 +654,8 @@
       "chapterCount": 8,
       "charCount": 7912,
       "cjkCount": 6197,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 99
     },
     {
       "id": "mengxi-bitan",
@@ -690,7 +700,8 @@
       "hasTextData": true,
       "chapterCount": 6,
       "charCount": 156,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 100
     },
     {
       "id": "tonghua-lu",
@@ -716,7 +727,8 @@
       "statusNote": "已据维基文库原文补全篇章（2章），逐字保留繁体原文。",
       "chapterCount": 2,
       "charCount": 20,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 100
     },
     {
       "id": "sanfu-huangtu",
@@ -743,7 +755,8 @@
       "hasTextData": true,
       "chapterCount": 37,
       "charCount": 20851,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 21
     },
     {
       "id": "fawei-lun",
@@ -769,7 +782,8 @@
       "hasTextData": true,
       "chapterCount": 17,
       "charCount": 3671,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 100
     },
     {
       "id": "shanhaijing",
@@ -816,7 +830,8 @@
       "hasTextData": true,
       "chapterCount": 18,
       "charCount": 38221,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 45
     },
     {
       "id": "xinji-bianfang",
@@ -838,7 +853,8 @@
       "chapterCount": 37,
       "charCount": 255147,
       "cjkCount": 237102,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 1
     },
     {
       "id": "shenshi-xuankong",
@@ -860,7 +876,8 @@
       "chapterCount": 8,
       "charCount": 201497,
       "cjkCount": 169108,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 0
     },
     {
       "id": "dili-bianzheng",
@@ -879,7 +896,8 @@
       "statusNote": "版本关系：本书为蒋大鸿注五经。所注五经的白文本阁已分别收录：《青囊经》(qingnang-jing)、《青囊序》(qingnang-xu)、《青囊奥语》(qingnang-aoyu)、《天玉经》(tianyu-jing)、《都天宝照经》(dutian-baozhao)。本条已含前三经原文，与之重合。 已据维基文库补至卷三《青囊奧語》（7章，逐字繁体，逐字校验460字无误，源 zh.wikisource.org/wiki/青囊奧語）；卷四《天玉經》、卷五《都天寶照經》待补。",
       "chapterCount": 7,
       "charCount": 11755,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 95
     },
     {
       "id": "yangzhai-sanyao",
@@ -898,7 +916,8 @@
       "chapterCount": 6,
       "charCount": 27,
       "statusNote": "已收录三要总论「门乃宅之口，主乃宅之主，灶乃宅之腹」及论安床「床首朝吉星方为宜」（二手引用，待一手核实）；其余章节待补。",
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 100
     },
     {
       "id": "bazhai-mingjing",
@@ -920,7 +939,8 @@
       "chapterCount": 5,
       "charCount": 41500,
       "cjkCount": 36323,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 100
     },
     {
       "id": "dili-wujue",
@@ -942,7 +962,8 @@
       "chapterCount": 9,
       "charCount": 73688,
       "cjkCount": 61543,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 100
     },
     {
       "id": "yangzhai-shishu",
@@ -964,7 +985,8 @@
       "chapterCount": 11,
       "charCount": 36715,
       "cjkCount": 30863,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 100
     },
     {
       "id": "bencao-gangmu",
@@ -1090,7 +1112,8 @@
       "hasTextData": true,
       "chapterCount": 2,
       "charCount": 31,
-      "hasAnnotated": true
+      "hasAnnotated": true,
+      "baiPct": 100
     },
     {
       "id": "taishang-ganying",

@@ -18,7 +18,7 @@
       "rebound_v1_1_restaged": 132
     },
     "corpus_hash_legacy": "sha256:69bc415c21e6a9ab95203306d8e9209a0ab959330b263d5181da443912597e31",
-    "corpus_hash_semantic": "sha256:3357a1dbaccd6db50cfcd7f443c41734e27c013aa604d05ebb7365e90aa27a0a"
+    "corpus_hash_semantic": "sha256:2124229af3454b0b2b5b86c526dac6289aefae92fa5d24192dfadc58f9632066"
   },
   "skips": [
     {
@@ -9853,18 +9853,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/11#c1",
+      "id": "xinji-bianfang/ch18/13#c1",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句处于甲午年表且规则文本含修方但 when 仅编码坐/向；改为 year_ganzhi=甲午，并补修方条件或删“修方”。",
       "rule": {
-        "id": "xinji-bianfang/ch02/11#c1",
+        "id": "xinji-bianfang/ch18/13#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 11,
+          "ch": "ch18",
+          "i": 13,
           "clause": 1
         },
         "quote": "太歲（午）",
@@ -9922,21 +9922,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch02/11#c1#r1"
+      "rebound_to": "xinji-bianfang/ch18/13#c1#r1"
     },
     {
-      "id": "xinji-bianfang/ch02/11#c2",
+      "id": "xinji-bianfang/ch18/13#c2",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句处于甲午年表且规则文本含修方但 when 仅编码坐/向；改为 year_ganzhi=甲午，并补修方条件或删“修方”。",
       "rule": {
-        "id": "xinji-bianfang/ch02/11#c2",
+        "id": "xinji-bianfang/ch18/13#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 11,
+          "ch": "ch18",
+          "i": 13,
           "clause": 2
         },
         "quote": "歲破（子）",
@@ -9994,21 +9994,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch02/11#c2#r1"
+      "rebound_to": "xinji-bianfang/ch18/13#c2#r1"
     },
     {
-      "id": "xinji-bianfang/ch02/11#c3",
+      "id": "xinji-bianfang/ch18/13#c3",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句处于甲午年表且规则文本含修方但 when 仅编码坐/向；改为 year_ganzhi=甲午，并补修方条件或删“修方”。",
       "rule": {
-        "id": "xinji-bianfang/ch02/11#c3",
+        "id": "xinji-bianfang/ch18/13#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 11,
+          "ch": "ch18",
+          "i": 13,
           "clause": 3
         },
         "quote": "三煞（亥子丑）",
@@ -10124,21 +10124,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch02/11#c3#r1"
+      "rebound_to": "xinji-bianfang/ch18/13#c3#r1"
     },
     {
-      "id": "xinji-bianfang/ch02/12#c1",
+      "id": "xinji-bianfang/ch18/14#c1",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句处于甲午年表，规则用 year_zhi=午过宽；将 when/then 收窄为甲午年。",
       "rule": {
-        "id": "xinji-bianfang/ch02/12#c1",
+        "id": "xinji-bianfang/ch18/14#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 12,
+          "ch": "ch18",
+          "i": 14,
           "clause": 1
         },
         "quote": "坐煞向煞（壬癸　丙丁）",
@@ -10207,21 +10207,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch02/12#c1#r1"
+      "rebound_to": "xinji-bianfang/ch18/14#c1#r1"
     },
     {
-      "id": "xinji-bianfang/ch02/12#c2",
+      "id": "xinji-bianfang/ch18/14#c2",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句处于甲午年表，规则用 year_zhi=午过宽；将 when/then 收窄为甲午年。",
       "rule": {
-        "id": "xinji-bianfang/ch02/12#c2",
+        "id": "xinji-bianfang/ch18/14#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 12,
+          "ch": "ch18",
+          "i": 14,
           "clause": 2
         },
         "quote": "坐煞向煞（壬癸　丙丁）",
@@ -10290,21 +10290,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch02/12#c2#r1"
+      "rebound_to": "xinji-bianfang/ch18/14#c2#r1"
     },
     {
-      "id": "xinji-bianfang/ch02/12#c3",
+      "id": "xinji-bianfang/ch18/14#c3",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句处于甲午年表且“浮天空亡”未限定坐向；将 when/then 收窄为甲午年，并补修方/方位条件或删“修方”。",
       "rule": {
-        "id": "xinji-bianfang/ch02/12#c3",
+        "id": "xinji-bianfang/ch18/14#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 12,
+          "ch": "ch18",
+          "i": 14,
           "clause": 3
         },
         "quote": "浮天空亡（離壬）",
@@ -10393,21 +10393,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch02/12#c3#r1"
+      "rebound_to": "xinji-bianfang/ch18/14#c3#r1"
     },
     {
-      "id": "xinji-bianfang/ch02/13#c1",
+      "id": "xinji-bianfang/ch18/15#c1",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句处于甲午年表，规则用 year_zhi=午过宽；将 when/then 收窄为甲午年。",
       "rule": {
-        "id": "xinji-bianfang/ch02/13#c1",
+        "id": "xinji-bianfang/ch18/15#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 13,
+          "ch": "ch18",
+          "i": 15,
           "clause": 1
         },
         "quote": "年尅山家（甲寅辰巽戌坎辛申丑癸坤庚未山）",
@@ -10663,21 +10663,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch02/13#c1#r1"
+      "rebound_to": "xinji-bianfang/ch18/15#c1#r1"
     },
     {
-      "id": "xinji-bianfang/ch02/13#c2",
+      "id": "xinji-bianfang/ch18/15#c2",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句处于甲午年表，规则用 year_zhi=午过宽；将 when/then 收窄为甲午年。",
       "rule": {
-        "id": "xinji-bianfang/ch02/13#c2",
+        "id": "xinji-bianfang/ch18/15#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 13,
+          "ch": "ch18",
+          "i": 15,
           "clause": 2
         },
         "quote": "隂府太歲（艮巽）",
@@ -10746,21 +10746,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch02/13#c2#r1"
+      "rebound_to": "xinji-bianfang/ch18/15#c2#r1"
     },
     {
-      "id": "xinji-bianfang/ch02/13#c3",
+      "id": "xinji-bianfang/ch18/15#c3",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句处于甲午年表，规则用 year_zhi=午过宽；将 when/then 收窄为甲午年。",
       "rule": {
-        "id": "xinji-bianfang/ch02/13#c3",
+        "id": "xinji-bianfang/ch18/15#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 13,
+          "ch": "ch18",
+          "i": 15,
           "clause": 3
         },
         "quote": "六害（丑）",
@@ -10810,18 +10810,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/13#c5",
+      "id": "xinji-bianfang/ch18/15#c5",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句处于甲午年表，规则用 year_zhi=午过宽；将 when/then 收窄为甲午年。",
       "rule": {
-        "id": "xinji-bianfang/ch02/13#c5",
+        "id": "xinji-bianfang/ch18/15#c5",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 13,
+          "ch": "ch18",
+          "i": 15,
           "clause": 5
         },
         "quote": "灸退（酉）",
@@ -10869,21 +10869,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch02/13#c5#r1"
+      "rebound_to": "xinji-bianfang/ch18/15#c5#r1"
     },
     {
-      "id": "xinji-bianfang/ch02/14#c1",
+      "id": "xinji-bianfang/ch18/16#c1",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句处于甲午年表，规则用 year_zhi=午过宽；将 when/then 收窄为甲午年。",
       "rule": {
-        "id": "xinji-bianfang/ch02/14#c1",
+        "id": "xinji-bianfang/ch18/16#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 14,
+          "ch": "ch18",
+          "i": 16,
           "clause": 1
         },
         "quote": "巡山羅㬋（丁）",
@@ -10931,21 +10931,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch02/14#c1#r1"
+      "rebound_to": "xinji-bianfang/ch18/16#c1#r1"
     },
     {
-      "id": "xinji-bianfang/ch02/14#c2",
+      "id": "xinji-bianfang/ch18/16#c2",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句处于甲午年表，规则用 year_zhi=午过宽；将 when/then 收窄为甲午年。",
       "rule": {
-        "id": "xinji-bianfang/ch02/14#c2",
+        "id": "xinji-bianfang/ch18/16#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 14,
+          "ch": "ch18",
+          "i": 16,
           "clause": 2
         },
         "quote": "病符（巳）",
@@ -10993,21 +10993,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch02/14#c2#r1"
+      "rebound_to": "xinji-bianfang/ch18/16#c2#r1"
     },
     {
-      "id": "xinji-bianfang/ch02/15#c1",
+      "id": "xinji-bianfang/ch18/17#c1",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句只限定“修方凶”，规则却用坐山/立向谓词；改为甲午年修方在巳方犯天官符，凶。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c1",
+        "id": "xinji-bianfang/ch18/17#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 1
         },
         "quote": "天官符（巳）",
@@ -11067,18 +11067,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c2",
+      "id": "xinji-bianfang/ch18/17#c2",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句只限定“修方凶”，规则却用坐山/立向谓词；改为甲午年修方在戌方犯地官符，凶。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c2",
+        "id": "xinji-bianfang/ch18/17#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 2
         },
         "quote": "地官符（戌）",
@@ -11138,18 +11138,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c3",
+      "id": "xinji-bianfang/ch18/17#c3",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句只限定“修方凶”，规则却用坐山/立向谓词；改为甲午年修方在午方犯大煞，凶。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c3",
+        "id": "xinji-bianfang/ch18/17#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 3
         },
         "quote": "大煞（午）",
@@ -11209,18 +11209,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c4",
+      "id": "xinji-bianfang/ch18/17#c4",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句只限定“修方凶”，规则却用坐山/立向谓词；改为甲午年修方在卯方犯大将军，凶。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c4",
+        "id": "xinji-bianfang/ch18/17#c4",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 4
         },
         "quote": "大將軍（卯）",
@@ -11280,18 +11280,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c5",
+      "id": "xinji-bianfang/ch18/17#c5",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句只限定“修方凶”，规则却用坐山/立向谓词；改为甲午年修方在坤方犯力士，凶。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c5",
+        "id": "xinji-bianfang/ch18/17#c5",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 5
         },
         "quote": "力士（坤）",
@@ -11351,18 +11351,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c6",
+      "id": "xinji-bianfang/ch18/17#c6",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句只限定“修方凶”，规则却用坐山/立向谓词；改为甲午年修方在艮方犯蚕室，凶。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c6",
+        "id": "xinji-bianfang/ch18/17#c6",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 6
         },
         "quote": "蠶室（艮）",
@@ -11422,18 +11422,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c7",
+      "id": "xinji-bianfang/ch18/17#c7",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句只限定“修方凶”，规则却用坐山/立向谓词；改为甲午年修方在丑方犯蚕官，凶。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c7",
+        "id": "xinji-bianfang/ch18/17#c7",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 7
         },
         "quote": "蠶官（丑）",
@@ -11493,18 +11493,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c8",
+      "id": "xinji-bianfang/ch18/17#c8",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句只限定“修方凶”，规则却用坐山/立向谓词；改为甲午年修方在寅方犯蚕命，凶。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c8",
+        "id": "xinji-bianfang/ch18/17#c8",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 8
         },
         "quote": "蠶命（寅）",
@@ -11564,18 +11564,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c9",
+      "id": "xinji-bianfang/ch18/17#c9",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句只限定“修方凶”，规则却用坐山/立向谓词；改为甲午年修方在午方犯岁刑，凶。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c9",
+        "id": "xinji-bianfang/ch18/17#c9",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 9
         },
         "quote": "歲刑（午）",
@@ -11635,18 +11635,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c10",
+      "id": "xinji-bianfang/ch18/17#c10",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c10",
+        "id": "xinji-bianfang/ch18/17#c10",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 10
         },
         "quote": "黄幡（戌）",
@@ -11706,18 +11706,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c11",
+      "id": "xinji-bianfang/ch18/17#c11",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c11",
+        "id": "xinji-bianfang/ch18/17#c11",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 11
         },
         "quote": "豹尾（辰）",
@@ -11777,18 +11777,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c12",
+      "id": "xinji-bianfang/ch18/17#c12",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c12",
+        "id": "xinji-bianfang/ch18/17#c12",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 12
         },
         "quote": "飛亷（寅）",
@@ -11848,18 +11848,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c13",
+      "id": "xinji-bianfang/ch18/17#c13",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c13",
+        "id": "xinji-bianfang/ch18/17#c13",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 13
         },
         "quote": "喪門（申）",
@@ -11919,18 +11919,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c14",
+      "id": "xinji-bianfang/ch18/17#c14",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c14",
+        "id": "xinji-bianfang/ch18/17#c14",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 14
         },
         "quote": "弔客（辰）",
@@ -11990,18 +11990,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c15",
+      "id": "xinji-bianfang/ch18/17#c15",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c15",
+        "id": "xinji-bianfang/ch18/17#c15",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 15
         },
         "quote": "白虎（寅）",
@@ -12061,18 +12061,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c16",
+      "id": "xinji-bianfang/ch18/17#c16",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c16",
+        "id": "xinji-bianfang/ch18/17#c16",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 16
         },
         "quote": "金神（午未申酉）",
@@ -12217,18 +12217,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c17",
+      "id": "xinji-bianfang/ch18/17#c17",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c17",
+        "id": "xinji-bianfang/ch18/17#c17",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 17
         },
         "quote": "獨火（兑）",
@@ -12288,18 +12288,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c18",
+      "id": "xinji-bianfang/ch18/17#c18",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c18",
+        "id": "xinji-bianfang/ch18/17#c18",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 18
         },
         "quote": "五鬼（戌）",
@@ -12359,18 +12359,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/15#c19",
+      "id": "xinji-bianfang/ch18/17#c19",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch02/15#c19",
+        "id": "xinji-bianfang/ch18/17#c19",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 15,
+          "ch": "ch18",
+          "i": 17,
           "clause": 19
         },
         "quote": "破敗五鬼（巽）",
@@ -12430,18 +12430,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch03/11#c1",
+      "id": "xinji-bianfang/ch18/29#c1",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应把修方/动土方位也纳入条件，因上文标为开山、立向、修方皆凶。",
       "rule": {
-        "id": "xinji-bianfang/ch03/11#c1",
+        "id": "xinji-bianfang/ch18/29#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch03",
-          "i": 11,
+          "ch": "ch18",
+          "i": 29,
           "clause": 1
         },
         "quote": "太歲（未）",
@@ -12501,18 +12501,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch03/11#c2",
+      "id": "xinji-bianfang/ch18/29#c2",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应把修方/动土方位也纳入条件，因上文标为开山、立向、修方皆凶。",
       "rule": {
-        "id": "xinji-bianfang/ch03/11#c2",
+        "id": "xinji-bianfang/ch18/29#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch03",
-          "i": 11,
+          "ch": "ch18",
+          "i": 29,
           "clause": 2
         },
         "quote": "歲破（丑）",
@@ -12572,18 +12572,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch03/11#c3",
+      "id": "xinji-bianfang/ch18/29#c3",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应把修方/动土方位也纳入条件，因上文标为开山、立向、修方皆凶。",
       "rule": {
-        "id": "xinji-bianfang/ch03/11#c3",
+        "id": "xinji-bianfang/ch18/29#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch03",
-          "i": 11,
+          "ch": "ch18",
+          "i": 29,
           "clause": 3
         },
         "quote": "三煞（申酉戌）",
@@ -12701,18 +12701,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch03/12#c3",
+      "id": "xinji-bianfang/ch18/30#c3",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应限制为立向/朝向坎癸犯浮天空亡，不应加入坐山或修方。",
       "rule": {
-        "id": "xinji-bianfang/ch03/12#c3",
+        "id": "xinji-bianfang/ch18/30#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch03",
-          "i": 12,
+          "ch": "ch18",
+          "i": 30,
           "clause": 3
         },
         "quote": "浮天空亡（坎癸）",
@@ -12801,21 +12801,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch03/12#c3#r1"
+      "rebound_to": "xinji-bianfang/ch18/30#c3#r1"
     },
     {
-      "id": "xinji-bianfang/ch05/11#c1",
+      "id": "xinji-bianfang/ch18/61#c1",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应把修方/动土方位也纳入条件，因上文标为开山、立向、修方皆凶。",
       "rule": {
-        "id": "xinji-bianfang/ch05/11#c1",
+        "id": "xinji-bianfang/ch18/61#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 11,
+          "ch": "ch18",
+          "i": 61,
           "clause": 1
         },
         "quote": "太歲（酉）",
@@ -12875,18 +12875,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/11#c2",
+      "id": "xinji-bianfang/ch18/61#c2",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应把修方/动土方位也纳入条件，因上文标为开山、立向、修方皆凶。",
       "rule": {
-        "id": "xinji-bianfang/ch05/11#c2",
+        "id": "xinji-bianfang/ch18/61#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 11,
+          "ch": "ch18",
+          "i": 61,
           "clause": 2
         },
         "quote": "歲破（卯）",
@@ -12946,18 +12946,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/11#c3",
+      "id": "xinji-bianfang/ch18/61#c3",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应把修方/动土方位也纳入条件，因上文标为开山、立向、修方皆凶。",
       "rule": {
-        "id": "xinji-bianfang/ch05/11#c3",
+        "id": "xinji-bianfang/ch18/61#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 11,
+          "ch": "ch18",
+          "i": 61,
           "clause": 3
         },
         "quote": "三煞（寅卯辰）",
@@ -13075,18 +13075,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c1",
+      "id": "xinji-bianfang/ch18/65#c1",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c1",
+        "id": "xinji-bianfang/ch18/65#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 1
         },
         "quote": "天官符（申）",
@@ -13146,18 +13146,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c2",
+      "id": "xinji-bianfang/ch18/65#c2",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c2",
+        "id": "xinji-bianfang/ch18/65#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 2
         },
         "quote": "地官符（申）",
@@ -13217,18 +13217,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c3",
+      "id": "xinji-bianfang/ch18/65#c3",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c3",
+        "id": "xinji-bianfang/ch18/65#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 3
         },
         "quote": "大煞（丑）",
@@ -13288,18 +13288,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c4",
+      "id": "xinji-bianfang/ch18/65#c4",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c4",
+        "id": "xinji-bianfang/ch18/65#c4",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 4
         },
         "quote": "大將軍（酉）",
@@ -13359,18 +13359,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c5",
+      "id": "xinji-bianfang/ch18/65#c5",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c5",
+        "id": "xinji-bianfang/ch18/65#c5",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 5
         },
         "quote": "力士（午）",
@@ -13430,18 +13430,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c6",
+      "id": "xinji-bianfang/ch18/65#c6",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c6",
+        "id": "xinji-bianfang/ch18/65#c6",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 6
         },
         "quote": "蠶室（乾）",
@@ -13501,18 +13501,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c7",
+      "id": "xinji-bianfang/ch18/65#c7",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c7",
+        "id": "xinji-bianfang/ch18/65#c7",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 7
         },
         "quote": "蠶官（巽）",
@@ -13572,18 +13572,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c8",
+      "id": "xinji-bianfang/ch18/65#c8",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c8",
+        "id": "xinji-bianfang/ch18/65#c8",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 8
         },
         "quote": "蠶命（辰）",
@@ -13643,18 +13643,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c9",
+      "id": "xinji-bianfang/ch18/65#c9",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应仅限修方/动土方位，且岁刑方用巳时需注明原文作“已”疑讹。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c9",
+        "id": "xinji-bianfang/ch18/65#c9",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 9
         },
         "quote": "歲刑（已）",
@@ -13714,18 +13714,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c10",
+      "id": "xinji-bianfang/ch18/65#c10",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "应改为仅在修方/动土方位为所列方位时触发，不应扩展为坐山或立向。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c10",
+        "id": "xinji-bianfang/ch18/65#c10",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 10
         },
         "quote": "黄幡（酉）",
@@ -13785,18 +13785,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c12",
+      "id": "xinji-bianfang/ch18/65#c12",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为丁酉年“修方凶”，仅支持在未方修方动土犯飛亷；请加丁酉年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c12",
+        "id": "xinji-bianfang/ch18/65#c12",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 12
         },
         "quote": "飛亷（未）",
@@ -13856,18 +13856,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c13",
+      "id": "xinji-bianfang/ch18/65#c13",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为丁酉年“修方凶”，仅支持在亥方修方动土犯喪門；请加丁酉年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c13",
+        "id": "xinji-bianfang/ch18/65#c13",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 13
         },
         "quote": "喪門（亥）",
@@ -13927,18 +13927,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c14",
+      "id": "xinji-bianfang/ch18/65#c14",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为丁酉年“修方凶”，仅支持在亥方修方动土犯弔客；请加丁酉年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c14",
+        "id": "xinji-bianfang/ch18/65#c14",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 14
         },
         "quote": "弔客（亥）",
@@ -13998,18 +13998,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c15",
+      "id": "xinji-bianfang/ch18/65#c15",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为丁酉年“修方凶”，仅支持在未方修方动土犯白虎；请加丁酉年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c15",
+        "id": "xinji-bianfang/ch18/65#c15",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 15
         },
         "quote": "白虎（未）",
@@ -14069,18 +14069,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c16",
+      "id": "xinji-bianfang/ch18/65#c16",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为丁酉年“修方凶”，仅支持在巳、寅、卯、戌方修方动土犯金神；请加丁酉年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c16",
+        "id": "xinji-bianfang/ch18/65#c16",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 16
         },
         "quote": "金神（巳寅卯戌）",
@@ -14225,18 +14225,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c17",
+      "id": "xinji-bianfang/ch18/65#c17",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为丁酉年“修方凶”，仅支持在亥方修方动土犯獨火；请加丁酉年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c17",
+        "id": "xinji-bianfang/ch18/65#c17",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 17
         },
         "quote": "獨火（亥）",
@@ -14296,18 +14296,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c18",
+      "id": "xinji-bianfang/ch18/65#c18",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为丁酉年“修方凶”，仅支持在坤方修方动土犯五鬼；请加丁酉年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c18",
+        "id": "xinji-bianfang/ch18/65#c18",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 18
         },
         "quote": "五鬼（坤）",
@@ -14367,18 +14367,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/15#c19",
+      "id": "xinji-bianfang/ch18/65#c19",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为丁酉年“修方凶”，仅支持在未方修方动土犯破敗五鬼；请加丁酉年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch05/15#c19",
+        "id": "xinji-bianfang/ch18/65#c19",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 15,
+          "ch": "ch18",
+          "i": 65,
           "clause": 19
         },
         "quote": "破敗五鬼（未）",
@@ -14438,18 +14438,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/11#c1",
+      "id": "xinji-bianfang/ch18/77#c1",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句属戊戌章且逻辑覆盖山向或修方；请改为戊戌年山向或修方在戌方犯太歲，并补显式修方条件。",
       "rule": {
-        "id": "xinji-bianfang/ch06/11#c1",
+        "id": "xinji-bianfang/ch18/77#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 11,
+          "ch": "ch18",
+          "i": 77,
           "clause": 1
         },
         "quote": "太歲（戌）",
@@ -14509,18 +14509,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/11#c2",
+      "id": "xinji-bianfang/ch18/77#c2",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句属戊戌章且逻辑覆盖山向或修方；请改为戊戌年山向或修方在辰方犯歲破，并补显式修方条件。",
       "rule": {
-        "id": "xinji-bianfang/ch06/11#c2",
+        "id": "xinji-bianfang/ch18/77#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 11,
+          "ch": "ch18",
+          "i": 77,
           "clause": 2
         },
         "quote": "歲破（辰）",
@@ -14580,18 +14580,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/11#c3",
+      "id": "xinji-bianfang/ch18/77#c3",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句属戊戌章且逻辑覆盖山向或修方；请改为戊戌年山向或修方在亥、子、丑方犯三煞，并补显式修方条件。",
       "rule": {
-        "id": "xinji-bianfang/ch06/11#c3",
+        "id": "xinji-bianfang/ch18/77#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 11,
+          "ch": "ch18",
+          "i": 77,
           "clause": 3
         },
         "quote": "三煞（亥子丑）",
@@ -14709,18 +14709,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/12#c1",
+      "id": "xinji-bianfang/ch18/78#c1",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年坐煞向煞，坐煞仅对应坐山壬、癸；请加戊戌年条件并去掉“开山”的泛化表述。",
       "rule": {
-        "id": "xinji-bianfang/ch06/12#c1",
+        "id": "xinji-bianfang/ch18/78#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 12,
+          "ch": "ch18",
+          "i": 78,
           "clause": 1
         },
         "quote": "坐煞向煞（壬癸　丙丁）",
@@ -14789,21 +14789,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch06/12#c1#r1"
+      "rebound_to": "xinji-bianfang/ch18/78#c1#r1"
     },
     {
-      "id": "xinji-bianfang/ch06/12#c2",
+      "id": "xinji-bianfang/ch18/78#c2",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年坐煞向煞，向煞仅对应朝向丙、丁；请加戊戌年条件并表述为立向或朝向犯向煞。",
       "rule": {
-        "id": "xinji-bianfang/ch06/12#c2",
+        "id": "xinji-bianfang/ch18/78#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 12,
+          "ch": "ch18",
+          "i": 78,
           "clause": 2
         },
         "quote": "坐煞向煞（壬癸　丙丁）",
@@ -14872,21 +14872,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch06/12#c2#r1"
+      "rebound_to": "xinji-bianfang/ch18/78#c2#r1"
     },
     {
-      "id": "xinji-bianfang/ch06/12#c3",
+      "id": "xinji-bianfang/ch18/78#c3",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句仅支持戊戌年用坤、乙方犯浮天空亡；请加戊戌年条件并把坐向或修方改为用方。",
       "rule": {
-        "id": "xinji-bianfang/ch06/12#c3",
+        "id": "xinji-bianfang/ch18/78#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 12,
+          "ch": "ch18",
+          "i": 78,
           "clause": 3
         },
         "quote": "浮天空亡（坤乙）",
@@ -14977,18 +14977,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/13#c1",
+      "id": "xinji-bianfang/ch18/79#c1",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“开山凶”，该条方位和引文匹配；请加戊戌年条件，保持仅开山或坐山适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/13#c1",
+        "id": "xinji-bianfang/ch18/79#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 13,
+          "ch": "ch18",
+          "i": 79,
           "clause": 1
         },
         "quote": "年尅山家（甲寅辰巽戌坎辛申丑癸坤庚未山）",
@@ -15244,21 +15244,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch06/13#c1#r1"
+      "rebound_to": "xinji-bianfang/ch18/79#c1#r1"
     },
     {
-      "id": "xinji-bianfang/ch06/13#c2",
+      "id": "xinji-bianfang/ch18/79#c2",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“开山凶”，该条方位和引文匹配；请加戊戌年条件，保持仅开山或坐山适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/13#c2",
+        "id": "xinji-bianfang/ch18/79#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 13,
+          "ch": "ch18",
+          "i": 79,
           "clause": 2
         },
         "quote": "隂府太歲（坤震）",
@@ -15327,21 +15327,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch06/13#c2#r1"
+      "rebound_to": "xinji-bianfang/ch18/79#c2#r1"
     },
     {
-      "id": "xinji-bianfang/ch06/13#c3",
+      "id": "xinji-bianfang/ch18/79#c3",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“开山凶”，该条方位和引文匹配；请加戊戌年条件，保持仅开山或坐山适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/13#c3",
+        "id": "xinji-bianfang/ch18/79#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 13,
+          "ch": "ch18",
+          "i": 79,
           "clause": 3
         },
         "quote": "六害（酉）",
@@ -15389,21 +15389,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch06/13#c3#r1"
+      "rebound_to": "xinji-bianfang/ch18/79#c3#r1"
     },
     {
-      "id": "xinji-bianfang/ch06/13#c5",
+      "id": "xinji-bianfang/ch18/79#c5",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“开山凶”，该条方位和引文匹配；请加戊戌年条件，保持仅开山或坐山适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/13#c5",
+        "id": "xinji-bianfang/ch18/79#c5",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 13,
+          "ch": "ch18",
+          "i": 79,
           "clause": 5
         },
         "quote": "灸退（酉）",
@@ -15451,21 +15451,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch06/13#c5#r1"
+      "rebound_to": "xinji-bianfang/ch18/79#c5#r1"
     },
     {
-      "id": "xinji-bianfang/ch06/14#c1",
+      "id": "xinji-bianfang/ch18/80#c1",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“立向凶”，该条方位和引文匹配；请加戊戌年条件，保持仅立向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/14#c1",
+        "id": "xinji-bianfang/ch18/80#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 14,
+          "ch": "ch18",
+          "i": 80,
           "clause": 1
         },
         "quote": "巡山羅㬋（乾）",
@@ -15513,21 +15513,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch06/14#c1#r1"
+      "rebound_to": "xinji-bianfang/ch18/80#c1#r1"
     },
     {
-      "id": "xinji-bianfang/ch06/14#c2",
+      "id": "xinji-bianfang/ch18/80#c2",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“立向凶”，该条方位和引文匹配；请加戊戌年条件，保持仅立向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/14#c2",
+        "id": "xinji-bianfang/ch18/80#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 14,
+          "ch": "ch18",
+          "i": 80,
           "clause": 2
         },
         "quote": "病符（酉）",
@@ -15575,21 +15575,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch06/14#c2#r1"
+      "rebound_to": "xinji-bianfang/ch18/80#c2#r1"
     },
     {
-      "id": "xinji-bianfang/ch06/15#c2",
+      "id": "xinji-bianfang/ch18/81#c2",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在寅方修方动工犯地官符；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c2",
+        "id": "xinji-bianfang/ch18/81#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 2
         },
         "quote": "地官符（寅）",
@@ -15649,18 +15649,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c3",
+      "id": "xinji-bianfang/ch18/81#c3",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在午方修方动工犯大煞；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c3",
+        "id": "xinji-bianfang/ch18/81#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 3
         },
         "quote": "大煞（午）",
@@ -15720,18 +15720,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c4",
+      "id": "xinji-bianfang/ch18/81#c4",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在午方修方动工犯大將軍；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c4",
+        "id": "xinji-bianfang/ch18/81#c4",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 4
         },
         "quote": "大將軍（午）",
@@ -15791,18 +15791,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c5",
+      "id": "xinji-bianfang/ch18/81#c5",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在乾方修方动工犯力士；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c5",
+        "id": "xinji-bianfang/ch18/81#c5",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 5
         },
         "quote": "力士（乾）",
@@ -15862,18 +15862,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c6",
+      "id": "xinji-bianfang/ch18/81#c6",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在巽方修方动工犯蠶室；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c6",
+        "id": "xinji-bianfang/ch18/81#c6",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 6
         },
         "quote": "蠶室（巽）",
@@ -15933,18 +15933,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c7",
+      "id": "xinji-bianfang/ch18/81#c7",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在辰方修方动工犯蠶官；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c7",
+        "id": "xinji-bianfang/ch18/81#c7",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 7
         },
         "quote": "蠶官（辰）",
@@ -16004,18 +16004,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c8",
+      "id": "xinji-bianfang/ch18/81#c8",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在巳方修方动工犯蠶命；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c8",
+        "id": "xinji-bianfang/ch18/81#c8",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 8
         },
         "quote": "蠶命（巳）",
@@ -16075,18 +16075,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c9",
+      "id": "xinji-bianfang/ch18/81#c9",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在未方修方动工犯歲刑；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c9",
+        "id": "xinji-bianfang/ch18/81#c9",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 9
         },
         "quote": "歲刑（未）",
@@ -16146,18 +16146,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c10",
+      "id": "xinji-bianfang/ch18/81#c10",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在戌方修方动工犯黄幡；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c10",
+        "id": "xinji-bianfang/ch18/81#c10",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 10
         },
         "quote": "黄幡（戌）",
@@ -16217,18 +16217,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c11",
+      "id": "xinji-bianfang/ch18/81#c11",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在辰方修方动工犯豹尾；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c11",
+        "id": "xinji-bianfang/ch18/81#c11",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 11
         },
         "quote": "豹尾（辰）",
@@ -16288,18 +16288,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c12",
+      "id": "xinji-bianfang/ch18/81#c12",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在子方修方动工犯飛亷；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c12",
+        "id": "xinji-bianfang/ch18/81#c12",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 12
         },
         "quote": "飛亷（子）",
@@ -16359,18 +16359,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c13",
+      "id": "xinji-bianfang/ch18/81#c13",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在子方修方动工犯喪門；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c13",
+        "id": "xinji-bianfang/ch18/81#c13",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 13
         },
         "quote": "喪門（子）",
@@ -16430,18 +16430,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c14",
+      "id": "xinji-bianfang/ch18/81#c14",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在申方修方动工犯弔客；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c14",
+        "id": "xinji-bianfang/ch18/81#c14",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 14
         },
         "quote": "弔客（申）",
@@ -16501,18 +16501,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c15",
+      "id": "xinji-bianfang/ch18/81#c15",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在午方修方动工犯白虎；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c15",
+        "id": "xinji-bianfang/ch18/81#c15",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 15
         },
         "quote": "白虎（午）",
@@ -16572,18 +16572,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c16",
+      "id": "xinji-bianfang/ch18/81#c16",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在申、酉、子、丑方修方动工犯金神；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c16",
+        "id": "xinji-bianfang/ch18/81#c16",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 16
         },
         "quote": "金神（申酉子丑）",
@@ -16728,18 +16728,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c17",
+      "id": "xinji-bianfang/ch18/81#c17",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在乾方修方动工犯獨火；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c17",
+        "id": "xinji-bianfang/ch18/81#c17",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 17
         },
         "quote": "獨火（乾）",
@@ -16799,18 +16799,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c18",
+      "id": "xinji-bianfang/ch18/81#c18",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在午方修方动工犯五鬼；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c18",
+        "id": "xinji-bianfang/ch18/81#c18",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 18
         },
         "quote": "五鬼（午）",
@@ -16870,18 +16870,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15#c19",
+      "id": "xinji-bianfang/ch18/81#c19",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句为戊戌年“修方凶”，仅支持在離方修方动工犯破敗五鬼；请加戊戌年条件并删除坐向适用。",
       "rule": {
-        "id": "xinji-bianfang/ch06/15#c19",
+        "id": "xinji-bianfang/ch18/81#c19",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 15,
+          "ch": "ch18",
+          "i": 81,
           "clause": 19
         },
         "quote": "破敗五鬼（離）",
@@ -16941,18 +16941,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch07/11#c1",
+      "id": "xinji-bianfang/ch18/93#c1",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "源句在己亥章列太岁在亥，结合凶项标题最多支持己亥年山向或修方在亥方为忌；请加己亥年并补修方条件。",
       "rule": {
-        "id": "xinji-bianfang/ch07/11#c1",
+        "id": "xinji-bianfang/ch18/93#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch07",
-          "i": 11,
+          "ch": "ch18",
+          "i": 93,
           "clause": 1
         },
         "quote": "太歲（亥）",
@@ -17012,18 +17012,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch08/11#c1",
+      "id": "xinji-bianfang/ch18/109#c1",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句“太歲（子）”及上文“開山立向修方凶”只支撑凶不支撑“严禁”，then.text 应改为“子年太岁在子方，开山立向修方凶/不宜”。",
       "rule": {
-        "id": "xinji-bianfang/ch08/11#c1",
+        "id": "xinji-bianfang/ch18/109#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch08",
-          "i": 11,
+          "ch": "ch18",
+          "i": 109,
           "clause": 1
         },
         "quote": "太歲（子）",
@@ -17077,21 +17077,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch08/11#c1#r1"
+      "rebound_to": "xinji-bianfang/ch18/109#c1#r1"
     },
     {
-      "id": "xinji-bianfang/ch08/11#c2",
+      "id": "xinji-bianfang/ch18/109#c2",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句“歲破（午）”及上文“開山立向修方凶”只支撑凶不支撑“严禁”，then.text 应改为“子年岁破在午方，开山立向修方凶/不宜”。",
       "rule": {
-        "id": "xinji-bianfang/ch08/11#c2",
+        "id": "xinji-bianfang/ch18/109#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch08",
-          "i": 11,
+          "ch": "ch18",
+          "i": 109,
           "clause": 2
         },
         "quote": "歲破（午）",
@@ -17145,21 +17145,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch08/11#c2#r1"
+      "rebound_to": "xinji-bianfang/ch18/109#c2#r1"
     },
     {
-      "id": "xinji-bianfang/ch09/11#c1",
+      "id": "xinji-bianfang/ch18/125#c1",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句“太歲（丑）”及 logic“犯太岁/岁破/三煞，主大凶”支撑大凶但不支撑“严禁”，then.text 应改为“丑年太岁在丑方，开山立向修方主大凶/不宜”。",
       "rule": {
-        "id": "xinji-bianfang/ch09/11#c1",
+        "id": "xinji-bianfang/ch18/125#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch09",
-          "i": 11,
+          "ch": "ch18",
+          "i": 125,
           "clause": 1
         },
         "quote": "太歲（丑）",
@@ -17213,21 +17213,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch09/11#c1#r1"
+      "rebound_to": "xinji-bianfang/ch18/125#c1#r1"
     },
     {
-      "id": "xinji-bianfang/ch09/11#c2",
+      "id": "xinji-bianfang/ch18/125#c2",
       "book": "xinji-bianfang",
       "stage": "rebound_v1.1",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句“歲破（未）”及 logic“犯太岁/岁破/三煞，主大凶”支撑大凶但不支撑“严禁”，then.text 应改为“丑年岁破在未方，开山立向修方主大凶/不宜”。",
       "rule": {
-        "id": "xinji-bianfang/ch09/11#c2",
+        "id": "xinji-bianfang/ch18/125#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch09",
-          "i": 11,
+          "ch": "ch18",
+          "i": 125,
           "clause": 2
         },
         "quote": "歲破（未）",
@@ -17281,21 +17281,21 @@
         "status": "active",
         "group": "G2"
       },
-      "rebound_to": "xinji-bianfang/ch09/11#c2#r1"
+      "rebound_to": "xinji-bianfang/ch18/125#c2#r1"
     },
     {
-      "id": "xinji-bianfang/ch09/15#c11",
+      "id": "xinji-bianfang/ch18/129#c11",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch09 label is 辛丑 and i=15 says 修方凶：...豹尾（未）..., so the taboo is修方 in 未, not a sitting/facing mountain condition; the quote also omits the 修方凶 heading needed to ground 忌修方动土. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=未 and expand quote to include 修方凶：...豹尾（未）.",
       "rule": {
-        "id": "xinji-bianfang/ch09/15#c11",
+        "id": "xinji-bianfang/ch18/129#c11",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch09",
-          "i": 15,
+          "ch": "ch18",
+          "i": 129,
           "clause": 11
         },
         "quote": "豹尾（未）",
@@ -17351,18 +17351,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch09/15#c12",
+      "id": "xinji-bianfang/ch18/129#c12",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch09 label is 辛丑 and i=15 says 修方凶：...飛亷（酉）..., so the source supports a repair/work taboo at 酉, not sitting/facing 酉. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=酉 and expand quote to include 修方凶：...飛亷（酉）.",
       "rule": {
-        "id": "xinji-bianfang/ch09/15#c12",
+        "id": "xinji-bianfang/ch18/129#c12",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch09",
-          "i": 15,
+          "ch": "ch18",
+          "i": 129,
           "clause": 12
         },
         "quote": "飛亷（酉）",
@@ -17418,18 +17418,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch09/15#c13",
+      "id": "xinji-bianfang/ch18/129#c13",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch09 i=15 says 修方凶：...喪門（卯）..., which grounds 丧门 at 卯 for修方凶, while the rule fires on sitting/facing 卯. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=卯 and expand quote to include 修方凶：...喪門（卯）.",
       "rule": {
-        "id": "xinji-bianfang/ch09/15#c13",
+        "id": "xinji-bianfang/ch18/129#c13",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch09",
-          "i": 15,
+          "ch": "ch18",
+          "i": 129,
           "clause": 13
         },
         "quote": "喪門（卯）",
@@ -17485,18 +17485,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch09/15#c14",
+      "id": "xinji-bianfang/ch18/129#c14",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch09 i=15 says 修方凶：...弔客（亥）..., so the faithful condition is修方 at 亥; sitting/facing 亥 is not stated there. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=亥 and expand quote to include 修方凶：...弔客（亥）.",
       "rule": {
-        "id": "xinji-bianfang/ch09/15#c14",
+        "id": "xinji-bianfang/ch18/129#c14",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch09",
-          "i": 15,
+          "ch": "ch18",
+          "i": 129,
           "clause": 14
         },
         "quote": "弔客（亥）",
@@ -17552,18 +17552,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch09/15#c15",
+      "id": "xinji-bianfang/ch18/129#c15",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch09 i=15 says 修方凶：...白虎（酉）..., which supports a 白虎 repair-direction taboo at 酉, not a sit/face trigger. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=酉 and expand quote to include 修方凶：...白虎（酉）.",
       "rule": {
-        "id": "xinji-bianfang/ch09/15#c15",
+        "id": "xinji-bianfang/ch18/129#c15",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch09",
-          "i": 15,
+          "ch": "ch18",
+          "i": 129,
           "clause": 15
         },
         "quote": "白虎（酉）",
@@ -17619,18 +17619,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch09/15#c16",
+      "id": "xinji-bianfang/ch18/129#c16",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch09 i=15 says 修方凶：...金神（寅卯午未子丑）..., so the listed six positions are repair/work positions; quote grounds locations but not the 修方凶 scope. Correction: trigger on 修方方位/动土方位 in 寅、卯、午、未、子、丑 instead of sitting/facing, and expand quote to include 修方凶：...金神（寅卯午未子丑）.",
       "rule": {
-        "id": "xinji-bianfang/ch09/15#c16",
+        "id": "xinji-bianfang/ch18/129#c16",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch09",
-          "i": 15,
+          "ch": "ch18",
+          "i": 129,
           "clause": 16
         },
         "quote": "金神（寅卯午未子丑）",
@@ -17855,18 +17855,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch09/15#c17",
+      "id": "xinji-bianfang/ch18/129#c17",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch09 i=15 says 修方凶：...獨火（震）..., so 震 is a修方凶位; the rule's sitting_gua/facing_gua condition changes the operation type. Correction: trigger on 修方方位/动土方位=震 and expand quote to include 修方凶：...獨火（震）.",
       "rule": {
-        "id": "xinji-bianfang/ch09/15#c17",
+        "id": "xinji-bianfang/ch18/129#c17",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch09",
-          "i": 15,
+          "ch": "ch18",
+          "i": 129,
           "clause": 17
         },
         "quote": "獨火（震）",
@@ -17922,18 +17922,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch09/15#c18",
+      "id": "xinji-bianfang/ch18/129#c18",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch09 i=15 says 修方凶：...五鬼（卯）..., supporting 五鬼 at 卯 as a修方凶位; the current sitting/facing trigger is not in the source. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=卯 and expand quote to include 修方凶：...五鬼（卯）.",
       "rule": {
-        "id": "xinji-bianfang/ch09/15#c18",
+        "id": "xinji-bianfang/ch18/129#c18",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch09",
-          "i": 15,
+          "ch": "ch18",
+          "i": 129,
           "clause": 18
         },
         "quote": "五鬼（卯）",
@@ -17989,18 +17989,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch09/15#c19",
+      "id": "xinji-bianfang/ch18/129#c19",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch09 i=15 says 修方凶：...破敗五鬼（乾）, so the source supports repair/work at 乾 as凶; sitting/facing 乾 is an unsupported trigger. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=乾 and expand quote to include 修方凶：...破敗五鬼（乾）.",
       "rule": {
-        "id": "xinji-bianfang/ch09/15#c19",
+        "id": "xinji-bianfang/ch18/129#c19",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch09",
-          "i": 15,
+          "ch": "ch18",
+          "i": 129,
           "clause": 19
         },
         "quote": "破敗五鬼（乾）",
@@ -18056,18 +18056,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/11#c1",
+      "id": "xinji-bianfang/ch18/141#c1",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=10 says 開山立向修方凶 and i=11 lists 太歲（寅）; the rule only checks sitting/facing and uses 严禁, which is stronger than the source's 凶 wording. Correction: trigger on 寅 as the affected 開山/立向/修方方位, change then to 犯太岁方位，本年开山立向修方凶/不宜, and expand quote to include 開山立向修方凶：太歲（寅）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/11#c1",
+        "id": "xinji-bianfang/ch18/141#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 11,
+          "ch": "ch18",
+          "i": 141,
           "clause": 1
         },
         "quote": "太歲（寅）",
@@ -18123,18 +18123,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/11#c2",
+      "id": "xinji-bianfang/ch18/141#c2",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=10 says 開山立向修方凶 and i=11 lists 歲破（申）; the source gives a凶方, not a sitting/facing-only condition or a 严禁 tone. Correction: trigger on 申 as the affected 開山/立向/修方方位, change then to 犯岁破方位，本年开山立向修方凶/不宜, and expand quote to include 開山立向修方凶：歲破（申）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/11#c2",
+        "id": "xinji-bianfang/ch18/141#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 11,
+          "ch": "ch18",
+          "i": 141,
           "clause": 2
         },
         "quote": "歲破（申）",
@@ -18190,18 +18190,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/11#c3",
+      "id": "xinji-bianfang/ch18/141#c3",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=10 says 開山立向修方凶 and i=11 lists 三煞（亥子丑）; the rule captures the three positions but underclaims the修方方位 aspect by requiring sitting/facing. Correction: trigger on 亥、子、丑 as affected 開山/立向/修方方位 rather than sitting/facing only, and expand quote to include 開山立向修方凶：三煞（亥子丑）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/11#c3",
+        "id": "xinji-bianfang/ch18/141#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 11,
+          "ch": "ch18",
+          "i": 141,
           "clause": 3
         },
         "quote": "三煞（亥子丑）",
@@ -18327,18 +18327,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/12#c3",
+      "id": "xinji-bianfang/ch18/142#c3",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=12 says 浮天空亡（乾甲） and the same entry's logic says 在乾甲方修作, so sitting/facing 乾 or 甲 is not the stated trigger. Correction: trigger on 修作/修方方位=乾 or 甲 instead of sitting/facing, and expand quote to include 浮天空亡（乾甲） under the 開山立向修方凶 context.",
       "rule": {
-        "id": "xinji-bianfang/ch10/12#c3",
+        "id": "xinji-bianfang/ch18/142#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 12,
+          "ch": "ch18",
+          "i": 142,
           "clause": 3
         },
         "quote": "浮天空亡（乾甲）",
@@ -18431,18 +18431,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c1",
+      "id": "xinji-bianfang/ch18/145#c1",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 label is 壬寅 and i=15 says 修方凶：天官符（巳）..., so the source supports修方 at 巳 as凶, not sitting/facing 巳. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=巳 and expand quote to include 修方凶：天官符（巳）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c1",
+        "id": "xinji-bianfang/ch18/145#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 1
         },
         "quote": "天官符（巳）",
@@ -18498,18 +18498,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c2",
+      "id": "xinji-bianfang/ch18/145#c2",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...地官符（午）..., grounding 地官符 at 午 only in the repair/work context. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=午 and expand quote to include 修方凶：...地官符（午）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c2",
+        "id": "xinji-bianfang/ch18/145#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 2
         },
         "quote": "地官符（午）",
@@ -18565,18 +18565,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c3",
+      "id": "xinji-bianfang/ch18/145#c3",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...大煞（午）..., so the rule's sitting/facing condition over-translates the source's修方方位. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=午 and expand quote to include 修方凶：...大煞（午）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c3",
+        "id": "xinji-bianfang/ch18/145#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 3
         },
         "quote": "大煞（午）",
@@ -18632,18 +18632,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c4",
+      "id": "xinji-bianfang/ch18/145#c4",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...大將軍（子）..., which supports a 子方修作 taboo; it does not state sitting/facing 子. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=子 and expand quote to include 修方凶：...大將軍（子）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c4",
+        "id": "xinji-bianfang/ch18/145#c4",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 4
         },
         "quote": "大將軍（子）",
@@ -18699,18 +18699,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c5",
+      "id": "xinji-bianfang/ch18/145#c5",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...力士（巽）..., so 巽 is a repair/work凶位; sitting/facing is an unsupported trigger. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=巽 and expand quote to include 修方凶：...力士（巽）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c5",
+        "id": "xinji-bianfang/ch18/145#c5",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 5
         },
         "quote": "力士（巽）",
@@ -18766,18 +18766,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c6",
+      "id": "xinji-bianfang/ch18/145#c6",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...蠶室（乾）..., grounding 蚕室 at 乾 for修方, not for sitting/facing. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=乾 and expand quote to include 修方凶：...蠶室（乾）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c6",
+        "id": "xinji-bianfang/ch18/145#c6",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 6
         },
         "quote": "蠶室（乾）",
@@ -18833,18 +18833,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c7",
+      "id": "xinji-bianfang/ch18/145#c7",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...蠶官（戌）..., so 戌 should be modeled as the修方/动土方位. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=戌 and expand quote to include 修方凶：...蠶官（戌）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c7",
+        "id": "xinji-bianfang/ch18/145#c7",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 7
         },
         "quote": "蠶官（戌）",
@@ -18900,18 +18900,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c8",
+      "id": "xinji-bianfang/ch18/145#c8",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...蠶命（亥）..., supporting a修方凶位 at 亥; the rule's sitting/facing trigger is not stated. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=亥 and expand quote to include 修方凶：...蠶命（亥）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c8",
+        "id": "xinji-bianfang/ch18/145#c8",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 8
         },
         "quote": "蠶命（亥）",
@@ -18967,18 +18967,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c9",
+      "id": "xinji-bianfang/ch18/145#c9",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...歲刑（巳）..., so the source says修方 at 巳 is凶, not that sitting/facing 巳 itself triggers the rule. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=巳 and expand quote to include 修方凶：...歲刑（巳）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c9",
+        "id": "xinji-bianfang/ch18/145#c9",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 9
         },
         "quote": "歲刑（巳）",
@@ -19034,18 +19034,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c10",
+      "id": "xinji-bianfang/ch18/145#c10",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...黄幡（戌）..., grounding 黄幡 at 戌 for修方. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=戌 and expand quote to include 修方凶：...黄幡（戌）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c10",
+        "id": "xinji-bianfang/ch18/145#c10",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 10
         },
         "quote": "黄幡（戌）",
@@ -19101,18 +19101,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c11",
+      "id": "xinji-bianfang/ch18/145#c11",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...豹尾（辰）..., so 辰 is a repair/work凶位; the sitting/facing condition changes the source logic. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=辰 and expand quote to include 修方凶：...豹尾（辰）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c11",
+        "id": "xinji-bianfang/ch18/145#c11",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 11
         },
         "quote": "豹尾（辰）",
@@ -19168,18 +19168,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c12",
+      "id": "xinji-bianfang/ch18/145#c12",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...飛亷（戌）..., supporting 飞廉 at 戌 in the修方 context only. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=戌 and expand quote to include 修方凶：...飛亷（戌）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c12",
+        "id": "xinji-bianfang/ch18/145#c12",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 12
         },
         "quote": "飛亷（戌）",
@@ -19235,18 +19235,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c13",
+      "id": "xinji-bianfang/ch18/145#c13",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...喪門（辰）..., which grounds a修方 taboo at 辰, not sitting/facing 辰. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=辰 and expand quote to include 修方凶：...喪門（辰）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c13",
+        "id": "xinji-bianfang/ch18/145#c13",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 13
         },
         "quote": "喪門（辰）",
@@ -19302,18 +19302,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c14",
+      "id": "xinji-bianfang/ch18/145#c14",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...弔客（子）..., so the faithful trigger is修方/动土 in 子方. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=子 and expand quote to include 修方凶：...弔客（子）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c14",
+        "id": "xinji-bianfang/ch18/145#c14",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 14
         },
         "quote": "弔客（子）",
@@ -19369,18 +19369,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c15",
+      "id": "xinji-bianfang/ch18/145#c15",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...白虎（戌）..., grounding 白虎 at 戌 for修方; sitting/facing 戌 is not stated there. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=戌 and expand quote to include 修方凶：...白虎（戌）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c15",
+        "id": "xinji-bianfang/ch18/145#c15",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 15
         },
         "quote": "白虎（戌）",
@@ -19436,18 +19436,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c16",
+      "id": "xinji-bianfang/ch18/145#c16",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...金神（寅卯戌亥）..., so the four positions are repair/work positions and the current sitting/facing disjunction underclaims the source. Correction: trigger on 修方方位/动土方位 in 寅、卯、戌、亥 instead of sitting/facing, and expand quote to include 修方凶：...金神（寅卯戌亥）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c16",
+        "id": "xinji-bianfang/ch18/145#c16",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 16
         },
         "quote": "金神（寅卯戌亥）",
@@ -19606,18 +19606,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c17",
+      "id": "xinji-bianfang/ch18/145#c17",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...獨火（震）..., so 震 is a修方凶位; sitting_gua/facing_gua is not the source operation. Correction: trigger on 修方方位/动土方位=震 and expand quote to include 修方凶：...獨火（震）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c17",
+        "id": "xinji-bianfang/ch18/145#c17",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 17
         },
         "quote": "獨火（震）",
@@ -19673,18 +19673,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c18",
+      "id": "xinji-bianfang/ch18/145#c18",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...五鬼（寅）..., supporting 五鬼 at 寅 as a修方凶位, not as a sit/face condition. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=寅 and expand quote to include 修方凶：...五鬼（寅）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c18",
+        "id": "xinji-bianfang/ch18/145#c18",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 18
         },
         "quote": "五鬼（寅）",
@@ -19740,18 +19740,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/15#c19",
+      "id": "xinji-bianfang/ch18/145#c19",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch10 i=15 says 修方凶：...破敗五鬼（巽）..., so the faithful condition is修方 in 巽; the rule's sitting/facing trigger is unsupported. Correction: change the final sitting/facing disjunction to 修方方位/动土方位=巽 and expand quote to include 修方凶：...破敗五鬼（巽）.",
       "rule": {
-        "id": "xinji-bianfang/ch10/15#c19",
+        "id": "xinji-bianfang/ch18/145#c19",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 15,
+          "ch": "ch18",
+          "i": 145,
           "clause": 19
         },
         "quote": "破敗五鬼（巽）",
@@ -19807,18 +19807,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/11#c1",
+      "id": "xinji-bianfang/ch18/157#c1",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch11 i=10 says 開山立向修方凶 and i=11 lists 太歲（卯）; the rule only checks sitting/facing and uses 严禁, while the original wording supports 凶/忌 rather than an absolute ban. Correction: trigger on 卯 as the affected 開山/立向/修方方位, change then to 犯太岁方位，本年开山立向修方凶/不宜, and expand quote to include 開山立向修方凶：太歲（卯）.",
       "rule": {
-        "id": "xinji-bianfang/ch11/11#c1",
+        "id": "xinji-bianfang/ch18/157#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 11,
+          "ch": "ch18",
+          "i": 157,
           "clause": 1
         },
         "quote": "太歲（卯）",
@@ -19874,18 +19874,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/11#c2",
+      "id": "xinji-bianfang/ch18/157#c2",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch11 i=10 says 開山立向修方凶 and i=11 lists 歲破（酉）; this supports 酉 as a凶方 but not sitting/facing-only logic or 严禁 wording. Correction: trigger on 酉 as the affected 開山/立向/修方方位, change then to 犯岁破方位，本年开山立向修方凶/不宜, and expand quote to include 開山立向修方凶：歲破（酉）.",
       "rule": {
-        "id": "xinji-bianfang/ch11/11#c2",
+        "id": "xinji-bianfang/ch18/157#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 11,
+          "ch": "ch18",
+          "i": 157,
           "clause": 2
         },
         "quote": "歲破（酉）",
@@ -19941,18 +19941,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/11#c3",
+      "id": "xinji-bianfang/ch18/157#c3",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "ch11 i=10 says 開山立向修方凶 and i=11 lists 三煞（申酉戌）; the rule captures the locations but underclaims the repair/work use by requiring sitting/facing. Correction: trigger on 申、酉、戌 as affected 開山/立向/修方方位 rather than sitting/facing only, and expand quote to include 開山立向修方凶：三煞（申酉戌）.",
       "rule": {
-        "id": "xinji-bianfang/ch11/11#c3",
+        "id": "xinji-bianfang/ch18/157#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 11,
+          "ch": "ch18",
+          "i": 157,
           "clause": 3
         },
         "quote": "三煞（申酉戌）",
@@ -20078,18 +20078,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/12#c3",
+      "id": "xinji-bianfang/ch18/158#c3",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句只列浮天空亡在坤乙，应改为修方/用方方位命中坤或乙，不应写成坐山或朝向命中。",
       "rule": {
-        "id": "xinji-bianfang/ch11/12#c3",
+        "id": "xinji-bianfang/ch18/158#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 12,
+          "ch": "ch18",
+          "i": 158,
           "clause": 3
         },
         "quote": "浮天空亡（坤乙）",
@@ -20182,18 +20182,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c1",
+      "id": "xinji-bianfang/ch18/161#c1",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：天官符（寅）”，应把when中的坐向条件改为修方/动土方位为寅。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c1",
+        "id": "xinji-bianfang/ch18/161#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 1
         },
         "quote": "天官符（寅）",
@@ -20249,18 +20249,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c2",
+      "id": "xinji-bianfang/ch18/161#c2",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：地官符（寅）”，应把when中的坐向条件改为修方/动土方位为寅。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c2",
+        "id": "xinji-bianfang/ch18/161#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 2
         },
         "quote": "地官符（寅）",
@@ -20316,18 +20316,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c3",
+      "id": "xinji-bianfang/ch18/161#c3",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：大煞（未）”，应把when中的坐向条件改为修方/动土方位为未。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c3",
+        "id": "xinji-bianfang/ch18/161#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 3
         },
         "quote": "大煞（未）",
@@ -20383,18 +20383,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c4",
+      "id": "xinji-bianfang/ch18/161#c4",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：大將軍（卯）”，应把when中的坐向条件改为修方/动土方位为卯。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c4",
+        "id": "xinji-bianfang/ch18/161#c4",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 4
         },
         "quote": "大將軍（卯）",
@@ -20450,18 +20450,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c5",
+      "id": "xinji-bianfang/ch18/161#c5",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：力士（子）”，应把when中的坐向条件改为修方/动土方位为子。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c5",
+        "id": "xinji-bianfang/ch18/161#c5",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 5
         },
         "quote": "力士（子）",
@@ -20517,18 +20517,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c6",
+      "id": "xinji-bianfang/ch18/161#c6",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：蠶室（巽）”，应把when中的坐向条件改为修方/动土方位为巽。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c6",
+        "id": "xinji-bianfang/ch18/161#c6",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 6
         },
         "quote": "蠶室（巽）",
@@ -20584,18 +20584,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c7",
+      "id": "xinji-bianfang/ch18/161#c7",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：蠶官（乾）”，应把when中的坐向条件改为修方/动土方位为乾。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c7",
+        "id": "xinji-bianfang/ch18/161#c7",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 7
         },
         "quote": "蠶官（乾）",
@@ -20651,18 +20651,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c8",
+      "id": "xinji-bianfang/ch18/161#c8",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：蠶命（戌）”，应把when中的坐向条件改为修方/动土方位为戌。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c8",
+        "id": "xinji-bianfang/ch18/161#c8",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 8
         },
         "quote": "蠶命（戌）",
@@ -20718,18 +20718,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c9",
+      "id": "xinji-bianfang/ch18/161#c9",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：歲刑（亥）”，应把when中的坐向条件改为修方/动土方位为亥。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c9",
+        "id": "xinji-bianfang/ch18/161#c9",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 9
         },
         "quote": "歲刑（亥）",
@@ -20785,18 +20785,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c10",
+      "id": "xinji-bianfang/ch18/161#c10",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：黄幡（子）”，应把when中的坐向条件改为修方/动土方位为子。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c10",
+        "id": "xinji-bianfang/ch18/161#c10",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 10
         },
         "quote": "黄幡（子）",
@@ -20852,18 +20852,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c11",
+      "id": "xinji-bianfang/ch18/161#c11",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：豹尾（未）”，应把when中的坐向条件改为修方/动土方位为未。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c11",
+        "id": "xinji-bianfang/ch18/161#c11",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 11
         },
         "quote": "豹尾（未）",
@@ -20919,18 +20919,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c12",
+      "id": "xinji-bianfang/ch18/161#c12",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：飛亷（丑）”，应把when中的坐向条件改为修方/动土方位为丑。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c12",
+        "id": "xinji-bianfang/ch18/161#c12",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 12
         },
         "quote": "飛亷（丑）",
@@ -20986,18 +20986,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c13",
+      "id": "xinji-bianfang/ch18/161#c13",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：喪門（巳）”，应把when中的坐向条件改为修方/动土方位为巳。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c13",
+        "id": "xinji-bianfang/ch18/161#c13",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 13
         },
         "quote": "喪門（巳）",
@@ -21053,18 +21053,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c14",
+      "id": "xinji-bianfang/ch18/161#c14",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：弔客（巳）”，应把when中的坐向条件改为修方/动土方位为巳。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c14",
+        "id": "xinji-bianfang/ch18/161#c14",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 14
         },
         "quote": "弔客（巳）",
@@ -21120,18 +21120,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c15",
+      "id": "xinji-bianfang/ch18/161#c15",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：白虎（丑）”，应把when中的坐向条件改为修方/动土方位为丑。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c15",
+        "id": "xinji-bianfang/ch18/161#c15",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 15
         },
         "quote": "白虎（丑）",
@@ -21187,18 +21187,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c16",
+      "id": "xinji-bianfang/ch18/161#c16",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：金神（亥申酉子）”，应把when中的坐向条件改为修方/动土方位为亥、申、酉或子。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c16",
+        "id": "xinji-bianfang/ch18/161#c16",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 16
         },
         "quote": "金神（亥申酉子）",
@@ -21357,18 +21357,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c17",
+      "id": "xinji-bianfang/ch18/161#c17",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：獨火（丑）”，应把when中的坐向条件改为修方/动土方位为丑。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c17",
+        "id": "xinji-bianfang/ch18/161#c17",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 17
         },
         "quote": "獨火（丑）",
@@ -21424,18 +21424,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c18",
+      "id": "xinji-bianfang/ch18/161#c18",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：五鬼（坎）”，应把when中的坐向卦条件改为修方/动土方位为坎方。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c18",
+        "id": "xinji-bianfang/ch18/161#c18",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 18
         },
         "quote": "五鬼（坎）",
@@ -21491,18 +21491,18 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/15#c19",
+      "id": "xinji-bianfang/ch18/161#c19",
       "book": "xinji-bianfang",
       "stage": "review_fix_downgrade",
       "primary": "semantic_rewrite",
       "reason": "blind-review verdict=fix requiring semantic rewrite (not enum/polarity/gender_scope mechanical); downgraded to reject for v1 freeze, queued for manual rework",
       "review_note": "原句为“修方凶：破敗五鬼（丑）”，应把when中的坐向条件改为修方/动土方位为丑。",
       "rule": {
-        "id": "xinji-bianfang/ch11/15#c19",
+        "id": "xinji-bianfang/ch18/161#c19",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 15,
+          "ch": "ch18",
+          "i": 161,
           "clause": 19
         },
         "quote": "破敗五鬼（丑）",
@@ -22859,7 +22859,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch02/13#c4",
+      "id": "xinji-bianfang/ch18/15#c4",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -22870,11 +22870,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch02/13#c4",
+        "id": "xinji-bianfang/ch18/15#c4",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch02",
-          "i": 13,
+          "ch": "ch18",
+          "i": 15,
           "clause": 4
         },
         "quote": "死符（亥）",
@@ -22924,7 +22924,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch03/13#c4",
+      "id": "xinji-bianfang/ch18/31#c4",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -22935,11 +22935,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch03/13#c4",
+        "id": "xinji-bianfang/ch18/31#c4",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch03",
-          "i": 13,
+          "ch": "ch18",
+          "i": 31,
           "clause": 4
         },
         "quote": "死符（子）",
@@ -22989,7 +22989,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch05/13#c4",
+      "id": "xinji-bianfang/ch18/63#c4",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -23000,11 +23000,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch05/13#c4",
+        "id": "xinji-bianfang/ch18/63#c4",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch05",
-          "i": 13,
+          "ch": "ch18",
+          "i": 63,
           "clause": 4
         },
         "quote": "死符（戌）",
@@ -23054,7 +23054,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/13#c4",
+      "id": "xinji-bianfang/ch18/79#c4",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -23065,11 +23065,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch06/13#c4",
+        "id": "xinji-bianfang/ch18/79#c4",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch06",
-          "i": 13,
+          "ch": "ch18",
+          "i": 79,
           "clause": 4
         },
         "quote": "死符（卯）",
@@ -23119,7 +23119,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch07/13#c4",
+      "id": "xinji-bianfang/ch18/95#c4",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -23130,11 +23130,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch07/13#c4",
+        "id": "xinji-bianfang/ch18/95#c4",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch07",
-          "i": 13,
+          "ch": "ch18",
+          "i": 95,
           "clause": 4
         },
         "quote": "死符（辰）",
@@ -23184,7 +23184,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch08/13#c1",
+      "id": "xinji-bianfang/ch18/111#c1",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -23195,11 +23195,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch08/13#c1",
+        "id": "xinji-bianfang/ch18/111#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch08",
-          "i": 13,
+          "ch": "ch18",
+          "i": 111,
           "clause": 1
         },
         "quote": "年尅山家（乾亥兌丁山）",
@@ -23318,7 +23318,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch08/13#c2",
+      "id": "xinji-bianfang/ch18/111#c2",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -23329,11 +23329,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch08/13#c2",
+        "id": "xinji-bianfang/ch18/111#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch08",
-          "i": 13,
+          "ch": "ch18",
+          "i": 111,
           "clause": 2
         },
         "quote": "隂府太歲（乾兌）",
@@ -23406,7 +23406,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch08/13#c3",
+      "id": "xinji-bianfang/ch18/111#c3",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -23417,11 +23417,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch08/13#c3",
+        "id": "xinji-bianfang/ch18/111#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch08",
-          "i": 13,
+          "ch": "ch18",
+          "i": 111,
           "clause": 3
         },
         "quote": "六害（未）",
@@ -23467,7 +23467,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch08/13#c4",
+      "id": "xinji-bianfang/ch18/111#c4",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -23478,11 +23478,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch08/13#c4",
+        "id": "xinji-bianfang/ch18/111#c4",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch08",
-          "i": 13,
+          "ch": "ch18",
+          "i": 111,
           "clause": 4
         },
         "quote": "死符（巳）",
@@ -23528,7 +23528,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch08/13#c5",
+      "id": "xinji-bianfang/ch18/111#c5",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -23539,11 +23539,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch08/13#c5",
+        "id": "xinji-bianfang/ch18/111#c5",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch08",
-          "i": 13,
+          "ch": "ch18",
+          "i": 111,
           "clause": 5
         },
         "quote": "灸退（卯）",
@@ -23589,7 +23589,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch09/13#c1",
+      "id": "xinji-bianfang/ch18/127#c1",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -23600,11 +23600,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch09/13#c1",
+        "id": "xinji-bianfang/ch18/127#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch09",
-          "i": 13,
+          "ch": "ch18",
+          "i": 127,
           "clause": 1
         },
         "quote": "年尅山家（甲寅辰巽戌坎辛申丑癸坤庚未山）",
@@ -23930,7 +23930,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch09/13#c2",
+      "id": "xinji-bianfang/ch18/127#c2",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -23941,11 +23941,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch09/13#c2",
+        "id": "xinji-bianfang/ch18/127#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch09",
-          "i": 13,
+          "ch": "ch18",
+          "i": 127,
           "clause": 2
         },
         "quote": "隂府太歲（坤坎）",
@@ -24018,7 +24018,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch09/13#c3",
+      "id": "xinji-bianfang/ch18/127#c3",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -24029,11 +24029,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch09/13#c3",
+        "id": "xinji-bianfang/ch18/127#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch09",
-          "i": 13,
+          "ch": "ch18",
+          "i": 127,
           "clause": 3
         },
         "quote": "六害（午）",
@@ -24079,7 +24079,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch09/13#c4",
+      "id": "xinji-bianfang/ch18/127#c4",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -24090,11 +24090,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch09/13#c4",
+        "id": "xinji-bianfang/ch18/127#c4",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch09",
-          "i": 13,
+          "ch": "ch18",
+          "i": 127,
           "clause": 4
         },
         "quote": "死符（午）",
@@ -24140,7 +24140,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch09/13#c5",
+      "id": "xinji-bianfang/ch18/127#c5",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -24151,11 +24151,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch09/13#c5",
+        "id": "xinji-bianfang/ch18/127#c5",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch09",
-          "i": 13,
+          "ch": "ch18",
+          "i": 127,
           "clause": 5
         },
         "quote": "灸退（子）",
@@ -24201,7 +24201,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/13#c1",
+      "id": "xinji-bianfang/ch18/143#c1",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -24212,11 +24212,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch10/13#c1",
+        "id": "xinji-bianfang/ch18/143#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 13,
+          "ch": "ch18",
+          "i": 143,
           "clause": 1
         },
         "quote": "隂府太歲（離乾）",
@@ -24289,7 +24289,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/13#c2",
+      "id": "xinji-bianfang/ch18/143#c2",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -24300,11 +24300,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch10/13#c2",
+        "id": "xinji-bianfang/ch18/143#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 13,
+          "ch": "ch18",
+          "i": 143,
           "clause": 2
         },
         "quote": "六害（已）",
@@ -24350,7 +24350,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/13#c3",
+      "id": "xinji-bianfang/ch18/143#c3",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -24361,11 +24361,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch10/13#c3",
+        "id": "xinji-bianfang/ch18/143#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 13,
+          "ch": "ch18",
+          "i": 143,
           "clause": 3
         },
         "quote": "死符（未）",
@@ -24411,7 +24411,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch10/13#c4",
+      "id": "xinji-bianfang/ch18/143#c4",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -24422,11 +24422,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch10/13#c4",
+        "id": "xinji-bianfang/ch18/143#c4",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch10",
-          "i": 13,
+          "ch": "ch18",
+          "i": 143,
           "clause": 4
         },
         "quote": "灸退（酉）",
@@ -24472,7 +24472,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/13#c1",
+      "id": "xinji-bianfang/ch18/159#c1",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -24483,11 +24483,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch11/13#c1",
+        "id": "xinji-bianfang/ch18/159#c1",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 13,
+          "ch": "ch18",
+          "i": 159,
           "clause": 1
         },
         "quote": "年尅山家（乾亥兌丁）",
@@ -24606,7 +24606,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/13#c2",
+      "id": "xinji-bianfang/ch18/159#c2",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -24617,11 +24617,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch11/13#c2",
+        "id": "xinji-bianfang/ch18/159#c2",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 13,
+          "ch": "ch18",
+          "i": 159,
           "clause": 2
         },
         "quote": "隂府太歲（山震）",
@@ -24667,7 +24667,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/13#c3",
+      "id": "xinji-bianfang/ch18/159#c3",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -24678,11 +24678,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch11/13#c3",
+        "id": "xinji-bianfang/ch18/159#c3",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 13,
+          "ch": "ch18",
+          "i": 159,
           "clause": 3
         },
         "quote": "六害（坤）",
@@ -24728,7 +24728,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/13#c4",
+      "id": "xinji-bianfang/ch18/159#c4",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -24739,11 +24739,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch11/13#c4",
+        "id": "xinji-bianfang/ch18/159#c4",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 13,
+          "ch": "ch18",
+          "i": 159,
           "clause": 4
         },
         "quote": "死符（辰）",
@@ -24789,7 +24789,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch11/13#c5",
+      "id": "xinji-bianfang/ch18/159#c5",
       "book": "xinji-bianfang",
       "stage": "gate_reject",
       "primary": "redline",
@@ -24800,11 +24800,11 @@
         ]
       },
       "rule": {
-        "id": "xinji-bianfang/ch11/13#c5",
+        "id": "xinji-bianfang/ch18/159#c5",
         "src": {
           "book": "xinji-bianfang",
-          "ch": "ch11",
-          "i": 13,
+          "ch": "ch18",
+          "i": 159,
           "clause": 5
         },
         "quote": "灸退（申）",
@@ -35962,7 +35962,7 @@
       }
     },
     {
-      "id": "xinji-bianfang/ch06/15",
+      "id": "xinji-bianfang/ch18/81",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "other",
@@ -35971,13 +35971,13 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch06",
-        "i": 15,
+        "ch": "ch18",
+        "i": 81,
         "clause": 1
       }
     },
     {
-      "id": "xinji-bianfang/ch02/7",
+      "id": "xinji-bianfang/ch18/9",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "reference_definition",
@@ -35986,12 +35986,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch02",
-        "i": 7
+        "ch": "ch18",
+        "i": 9
       }
     },
     {
-      "id": "xinji-bianfang/ch02/8",
+      "id": "xinji-bianfang/ch18/10",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "reference_definition",
@@ -36000,12 +36000,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch02",
-        "i": 8
+        "ch": "ch18",
+        "i": 10
       }
     },
     {
-      "id": "xinji-bianfang/ch03/7",
+      "id": "xinji-bianfang/ch18/25",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "reference_definition",
@@ -36014,12 +36014,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch03",
-        "i": 7
+        "ch": "ch18",
+        "i": 25
       }
     },
     {
-      "id": "xinji-bianfang/ch03/8",
+      "id": "xinji-bianfang/ch18/26",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "reference_definition",
@@ -36028,12 +36028,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch03",
-        "i": 8
+        "ch": "ch18",
+        "i": 26
       }
     },
     {
-      "id": "xinji-bianfang/ch06/7",
+      "id": "xinji-bianfang/ch18/73",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "reference_definition",
@@ -36042,12 +36042,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch06",
-        "i": 7
+        "ch": "ch18",
+        "i": 73
       }
     },
     {
-      "id": "xinji-bianfang/ch06/8",
+      "id": "xinji-bianfang/ch18/74",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "reference_definition",
@@ -36056,12 +36056,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch06",
-        "i": 8
+        "ch": "ch18",
+        "i": 74
       }
     },
     {
-      "id": "xinji-bianfang/ch07/7",
+      "id": "xinji-bianfang/ch18/89",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "reference_definition",
@@ -36070,12 +36070,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch07",
-        "i": 7
+        "ch": "ch18",
+        "i": 89
       }
     },
     {
-      "id": "xinji-bianfang/ch07/8",
+      "id": "xinji-bianfang/ch18/90",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "reference_definition",
@@ -36084,12 +36084,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch07",
-        "i": 8
+        "ch": "ch18",
+        "i": 90
       }
     },
     {
-      "id": "xinji-bianfang/ch04/7",
+      "id": "xinji-bianfang/ch18/41",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "conf_low",
@@ -36098,12 +36098,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch04",
-        "i": 7
+        "ch": "ch18",
+        "i": 41
       }
     },
     {
-      "id": "xinji-bianfang/ch04/8",
+      "id": "xinji-bianfang/ch18/42",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "conf_low",
@@ -36112,12 +36112,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch04",
-        "i": 8
+        "ch": "ch18",
+        "i": 42
       }
     },
     {
-      "id": "xinji-bianfang/ch04/11",
+      "id": "xinji-bianfang/ch18/45",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "conf_low",
@@ -36126,12 +36126,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch04",
-        "i": 11
+        "ch": "ch18",
+        "i": 45
       }
     },
     {
-      "id": "xinji-bianfang/ch04/12",
+      "id": "xinji-bianfang/ch18/46",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "conf_low",
@@ -36140,12 +36140,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch04",
-        "i": 12
+        "ch": "ch18",
+        "i": 46
       }
     },
     {
-      "id": "xinji-bianfang/ch04/13",
+      "id": "xinji-bianfang/ch18/47",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "conf_low",
@@ -36154,12 +36154,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch04",
-        "i": 13
+        "ch": "ch18",
+        "i": 47
       }
     },
     {
-      "id": "xinji-bianfang/ch04/14",
+      "id": "xinji-bianfang/ch18/48",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "conf_low",
@@ -36168,12 +36168,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch04",
-        "i": 14
+        "ch": "ch18",
+        "i": 48
       }
     },
     {
-      "id": "xinji-bianfang/ch04/15",
+      "id": "xinji-bianfang/ch18/49",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "conf_low",
@@ -36182,12 +36182,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch04",
-        "i": 15
+        "ch": "ch18",
+        "i": 49
       }
     },
     {
-      "id": "xinji-bianfang/ch08/7",
+      "id": "xinji-bianfang/ch18/105",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "reference_definition",
@@ -36196,12 +36196,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch08",
-        "i": 7
+        "ch": "ch18",
+        "i": 105
       }
     },
     {
-      "id": "xinji-bianfang/ch09/5",
+      "id": "xinji-bianfang/ch18/119",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "requires_xuankong",
@@ -36210,12 +36210,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch09",
-        "i": 5
+        "ch": "ch18",
+        "i": 119
       }
     },
     {
-      "id": "xinji-bianfang/ch09/7",
+      "id": "xinji-bianfang/ch18/121",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "reference_definition",
@@ -36224,12 +36224,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch09",
-        "i": 7
+        "ch": "ch18",
+        "i": 121
       }
     },
     {
-      "id": "xinji-bianfang/ch09/8",
+      "id": "xinji-bianfang/ch18/122",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "reference_definition",
@@ -36238,12 +36238,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch09",
-        "i": 8
+        "ch": "ch18",
+        "i": 122
       }
     },
     {
-      "id": "xinji-bianfang/ch10/7",
+      "id": "xinji-bianfang/ch18/137",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "reference_definition",
@@ -36252,12 +36252,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch10",
-        "i": 7
+        "ch": "ch18",
+        "i": 137
       }
     },
     {
-      "id": "xinji-bianfang/ch10/8",
+      "id": "xinji-bianfang/ch18/138",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "reference_definition",
@@ -36266,12 +36266,12 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch10",
-        "i": 8
+        "ch": "ch18",
+        "i": 138
       }
     },
     {
-      "id": "xinji-bianfang/ch10/13",
+      "id": "xinji-bianfang/ch18/143",
       "book": "xinji-bianfang",
       "stage": "compile_skip",
       "primary": "other",
@@ -36280,8 +36280,8 @@
       "group": "G2",
       "src": {
         "book": "xinji-bianfang",
-        "ch": "ch10",
-        "i": 13,
+        "ch": "ch18",
+        "i": 143,
         "clause": 1
       }
     },
