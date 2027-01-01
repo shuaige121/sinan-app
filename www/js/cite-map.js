@@ -26,6 +26,11 @@
     // ===== 书级（映射不确定到句，只跳到书，绝不猜句）=====
     // 《钦定协纪辨方书》
     'xinji-bianfang': { book: 'xinji-bianfang' },
+    // ===== 章级（卷名与目录已对原文核实，2027-01-02）=====
+    //   卷三 义例一：太岁、岁破、劫煞、灾煞、岁煞；卷四 义例二：建除十二神；卷七 义例五：黄道黑道。
+    'xieji-suisha': { book: 'xinji-bianfang', ch: 'ch04', chLabel: '卷三 · 义例一', q: '太嵗' },
+    'xieji-jianchu': { book: 'xinji-bianfang', ch: 'ch05', chLabel: '卷四 · 义例二', q: '建除十二神' },
+    'xieji-huangdao': { book: 'xinji-bianfang', ch: 'ch08', chLabel: '卷七 · 义例五', q: '黄道黒道' },
     // 《沈氏玄空学》
     'shenshi-xuankong': { book: 'shenshi-xuankong' },
     // 《八宅明镜》泛引
@@ -41,6 +46,8 @@
     var out = { book: t.book };
     if (t.ch != null) out.ch = t.ch;
     if (t.i != null) out.i = t.i;
+    if (t.chLabel) out.chLabel = t.chLabel;
+    if (t.q) out.q = t.q;
     return out;
   }
 

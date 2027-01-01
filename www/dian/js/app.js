@@ -454,6 +454,8 @@ function prefetchBook(id) {
 
 // ── 古籍英译层（Layer B）：EN 模式在原文句下挂一行英译 caption ──
 // 铁律：orig 汉字原样在场，英译只作 caption；缺译/过期只显 orig，不回落 bai（诚实空白）。
+// 已有部分英译的书（data/translations/en/）
+const EN_BOOKS = [['zangshu', '<i>Zangshu</i> 葬书 (Book of Burial)'], ['yuanhai-ziping', '<i>Yuanhai Ziping</i> 渊海子平'], ['sanming-tonghui', '<i>Sanming Tonghui</i> 三命通会'], ['shenfeng-tongkao', '<i>Shenfeng Tongkao</i> 神峰通考'], ['ditiansui', '<i>Ditiansui</i> 滴天髓'], ['xinji-bianfang', '<i>Xieji Bianfang Shu</i> 协纪辨方书'], ['bazhai-mingjing', '<i>Bazhai Mingjing</i> 八宅明镜']];
 function isEN() { return !!(window.I18N && window.I18N.lang === 'en'); }
 // 句级短哈希：与 daos/tools/i18n/translate_tool.py orig_hash 同源（NFC 后 sha256 前 8 位十六进制）
 async function sha8(str) {
@@ -504,42 +506,37 @@ function toggleBai() {
 window.toggleBai = toggleBai;
 function toggleAsent(si) { const d = el('asent-d-' + si); if (d) d.hidden = !d.hidden; }
 window.toggleAsent = toggleAsent;
-// 单句的「逐字/逻辑/量化/来源」展开内容
+// 来源一栏只给读者能查到的书或网页；数据里混有整理时的工作代号，在这里剔除
+const INTERNAL_SRC = /worklist|longmai|\bspec\b|kanyu_terms|\.json|\bdaos\b|派生量|本体/i;
+function srcLabel(r) {
+  const t = cleanSourceText((r && (r.source || r.what)) || '').replace(/[（(](?:本仓库|本体[^）)]*)[）)]/g, '').replace(/·\s*本仓库/g, '').trim();
+  return INTERNAL_SRC.test(t) ? '' : t;
+}
+function srcHtml(s) {
+  const list = Array.isArray(s.src) ? s.src : typeof s.src === 'string' && s.src ? [{ source: s.src }] : [];
+  const seen = new Set();
+  return list.map(r => { const t = srcLabel(r); if (!t || seen.has(t)) return ''; seen.add(t);
+    return r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t); }).filter(Boolean).join('、');
+}
+function glossHtml(g) {
+  const one = t => `<span class="gloss">${esc(t)}</span>`;
+  if (Array.isArray(g)) return g.map(x => one(Array.isArray(x) ? `${x[0]}：${x[1]}` : String(x))).join('');
+  if (g && typeof g === 'object') return Object.entries(g).map(([k, v]) => one(`${k}：${v}`)).join('');
+  return typeof g === 'string' && g ? one(g) : '';
+}
+const isUnsure = s => s.conf === 'low' && !((Array.isArray(s.src) && s.src.length) || (typeof s.src === 'string' && s.src));
+// 单句的「字词/校记/来源」展开内容
 function sentDetailHtml(s) {
   let h = '';
   // 译注数据里 gloss 有三种历史形态（[[字,义]]/{字:义}/整段字符串）、src 有数组和字符串两种、
   // quant 偶见字符串——都是不同批次 agent 的输出漂移，此处全部兼容，缺一种就静默丢一批「释」内容
-  const g = s.gloss;
-  if (Array.isArray(g) && g.length)
-    h += `<div class="sd-row"><b>字词解释</b>${g.map(x => Array.isArray(x) ? `<span class="gloss">${esc(x[0])}：${esc(x[1])}</span>` : `<span class="gloss">${esc(String(x))}</span>`).join('')}</div>`;
-  else if (g && typeof g === 'object' && Object.keys(g).length)
-    h += `<div class="sd-row"><b>字词解释</b>${Object.entries(g).map(([k, v]) => `<span class="gloss">${esc(k)}：${esc(String(v))}</span>`).join('')}</div>`;
-  else if (typeof g === 'string' && g)
-    h += `<div class="sd-row"><b>字词解释</b><span class="gloss">${esc(g)}</span></div>`;
-  if (s.note) h += `<div class="sd-row sd-note"><b>校记</b>${esc(s.note)}</div>`;
-  if (s.logic) h += `<div class="sd-row"><b>这句话怎么理解</b>${esc(s.logic)}</div>`;
-  if (s.quant && typeof s.quant === 'object' && !Array.isArray(s.quant)) {
-    // quant 的键签名同样漂移（operational/…、value+type、metric+values、gis_azimuth_deg 等十余种），通用组装
-    const q = s.quant;
-    const kv = v => (v && typeof v === 'object') ? Object.entries(v).map(([k, x]) => `${k}=${x}`).join('、') : String(v);
-    const main = q.operational || [
-      q.metric || q.name || q.field || q.type || q.classical || '',
-      q.value !== undefined && q.value !== null ? kv(q.value) : (q.values !== undefined ? kv(q.values) : (q.gis_azimuth_deg !== undefined ? `方位角 ${q.gis_azimuth_deg}°` : '')),
-      q.unit || '',
-    ].filter(Boolean).join('：');
-    const ev = [q.evidence, q.note, q.context].filter(Boolean).join('；');
-    if (main || ev)
-      h += `<div class="sd-row sd-quant"><b>数量或方位</b>${esc(main)}${ev ? `<span class="sd-ev">（${esc(ev)}）</span>` : ''}</div>`;
-  } else if (typeof s.quant === 'string' && s.quant) {
-    h += `<div class="sd-row sd-quant"><b>数量或方位</b>${esc(s.quant)}</div>`;
-  }
-  if (Array.isArray(s.src) && s.src.length)
-    h += `<div class="sd-row sd-src"><b>来源</b>${s.src.map(r => r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(cleanSourceText(r.source || r.what || '查看来源'))}</a>` : esc(cleanSourceText(r.source || ''))).filter(Boolean).join('、')}</div>`;
-  else if (typeof s.src === 'string' && s.src)
-    h += `<div class="sd-row sd-src"><b>来源</b>${esc(cleanSourceText(s.src))}</div>`;
-  const hasSrc = (Array.isArray(s.src) && s.src.length) || (typeof s.src === 'string' && s.src);
-  if (s.conf === 'low' && !hasSrc)
-    h += `<div class="sd-row sd-low">这一句的白话仍待核对，请以原文为准。</div>`;
+  const en = isEN(), gl = glossHtml(s.gloss);
+  if (gl) h += `<div class="sd-row"><b>${en ? 'Notes (in Chinese)' : '字词解释'}</b>${gl}</div>`;
+  if (s.note) h += `<div class="sd-row sd-note"><b>${en ? 'Collation' : '校记'}</b>${esc(s.note)}</div>`;
+  // logic / quant 是给规则引擎用的机器笔记（IF…THEN、GIS 指标），不是给读者看的解释，不显示。
+  const src = srcHtml(s);
+  if (src) h += `<div class="sd-row sd-src"><b>${en ? 'Sources' : '来源'}</b>${src}</div>`;
+  if (isUnsure(s)) h += `<div class="sd-row sd-low">${en ? 'This modern rendering is still being checked; rely on the original.' : '这一句的白话仍待核对，请以原文为准。'}</div>`;
   return h;
 }
 // 分批展卷：首屏先落约两页，接近末端时再追加一页；数据已在内存，只延后 DOM/排版成本。
@@ -629,10 +626,10 @@ function renderAnnotatedBody(annChapter, targetSent, chapter) {
     // EN 模式：原文句下挂一行英译 caption（§0.3 原文永在场）；缺译/过期只显 orig，不回落 bai
     const cap = en ? State.enCaptions[annChapter.id + '/' + di] : null;
     return `<div class="asent${kindClass}" id="asent-${di}" data-lazy-key="${di}">
-      ${kindTag}<div class="asent-orig"${detail ? ` onclick="toggleAsent(${di})"` : ''}>${esc(s.orig)}${detail ? '<span class="asent-more">看解释</span>' : ''}</div>
+      ${kindTag}<div class="asent-orig" onclick="toggleAsent('${di}')">${esc(s.orig)}${detail ? `<span class="asent-more">${en ? 'notes' : '看解释'}</span>` : ''}</div>
       ${cap && cap.en ? `<div class="asent-en${cap.conf === 'low' ? ' asent-en-low' : ''}">${esc(cap.en)}${cap.conf === 'low' ? '<span class="asent-en-tag">site translation · unreviewed</span>' : ''}${cap.enNote ? `<span class="asent-en-note">${esc(cap.enNote)}</span>` : ''}</div>` : ''}
       ${!en && s.bai && State.showBai ? `<div class="asent-bai">${esc(s.bai)}</div>` : ''}
-      ${detail ? `<div class="asent-detail" id="asent-d-${di}" hidden>${detail}</div>` : ''}
+      <div class="asent-detail" id="asent-d-${di}" hidden>${detail}<button class="cite-copy" type="button" onclick="copyCitation('${annChapter.id}','${di}')">${en ? 'Copy with citation' : '复制原文和出处'}</button></div>
     </div>`;
   };
   return lazyReaderHtml(sents.concat(rest), renderer, {
@@ -803,7 +800,7 @@ function fullTextSearch(q, idx) {
         results.push({ bookId: e.bookId, bookTitle: e.bookTitle, chapterId: e.chapterId, chapterLabel: cleanLabel, isAnnot, snippet: makeSnippet(e.text, q) });
       }
     }
-    if (results.length >= 80) break;
+    if (results.length >= 600) break;
   }
   return results;
 }
@@ -833,6 +830,7 @@ function getRoute() {
   return {
     page: parts[0] || 'shelf', id: parts[1], chapter: parts[2] && decodeURIComponent(parts[2]),
     sent: sentMatch ? parseInt(sentMatch[1], 10) : null,
+    phrase: parts[3] && parts[3].startsWith('q-') ? decodeURIComponent(parts[3].slice(2)) : '',
   };
 }
 function navigate(path, direction) {
@@ -840,6 +838,9 @@ function navigate(path, direction) {
   location.hash = path;
 }
 window.navigate = navigate;
+// 点目录、上一篇、下一篇：从章首读起；「继续阅读」、刷新和浏览器返回才回到上次的位置。
+function openChapter(path, direction) { State._fromTop = true; navigate(path, direction); }
+window.openChapter = openChapter;
 
 window.addEventListener('hashchange', render);
 window.addEventListener('DOMContentLoaded', init);
@@ -927,6 +928,7 @@ function renderShelf() {
 
   const html = `
     ${renderHero(allBooks)}
+    ${isEN() ? `<p class="en-note">The books and this catalogue are in Chinese. <a href="#/find">Find passages by object or direction</a>, with English labels.<br>Some passages have an English translation in these seven books: ${EN_BOOKS.map(([b, t]) => `<a href="#/book/${b}">${t}</a>`).join(', ')}.</p>` : ''}
     <div class="shelf-chrome">
       <div class="search-bar">
         <input type="search" id="search-input" placeholder="先搜书名或作者，也可以继续搜索正文"
@@ -954,7 +956,7 @@ function renderShelf() {
 
   // 搜索：输入框只建一次，按键只更新结果，组字中途不过滤
   const si = el('search-input');
-  const apply = debounce(() => { State.searchQuery = si.value; refreshChrome(); updateResults(); updateFullTextResults(); }, 120);
+  const apply = debounce(() => { State.searchQuery = si.value; if (!si.value.trim()) State.searchBook = ''; refreshChrome(); updateResults(); updateFullTextResults(); }, 120);
   si.addEventListener('compositionstart', () => { State._composing = true; });
   si.addEventListener('compositionend', () => { State._composing = false; apply(); });
   si.addEventListener('input', () => { if (!State._composing) apply(); });
@@ -1093,6 +1095,7 @@ function updateResults() {
   if (heroEl) heroEl.style.display = (!q && activeCat === 'all') ? '' : 'none';
 
   const box = el('shelf-results'); if (!box) return;
+  showFindHint(q);
   if (!books.length) {
     // 空态要说清是被哪个开关筛掉的，而不是只丢一句「未找到」。
     const filtersOn = [];
@@ -1101,7 +1104,7 @@ function updateResults() {
       const c = (registry.categories || []).find(x => x.id === activeCat);
       if (c) filtersOn.push('限定分类「' + categoryUserLabel(c) + '」');
     }
-    box.innerHTML = `<div class="empty-state"><div class="icon">🔍</div>
+    box.innerHTML = q && !filtersOn.length ? `<div class="empty-why">${isEN() ? `No title or author matches “${esc(q)}”.` : `没有书名或作者叫「${esc(q)}」。`}</div>` : `<div class="empty-state"><div class="icon">🔍</div>
       <div>未找到${q ? `「${esc(q)}」相关` : ''}典籍</div>
       ${filtersOn.length ? `<div class="empty-why">当前还开着：${esc(filtersOn.join(' · '))}——关掉可能就有了</div>` : ''}</div>`;
     return;
@@ -1134,6 +1137,37 @@ function updateResults() {
     </div>`;
 }
 
+// 平常说法 → 古书用字。「厨房在东南」这样的搜索，直接带去按物象、方位查原句。
+const FIND_SAY = {
+  obj: { '灶': /厨房|灶|炉/, '床': /床/, '井': /井/, '厕': /厕|洗手间|卫生间/, '窗': /窗/, '卧房': /卧室|卧房|睡房/, '厅': /客厅|厅/, '门': /门/, '楼': /楼/, '墙': /墙/, '路': /路/, '桥': /桥/, '树': /树/, '坟': /坟|墓/, '庙': /庙/, '塔': /塔/, '池': /池/, '水口': /水口/, '明堂': /明堂/ },
+  dir: [['东南', /东南|巽/], ['东北', /东北|艮/], ['西南', /西南|坤/], ['西北', /西北|乾/], ['东', /东|震/], ['南', /南|离/], ['西', /西|兑/], ['北', /北|坎/]],
+};
+// 英文词 → 物象、方位（FIND_EN 反查，再补整词）
+const EN_SAY = { kitchen: '灶', hearth: '灶', toilet: '厕', bathroom: '厕', home: '屋', dwelling: '屋', street: '路', gate: '门', tomb: '坟', shrine: '庙', mountain: '山', pool: '池',
+  southeast: '东南', northeast: '东北', southwest: '西南', northwest: '西北' };
+function findFromEnglish(q) {
+  const words = q.toLowerCase().replace(/south[\s-]east/g, 'southeast').replace(/north[\s-]east/g, 'northeast').replace(/south[\s-]west/g, 'southwest').replace(/north[\s-]west/g, 'northwest').match(/[a-z]+/g) || [];
+  const keys = f => FIND_GROUPS.filter(g => g[0] === f).flatMap(g => g[2]);
+  const pick = f => { for (const w of words) { const one = w.replace(/s$/, ''), k = [EN_SAY[w], EN_SAY[one]].find(x => x && keys(f).includes(x)) || keys(f).find(x => FIND_EN[x] && [w, one].includes(FIND_EN[x].toLowerCase())); if (k) return k; } return ''; };
+  const obj = pick('obj'), dir = pick('dir');
+  return obj || dir ? { obj, dir } : null;
+}
+function findFromWords(q) {
+  if (/^[\x00-\x7f]+$/.test(q || '')) return findFromEnglish(q);
+  const t = normalizeHan(q || '');
+  if (!t || t.length > 14) return null;
+  const obj = Object.keys(FIND_SAY.obj).find(k => FIND_SAY.obj[k].test(t)) || '';
+  const d = FIND_SAY.dir.find(([, re]) => re.test(t));
+  return obj || (d && t.length <= 4) ? { obj, dir: d ? d[0] : '' } : null;
+}
+function showFindHint(q) {
+  let box = el('find-hint');
+  if (!box) { const at = el('shelf-results'); if (!at) return; box = document.createElement('div'); box.id = 'find-hint'; at.before(box); }
+  const f = findFromWords(q);
+  const w = f && [f.obj, f.dir].filter(Boolean).map(x => `「${x}」`).join('和');
+  box.innerHTML = f ? `<button class="find-hint-btn" type="button" onclick="navigate('#/find/${encodeURIComponent(f.obj || '-')}/${encodeURIComponent(f.dir || '-')}')">${isEN() ? `Passages in the classics on ${esc([f.obj, f.dir].filter(Boolean).map(x => FIND_EN[x] ? `${x} ${FIND_EN[x]}` : x).join(' + '))}` : `看古籍里讲到${esc(w)}的原句和译文`} ›</button>` : '';
+}
+
 // 全文搜索结果区（异步更新，不阻塞书架渲染）
 async function updateFullTextResults() {
   const box = el('fulltext-results'); if (!box) return;
@@ -1141,7 +1175,7 @@ async function updateFullTextResults() {
   if (!ftQueryValid(q)) { box.innerHTML = ''; return; }
 
   // 显示加载中占位
-  box.innerHTML = `<div class="ft-loading">搜索中…</div>`;
+  box.innerHTML = `<div class="ft-loading">${isEN() ? 'Searching…' : '搜索中…'}</div>`;
 
   // 记录本次 query，异步结束后校验是否仍有效（防止乱序回填）
   const thisQ = q;
@@ -1157,9 +1191,16 @@ async function updateFullTextResults() {
     if (scope === 'full') hits = fullTextSearch(q, State.searchIdx);
   }
   if (State.searchQuery.trim() !== thisQ) return; // 用户已改变搜索词
+  const only = State.searchBook && findBook(State.searchBook);
+  if (only) {
+    if (scope !== 'full') { runDeepSearch(); return; }
+    hits = hits.filter(h => h.bookId === only.id);
+  }
+  const onlyBar = only ? `<div class="ft-only">${isEN() ? 'Only in' : '只看'}《${esc(only.title)}》 <button type="button" onclick="clearSearchBook()">${isEN() ? 'Search all books' : '看全部古籍'}</button></div>` : '';
 
   if (!hits.length) {
-    if (scope === 'full') { box.innerHTML = ''; return; }
+    if (scope === 'full') { box.innerHTML = onlyBar + `<div class="ft-deep"><span>${isEN() ? `“${esc(q)}” is not in the texts, which are in Chinese. Try an English word such as door, stove or southeast, or <a href="#/find">pick an object or direction</a>.` : `正文里也没有「${esc(q)}」。古书多用单字，可以换成「门」「灶」「巽」这样的字再搜。`}</span></div>`; return; }
+    if (!el('shelf-results').querySelector('.book-card')) { runDeepSearch(); return; }   // 没有同名的书：直接查正文，不让人停在空页
     box.innerHTML = `<div class="ft-deep">
       <span>上面先显示书名和作者结果；还可以继续查这句话是否出现在正文里。</span>
       <button class="ft-deep-btn" onclick="runDeepSearch()">继续搜索正文</button>
@@ -1182,33 +1223,35 @@ async function updateFullTextResults() {
     : '';
 
   const html = `
-    <div class="ft-header">找到 ${hits.length} 处，来自 ${Object.keys(byBook).length} 本书${
+    ${onlyBar}<div class="ft-header">${isEN() ? `${hits.length} matches in ${Object.keys(byBook).length} books` : `找到 ${hits.length} 处，来自 ${Object.keys(byBook).length} 本书${only ? '' : '，有译文的排在前面'}`}${
       State.ftShardsFailed > 0 ? '<span class="ft-partial">部分正文暂时没查到，可以再试一次。</span>' : ''}</div>
     ${deepBar}
-    ${Object.entries(byBook).map(([bid, g]) => `
+    ${Object.entries(byBook).sort((a, b) => hasTr(b[0]) - hasTr(a[0])).map(([bid, g]) => `
       <div class="ft-book-group">
         <div class="ft-book-title" onclick="navigate('#/book/${bid}')">${highlight(g.bookTitle, q)}</div>
-        ${g.chapters.slice(0, 5).map(h => `
-          <div class="ft-chapter${h.isAnnot ? ' ft-chapter-annot' : ''}" onclick="navigate('#/read/${h.bookId}/${encodeURIComponent(h.chapterId)}')">
+        ${g.chapters.map((h, n) => `${n === 5 ? `<details class="ft-rest"><summary>还有 ${g.chapters.length - 5} 处</summary>` : ''}
+          <div class="ft-chapter${h.isAnnot ? ' ft-chapter-annot' : ''}" onclick="navigate('#/read/${h.bookId}/${encodeURIComponent(h.chapterId)}${h.snippet ? '/q-' + encodeURIComponent(q).replace(/'/g, '%27') : ''}')">
             ${h.isAnnot ? '<span class="ft-annot-tag">导读</span>' : ''}
             <span class="ft-ch-label">${esc(h.chapterLabel)}</span>
             <span class="ft-snippet">${h.snippet}</span>
-          </div>`).join('')}
-        ${g.chapters.length > 5 ? `<div class="ft-more">…另 ${g.chapters.length - 5} 处</div>` : ''}
+          </div>`).join('')}${g.chapters.length > 5 ? '</details>' : ''}
       </div>`).join('')}`;
   if (State.searchQuery.trim() !== thisQ) return;
   box.innerHTML = html;
 }
 
+const hasTr = id => { const b = findBook(id); return (b && b.baiPct) || 0; };
+window.clearSearchBook = () => { State.searchBook = ''; updateResults(); updateFullTextResults(); };
 // 用户显式要求搜正文：按片拉取并回报进度，拉完重跑搜索。
 // 空结果也照常回报，不假装「正在加载」——见 registry.meta.notice 的诚实原则。
 window.runDeepSearch = runDeepSearch;
 async function runDeepSearch() {
   const box = el('fulltext-results'); if (!box) return;
-  const bar = box.querySelector('.ft-deep');
-  if (bar) bar.innerHTML = '<span>正在查正文…</span>';
+  let bar = box.querySelector('.ft-deep');
+  if (!bar) { box.innerHTML = '<div class="ft-deep"></div>'; bar = box.firstChild; }
+  bar.innerHTML = (isEN() ? '<span>Searching the full text…</span>' : '<span>正在查正文…</span>');
   await loadFullIndex((done, total) => {
-    if (bar) bar.innerHTML = '<span>正在查正文…</span>';
+    if (bar) bar.innerHTML = (isEN() ? '<span>Searching the full text…</span>' : '<span>正在查正文…</span>');
   });
   updateFullTextResults();
 }
@@ -1292,10 +1335,10 @@ async function renderBook(id, renderToken) {
     ? '这本书的作者归属有不同说法。'
     : '';
   const metaAccordion = `<details class="meta-acc">
-    <summary>版本与出处</summary>
+    <summary>${isEN() ? 'Source text' : '版本与出处'}</summary>
     <div class="acc-body">
       ${authorNotice ? `<div class="book-detail-note"><strong>${esc(authorNotice)}</strong>${authorNote ? ` ${esc(authorNote)}` : ''}</div>` : ''}
-      <div class="book-detail-source">原文来自：<a href="${esc(book.source)}" target="_blank" rel="noopener">${esc(book.sourceName || '维基文库')}</a>${book.sourceCC ? ` · ${esc(book.sourceCC)}` : ''}</div>
+      <div class="book-detail-source">${isEN() ? 'Original text from: ' : '原文来自：'}<a href="${esc(book.source)}" target="_blank" rel="noopener">${esc(book.sourceName || '维基文库')}</a>${book.sourceCC ? ` · ${esc(book.sourceCC)}` : ''}</div>
     </div></details>`;
 
   // 权威白话译注指引：移到目录之后并默认收起
@@ -1309,8 +1352,8 @@ async function renderBook(id, renderToken) {
       <div class="book-nav-bar">
         <button class="back-btn" onclick="goBack()">← 书架</button>
         <input type="search" class="quick-search" id="quick-search-input"
-          placeholder="搜索其他古籍…" autocomplete="off" enterkeyhint="search"
-          value="${esc(State.searchQuery)}" onkeydown="handleQuickSearch(event)">
+          placeholder="${isEN() ? 'Search this book…' : '在这本书里搜…'}" autocomplete="off" enterkeyhint="search"
+          value="${State.searchBook === id ? esc(State.searchQuery) : ''}" onkeydown="handleQuickSearch(event, '${id}')">
       </div>
 
       <div class="book-detail-header" style="${bookThemeStyle(book)}">
@@ -1334,7 +1377,7 @@ async function renderBook(id, renderToken) {
           ${readableCh.map((c, i) => {
             const label = c.label || c.title || c.id;
             return `<div class="chapter-row"
-                onclick="navigate('#/read/${id}/${encodeURIComponent(c.id)}')">
+                onclick="openChapter('#/read/${id}/${encodeURIComponent(c.id)}')">
                 <span class="chapter-idx">${i + 1}</span>
                 <span class="chapter-main">
                   <span class="chapter-label">${esc(label)}</span>
@@ -1399,13 +1442,16 @@ function goBack() {
 }
 window.goBack = goBack;
 
-function handleQuickSearch(e) {
-  if (e.key === 'Enter') { State.searchQuery = e.target.value.trim(); navigate('#/'); }
+function handleQuickSearch(e, bookId) {
+  if (e.key === 'Enter' && e.target.value.trim()) { State.searchQuery = e.target.value.trim(); State.searchBook = bookId || ''; navigate('#/'); }
 }
 window.handleQuickSearch = handleQuickSearch;
 
 /* ══════════════════ 阅读器页 ══════════════════ */
+// 合并掉的章：旧链接转到现在的位置
+const MOVED = { 'yangzhai-shishu/lun-zhai-waixing': 'ch02/s12' };
 async function renderReader(id, chapterParam, sent, renderToken) {
+  if (MOVED[id + '/' + chapterParam]) { location.replace(`#/read/${id}/${MOVED[id + '/' + chapterParam]}`); return; }
   const book = findBook(id);
   if (!book) { el('app').innerHTML = notFound('找不到典籍'); return; }
 
@@ -1443,16 +1489,38 @@ async function renderReader(id, chapterParam, sent, renderToken) {
   renderChapterContent(book, chapters, idx, sent);
 }
 
-// 句级锚点：按数据索引 i 定位 #asent-<i>，scrollIntoView + 2s 金色高亮渐隐；无此段静默回退章顶
+// 落到某一句：先直接跳到位，再在字体和折叠段落撑开版面后补几次，直到读者自己动手滚动。
+// 平滑滚动会被后来的版面变化带偏，那一句常常落在屏幕外面。
+function landOn(target) {
+  let off = false;
+  const stop = () => { off = true; };
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(t => window.addEventListener(t, stop, { once: true, passive: true }));
+  const place = () => {
+    if (off || !target.isConnected) return;
+    const tall = target.getBoundingClientRect().height > window.innerHeight * 0.6;
+    target.scrollIntoView({ behavior: 'instant', block: tall ? 'start' : 'center' });
+  };
+  place();
+  [60, 250, 600, 1200].forEach(t => setTimeout(place, t));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  target.classList.add('asent-here', 'asent-flash');
+  setTimeout(() => target.classList.remove('asent-flash'), 2000);
+}
 function scrollToSentence(sent) {
-  if (sent == null) return;
-  const target = document.getElementById('asent-' + sent);
-  if (!target) return;   // 无此段：静默回退（已在章顶）
-  requestAnimationFrame(() => {
-    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    target.classList.add('asent-flash');
-    setTimeout(() => target.classList.remove('asent-flash'), 2000);
-  });
+  const target = sent == null ? null : document.getElementById('asent-' + sent);
+  if (target) landOn(target);   // 无此段：静默回退（已在章顶）
+}
+// 搜索结果：落到章内第一处出现搜索词的段落
+function scrollToPhrase(q) {
+  const st = State._lazyReader, want = normalizeHan(q || '');
+  if (!st || !want) return;
+  const textOf = it => typeof it === 'string' ? it : it.rest || (it.s ? it.s.orig + '\n' + (it.s.bai || '') : it.f ? it.f.text : '');
+  const pos = st.items.findIndex(it => normalizeHan(textOf(it)).includes(want));
+  if (pos < 0) return;
+  const key = st.keyOf(st.items[pos], pos);
+  if (st.ensureIndex) st.ensureIndex(key);
+  const target = document.querySelector(`#reader-text [data-lazy-key="${key}"]`);
+  if (target) landOn(target);
 }
 
 function readerChrome(book, breadcrumb, bodyHtml, navHtml, markBtn, chapPos) {
@@ -1465,9 +1533,9 @@ function readerChrome(book, breadcrumb, bodyHtml, navHtml, markBtn, chapPos) {
         <button class="back-btn" onclick="navigate('#/book/${book.id}', 'back')">← ${esc(book.title)}</button>
         <div class="breadcrumb">${esc(breadcrumb)}${chapPos ? `<span class="chap-pos">${esc(chapPos)}</span>` : ''}</div>
         ${markBtn || ''}
-        <button class="orientation-btn ${!isVertical ? 'active' : ''}" data-o="horizontal" title="切换为横排">横排</button>
-        <button class="orientation-btn ${isVertical ? 'active' : ''}" data-o="vertical" title="切换为竖排">竖排</button>
-        <button class="fs-btn" id="fs-btn" title="调整字号">字号</button>
+        <button class="orientation-btn ${!isVertical ? 'active' : ''}" data-o="horizontal" title="${isEN() ? 'Horizontal text' : '切换为横排'}">${isEN() ? 'Rows' : '横排'}</button>
+        <button class="orientation-btn ${isVertical ? 'active' : ''}" data-o="vertical" title="${isEN() ? 'Vertical text' : '切换为竖排'}">${isEN() ? 'Columns' : '竖排'}</button>
+        <button class="fs-btn" id="fs-btn" title="${isEN() ? 'Text size' : '调整字号'}">${isEN() ? 'Size' : '字号'}</button>
       </div>
       <div class="reader-content ${isVertical ? 'vertical' : 'horizontal'}" id="reader-text">
         ${bodyHtml}
@@ -1515,7 +1583,7 @@ function renderChapterContent(book, chapters, idx, sent) {
   const hasAnn = !!(annChapter && (annChapter.sentences || []).some(s => s.bai));
   // EN 模式隐藏「白话开关」——白话是给中文读者的声部，EN 下停显（缺译只显原文，不回落白话）
   const baiToggleBar = (hasAnn && !isEN())
-    ? `<div class="bai-toggle-bar"><button class="bai-btn ${State.showBai ? 'active' : ''}" onclick="toggleBai()" title="切换白话解释">${State.showBai ? '隐藏白话解释' : '显示白话解释'}</button><span class="bai-hint">点一句原文，可以继续看字词解释与出处</span></div>`
+    ? `<div class="bai-toggle-bar"><button class="bai-btn ${State.showBai ? 'active' : ''}" onclick="toggleBai()" title="切换白话解释">${State.showBai ? '隐藏白话解释' : '显示白话解释'}</button><span class="bai-hint">点一句原文，可以看字词解释，或复制原文和出处</span></div>`
     : '';
 
   const bodyInner = hasAnn
@@ -1547,13 +1615,13 @@ function renderChapterContent(book, chapters, idx, sent) {
   const prev = prevReadable(chapters, idx);
   const next = nextReadable(chapters, idx);
   const navHtml = `<div class="chapter-nav">
-      <button class="chap-btn ${prev ? '' : 'disabled'}" ${prev ? `onclick="navigate('#/read/${book.id}/${encodeURIComponent(prev.id)}', 'back')"` : 'disabled'}>‹ 上一篇</button>
-      <button class="chap-btn mid" onclick="openDrawer()">目录</button>
-      <button class="chap-btn ${next ? '' : 'disabled'}" ${next ? `onclick="navigate('#/read/${book.id}/${encodeURIComponent(next.id)}')"` : 'disabled'}>下一篇 ›</button>
+      <button class="chap-btn ${prev ? '' : 'disabled'}" ${prev ? `onclick="openChapter('#/read/${book.id}/${encodeURIComponent(prev.id)}', 'back')"` : 'disabled'}>‹ ${isEN() ? 'Previous' : '上一篇'}</button>
+      <button class="chap-btn mid" onclick="openDrawer()">${isEN() ? 'Contents' : '目录'}</button>
+      <button class="chap-btn ${next ? '' : 'disabled'}" ${next ? `onclick="openChapter('#/read/${book.id}/${encodeURIComponent(next.id)}')"` : 'disabled'}>${isEN() ? 'Next' : '下一篇'} ›</button>
     </div>`;
 
   const marked = isMarked(book.id, chapter.id);
-  const markBtn = `<button class="mark-btn ${marked ? 'on' : ''}" id="mark-btn" title="收藏本篇">${marked ? '★ 已收藏' : '☆ 收藏'}</button>`;
+  const markBtn = `<button class="mark-btn ${marked ? 'on' : ''}" id="mark-btn" title="${isEN() ? 'Save this chapter' : '收藏本篇'}">${marked ? (isEN() ? '★ Saved' : '★ 已收藏') : (isEN() ? '☆ Save' : '☆ 收藏')}</button>`;
   const chapPos = chapters.length > 1 ? `${idx + 1}/${chapters.length}` : '';
 
   el('app').innerHTML = readerChrome(book, label, bodyHtml, navHtml, markBtn, chapPos)
@@ -1561,9 +1629,10 @@ function renderChapterContent(book, chapters, idx, sent) {
 
   setLastRead(book.id, chapter.id, label, book.title);
   bindLazyReader();
-  bindReaderControls(book, chapters, idx);
+  const phrase = getRoute().phrase;
+  bindReaderControls(book, chapters, idx, sent != null || !!phrase);
   bindPassageLongPress();
-  scrollToSentence(sent);
+  if (sent != null) scrollToSentence(sent); else if (phrase) scrollToPhrase(phrase);
 }
 
 // 回顶：横排滚动页面，竖排滚动阅读器容器横轴
@@ -1615,18 +1684,33 @@ function showToast(msg, durationMs) {
   t._timer = setTimeout(() => t.classList.remove('show'), durationMs || 1800);
 }
 
-function copyPassage(btn) {
-  const text = btn.getAttribute('data-text') || '';
-  const src = btn.getAttribute('data-src') || '';
-  const full = text + '\n——《' + src + '》';
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(full)
-      .then(() => showToast('已复制'))
-      .catch(() => showToast('复制失败，请手动长按选取'));
-  } else {
-    showToast('浏览器不支持自动复制，请手动长按选取');
-  }
+function copyText(full) {
+  const ok = () => showToast(isEN() ? 'Copied' : '已复制');
+  const old = () => {
+    const ta = document.createElement('textarea');
+    ta.value = full; ta.style.cssText = 'position:fixed;opacity:0;top:0';
+    document.body.appendChild(ta); ta.select();
+    let done = false; try { done = document.execCommand('copy'); } catch {}
+    ta.remove();
+    if (done) ok(); else showToast(isEN() ? 'Could not copy. Please select the text.' : '没有复制成功，请选中文字手动复制');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(ok, old);
+  else old();
 }
+function copyPassage(btn) {
+  copyText((btn.getAttribute('data-text') || '') + '\n——《' + (btn.getAttribute('data-src') || '') + '》');
+}
+// 引用一句：原文、书、章、底本、能回到这一句的链接
+function copyCitation(chId, di) {
+  const route = getRoute(), book = findBook(route.id), ann = State.annotated[route.id];
+  const ch = ann && (ann.chapters || []).find(c => c.id === chId);
+  const s = ch && (ch.sentences || []).find((x, n) => String(typeof x.i === 'number' ? x.i : n) === String(di));
+  if (!book || !s) return;
+  const who = [book.dynasty, book.author].filter(Boolean).join('·');
+  const url = location.origin + location.pathname + `#/read/${book.id}/${encodeURIComponent(chId)}/s${di}`;
+  copyText(`${s.orig}\n——${who ? who + '：' : ''}《${book.title}》，${ch.label || chId}${s.kind === '按语' ? '（今人按语，非原书文字）' : ''}。${book.sourceName ? '文本来源：' + book.sourceName + '。' : ''}${url}`);
+}
+window.copyCitation = copyCitation;
 window.copyPassage = copyPassage;
 
 // 移动端长按 passage-block 触发复制（补偿 iOS 无 hover 场景）
@@ -1687,7 +1771,7 @@ function renderDrawer(book, chapters, idx) {
           const isRead = isChapterRead(book.id, c.id);
           return `<button type="button" class="drawer-item ${i === idx ? 'current' : ''}${isRead ? ' is-read' : ''}"
             data-label="${esc(label.toLowerCase())}"
-            onclick="closeDrawer();navigate('#/read/${book.id}/${encodeURIComponent(c.id)}')">
+            onclick="closeDrawer();openChapter('#/read/${book.id}/${encodeURIComponent(c.id)}')">
             <span class="drawer-idx">${visibleIndex + 1}</span><span>${esc(label)}</span>
             ${isRead ? '<span class="drawer-read-mark" title="已读">✓</span>' : ''}</button>`;
         }).join('')}
@@ -1731,7 +1815,7 @@ function renderFsPanel() {
 }
 
 // ─── 阅读器交互绑定（统一在 _cleanups 注销）───
-function bindReaderControls(book, chapters, idx) {
+function bindReaderControls(book, chapters, idx, landing) {
   const text = el('reader-text');
   const fsBtn = el('fs-btn'), fsPanel = el('fs-panel');
   const isVertical = () => State.orientation === 'vertical';
@@ -1754,7 +1838,7 @@ function bindReaderControls(book, chapters, idx) {
     mb.addEventListener('click', () => {
       toggleMark(book.id, c.id, c.label || c.title || c.id, book.title);
       const on = isMarked(book.id, c.id);
-      mb.classList.toggle('on', on); mb.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      mb.classList.toggle('on', on); mb.textContent = on ? (isEN() ? '★ Saved' : '★ 已收藏') : (isEN() ? '☆ Save' : '☆ 收藏');
     });
   }
 
@@ -1784,23 +1868,26 @@ function bindReaderControls(book, chapters, idx) {
   if (text) text.addEventListener('scroll', onScroll, { passive: true });
 
   // 恢复滚动位置（仅横排；竖排为横向滚动另处理）
-  if (!isVertical()) {
+  const fromTop = State._fromTop; State._fromTop = false;
+  if (landing) { /* 由 landOn 定位 */ }
+  else if (!isVertical()) {
     const r = getScroll(scrollKey);
-    if (r > 0.02) {
+    if (r > 0.02 && !fromTop) {
       if (State._lazyReader && State._lazyReader.expandAll) State._lazyReader.expandAll();
       requestAnimationFrame(() => {
       const h = document.documentElement.scrollHeight - window.innerHeight;
       window.scrollTo(0, r * h);
       onScroll();
+      showToast(isEN() ? 'Back to where you left off' : '已回到上次读到的位置');
     });
-    }
+    } else window.scrollTo(0, 0);
   } else { window.scrollTo(0, 0); }
 
   // 方向键 / 滑动翻篇
   const prev = chapters ? prevReadable(chapters, idx) : null;
   const next = chapters ? nextReadable(chapters, idx) : null;
-  const goPrev = () => prev && navigate(`#/read/${book.id}/${encodeURIComponent(prev.id)}`, 'back');
-  const goNext = () => next && navigate(`#/read/${book.id}/${encodeURIComponent(next.id)}`);
+  const goPrev = () => prev && openChapter(`#/read/${book.id}/${encodeURIComponent(prev.id)}`, 'back');
+  const goNext = () => next && openChapter(`#/read/${book.id}/${encodeURIComponent(next.id)}`);
   const onKey = e => {
     if (e.target.matches('input,textarea')) return;
     if (e.key === 'ArrowLeft') goPrev();
@@ -2006,9 +2093,9 @@ const FIND_GROUPS = [
   ['obj', '住宅', ['门', '灶', '床', '井', '厕', '屋', '厅', '卧房', '楼', '窗', '天井', '墙', '仓', '碓磨', '畜栏']],
   ['obj', '周围', ['路', '桥', '树', '水', '池', '山', '坟', '庙', '塔']],
   ['obj', '地形术语', ['龙', '穴', '砂', '向', '明堂', '水口']],
+  ['dir', '方向', ['东', '南', '西', '北', '东南', '东北', '西南', '西北', '中', '左', '右', '前', '后']],
   ['dir', '八卦', ['乾', '坎', '艮', '震', '巽', '离', '坤', '兑']],
   ['dir', '干支山向', ['壬', '子', '癸', '丑', '寅', '甲', '卯', '乙', '辰', '巳', '丙', '午', '丁', '未', '申', '庚', '酉', '辛', '戌', '亥']],
-  ['dir', '方向', ['东', '南', '西', '北', '东南', '东北', '西南', '西北', '中', '左', '右', '前', '后']],
 ];
 const FIND_EN = {
   '住宅': 'House', '周围': 'Surroundings', '地形术语': 'Landform terms', '八卦': 'Trigrams', '干支山向': 'Stems & branches', '方向': 'Directions',
@@ -2023,13 +2110,37 @@ async function loadLookup() {
     .catch(e => { State.lookupP = null; throw e; });
   return State.lookupP;
 }
+// 古书讲方向多用卦名：东南写作「巽」。选方向时把同一方位的卦也算上，并在页面写明。
+const DIR_GUA = { '东': '震', '南': '离', '西': '兑', '北': '坎', '东南': '巽', '东北': '艮', '西南': '坤', '西北': '乾' };
+const GUA_DIR = Object.fromEntries(Object.entries(DIR_GUA).map(([d, g]) => [g, d]));
+function dirHits(idx, dir) {
+  const a = idx.dir[dir] || {}, b = DIR_GUA[dir] ? idx.dir[DIR_GUA[dir]] || {} : {}, out = {};
+  idx.books.forEach(bk => {
+    const extra = b[bk.id] || [], own = a[bk.id] || [];
+    if (own.length || extra.length) out[bk.id] = [...new Set(own.concat(extra))];
+  });
+  return out;
+}
 function findRefs(idx, obj, dir) {
-  const a = obj && (idx.obj[obj] || {}), b = dir && (idx.dir[dir] || {});
+  const a = obj && (idx.obj[obj] || {}), b = dir && dirHits(idx, dir);
   return idx.books.map(bk => {
     let refs = a ? a[bk.id] || [] : b[bk.id] || [];
     if (a && b) { const set = new Set(b[bk.id] || []); refs = refs.filter(x => set.has(x)); }
     return { book: bk, refs };
   }).filter(x => x.refs.length).sort((x, y) => y.refs.length - x.refs.length);
+}
+// 同时选了两个词：两者在原文里离得近的排前；只选方位：直接讲这个向、方、门的排前。其余按书里的顺序。
+const OBJ_CHARS = {'门': '门户', '灶': '灶竈厨', '床': '床牀榻', '井': '井', '厕': '厕圊坑', '路': '路道街巷径', '桥': '桥', '树': '树木林竹槐柳桑榆杏桃枣松柏', '水': '水', '池': '池塘', '山': '山峰', '坟': '坟墓冢', '庙': '庙寺观祠坛', '塔': '塔', '墙': '墙垣壁篱', '屋': '屋房宅舍', '厅': '厅堂', '卧房': '房卧室', '楼': '楼阁', '窗': '窗牖', '仓': '仓库', '碓磨': '碓磨碾', '畜栏': '牛马猪羊鸡栏'};
+function rankRefs(rows, obj, dir) {
+  const pos = (t, chars) => { const out = []; for (let i = 0; i < t.length; i++) if (chars.includes(t[i])) out.push(i); return out; };
+  const dirOf = t => { const g = DIR_GUA[dir], out = []; for (let i = t.indexOf(dir); i >= 0; i = t.indexOf(dir, i + 1)) out.push(i); return g ? out.concat(pos(t, g)) : out; };
+  const say = dir && new RegExp(`(?:${dir}${DIR_GUA[dir] ? '|' + DIR_GUA[dir] : ''})(?:[山向方位宫门宅地]|[一-龥]向)`);
+  const score = s => {
+    const t = normalizeHan(s.orig || '');
+    if (obj && dir) { const a = pos(t, OBJ_CHARS[obj] || obj), b = dirOf(t); let m = 99; a.forEach(x => b.forEach(y => { m = Math.min(m, Math.abs(x - y)); })); return m; }
+    return dir ? (say.test(t) ? 0 : 1) : 0;
+  };
+  return rows.map((r, n) => ({ r, n, k: score(r.s) })).sort((a, b) => a.k - b.k || a.n - b.n).map(x => x.r);
 }
 async function renderFind(rawObj, rawDir, renderToken) {
   const en = isEN();
@@ -2043,9 +2154,9 @@ async function renderFind(rawObj, rawDir, renderToken) {
   const obj = idx.obj[dec(rawObj)] ? dec(rawObj) : '', dir = idx.dir[dec(rawDir)] ? dec(rawDir) : '';
   const sum = t => Object.values(t || {}).reduce((n, r) => n + r.length, 0);
   const chip = (field, k) => {
-    const on = k === (field === 'obj' ? obj : dir), n = sum(idx[field][k]);
+    const on = k === (field === 'obj' ? obj : dir), n = sum(field === 'dir' ? dirHits(idx, k) : idx[field][k]);
     const o = field === 'obj' ? (on ? '' : k) : obj, d = field === 'dir' ? (on ? '' : k) : dir;
-    return n ? `<button class="filter-chip find-chip ${on ? 'active' : ''}" type="button" aria-pressed="${on}" data-go="#/find/${encodeURIComponent(o || '-')}/${encodeURIComponent(d || '-')}">${esc(k)}${en && FIND_EN[k] ? ` <small>${esc(FIND_EN[k])}</small>` : ''}</button>` : '';
+    return n ? `<button class="filter-chip find-chip ${on ? 'active' : ''}" type="button" aria-pressed="${on}" data-go="#/find/${encodeURIComponent(o || '-')}/${encodeURIComponent(d || '-')}">${esc(k)}${en ? (FIND_EN[k] ? ` <small>${esc(FIND_EN[k])}</small>` : '') : field === 'dir' && GUA_DIR[k] ? ` <small>${GUA_DIR[k]}</small>` : ''}</button>` : '';
   };
   const groups = FIND_GROUPS.map(([f, name, ks]) => {
     const chips = ks.map(k => chip(f, k)).join('');
@@ -2057,21 +2168,27 @@ async function renderFind(rawObj, rawDir, renderToken) {
   const names = idx.books.map(b => `《${b.title}》`).join('');
   const head = !(obj || dir)
     ? `<p class="find-note">${en ? 'Pick an object, a direction, or both.' : '选一个物象或方位，也可以两个一起选。'}<br>${en ? 'Books covered: ' : '目前收了'}${esc(names)}${en ? '' : '。'}</p>`
-    : total ? `<p class="find-note">${en ? `${total} passages on ${esc(picked)} in ${res.length} books. Matched by the characters in the original.` : `讲到${esc(picked)}的原句有 ${total} 条，出自 ${res.length} 部书。按原文里出现的字匹配。`}</p>`
+    : total ? `<p class="find-note">${en ? `${total} passages on ${esc(picked)} in ${res.length} books. Matched by the characters in the original.` : `讲到${esc(picked)}的原句有 ${total} 条，出自 ${res.length} 部书。查的是已经译出的 ${idx.books.length} 部书，按原文里出现的字匹配${obj && dir ? '，两个字离得近的排在前面' : ''}${DIR_GUA[dir] ? `；${esc(dir)}在古书里多写作「${DIR_GUA[dir]}」，已一起列出` : ''}。`}</p>`
       : `<p class="find-note">${en ? `No passage mentions ${esc(picked)} together.` : `没有同时讲到${esc(picked)}的原句，可以去掉一个再查。`}</p>`;
+  // 从「看上下文」返回：回到刚才那一条
+  const back = State._findBack && State._findBack.hash === location.hash ? State._findBack : null; State._findBack = null;
   const keepScroll = State._findOpen ? window.scrollY : 0;
+  const pickerOpen = !(obj || dir) || window.innerWidth >= 900 || (State._findPick && !back);
   el('app').innerHTML = `<div class="find-page">
     <button class="back-btn" onclick="navigate('#/', 'back')">← ${en ? 'Library' : '书架'}</button>
     <h1 class="find-title">${en ? 'Find passages' : '按物象、方位查原句'}</h1>
-    <details class="find-picker" ${!(obj || dir) || window.innerWidth >= 900 ? 'open' : ''}>
+    <details class="find-picker" ${pickerOpen ? 'open' : ''}>
       <summary>${obj || dir ? (en ? `Selected: ${esc(picked)} · change` : `已选${esc([obj, dir].filter(Boolean).map(x => `「${x}」`).join(''))} · 改选，或再加一个`) : (en ? 'Choose' : '选物象或方位')}</summary>
-      ${groups}</details>${head}
-    <div id="find-results">${res.map((x, i) => `<details class="find-book" data-k="${i}" ${i < 2 ? 'open' : ''}>
+      ${groups}${total && window.innerWidth < 900 ? `<button type="button" class="find-show" id="find-show">${en ? `Show ${total} passages` : `看这 ${total} 条原句`}</button>` : ''}</details>${head}
+    ${res.length > 1 ? `<div class="find-jump">${res.map((x, i) => `<button type="button" class="filter-chip" data-jump="${i}">《${esc(x.book.title)}》${x.refs.length}</button>`).join('')}</div>` : ''}
+    <div id="find-results">${res.map((x, i) => `<details class="find-book" data-k="${i}" ${(back ? back.open.includes(i) : i < 2) ? 'open' : ''}>
       <summary>《${esc(x.book.title)}》<span>${esc(x.book.dynasty)} · ${x.refs.length}${en ? '' : ' 条'}</span></summary><div class="find-list"></div></details>`).join('')}</div>
   </div>`;
   window.scrollTo(0, keepScroll); State._findOpen = true;
   State._cleanups.push(() => { if (getRoute().page !== 'find') State._findOpen = false; });
-  qsa('.find-chip').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.go; }));
+  qsa('.find-chip').forEach(b => b.addEventListener('click', () => { State._findPick = true; location.hash = b.dataset.go; }));
+  const show = el('find-show'); if (show) show.addEventListener('click', () => { State._findPick = false; el('app').querySelector('.find-picker').open = false; window.scrollTo({ top: 0, behavior: 'instant' }); });
+  qsa('[data-jump]').forEach(b => b.addEventListener('click', () => { const d = el('app').querySelector(`.find-book[data-k="${b.dataset.jump}"]`); d.open = true; d.scrollIntoView({ behavior: 'instant', block: 'start' }); }));
   const fill = async (d, upto) => {
     const x = res[+d.dataset.k], box = d.querySelector('.find-list');
     const ann = await loadAnnotated(x.book.id);
@@ -2080,21 +2197,37 @@ async function renderFind(rawObj, rawDir, renderToken) {
     if (en) await prepareEnCaptions(x.book.id);
     if (renderToken !== State._renderToken) return;
     const chs = new Map(ann.chapters.map(c => [c.id, { label: c.label, by: new Map(c.sentences.map((s, n) => [String(typeof s.i === 'number' ? s.i : n), s])) }]));
-    box.innerHTML = x.refs.slice(0, upto).map(ref => {
-      const cut = ref.lastIndexOf('/'), ch = ref.slice(0, cut), i = ref.slice(cut + 1), c = chs.get(ch), s = c && c.by.get(i);
-      if (!s) return '';
+    const rows = rankRefs(x.refs.map(ref => {
+      const cut = ref.lastIndexOf('/'), ch = ref.slice(0, cut), i = ref.slice(cut + 1), c = chs.get(ch);
+      return { ref, ch, i, c, s: c && c.by.get(i) };
+    }).filter(r => r.s), obj, dir);
+    d.dataset.upto = upto;
+    box.innerHTML = rows.slice(0, upto).map(({ ref, ch, i, c, s }) => {
       const cap = en ? State.enCaptions[ref] : null;
       return `<div class="find-item"><div class="asent-orig">${esc(s.orig)}</div>
         ${en ? (cap && cap.en ? `<div class="asent-en">${esc(cap.en)}</div>` : '') : `<div class="asent-bai">${esc(s.bai)}</div>`}
+        ${isUnsure(s) ? `<div class="find-unsure">${en ? 'Modern rendering still being checked.' : '白话仍待核对，请以原文为准。'}</div>` : ''}
         ${s.note ? `<div class="find-collation">${en ? 'Collation: ' : '校记：'}${esc(s.note)}</div>` : ''}
-        <a class="find-src" href="#/read/${x.book.id}/${encodeURIComponent(ch)}/s${i}">${esc(c.label)} · ${en ? 'read in context' : '看上下文'} ›</a></div>`;
+        ${glossHtml(s.gloss) ? `<details class="find-gloss"><summary>${en ? 'Notes (in Chinese)' : '字词解释'}</summary>${glossHtml(s.gloss)}</details>` : ''}
+        <a class="find-src" data-ref="${esc(ref)}" href="#/read/${x.book.id}/${encodeURIComponent(ch)}/s${i}">${esc(c.label)} · ${en ? 'read in context' : '看上下文'} ›</a></div>`;
     }).join('') + (x.refs.length > upto ? `<button class="filter-chip find-more" type="button">${en ? 'Show more' : `继续显示（还有 ${x.refs.length - upto} 条）`}</button>` : '');
     const more = box.querySelector('.find-more'); if (more) more.addEventListener('click', () => fill(d, upto + 40));
     d.dataset.done = '1';
+    box.querySelectorAll('.find-src').forEach(a => a.addEventListener('click', () => {
+      const books = [...qsa('.find-book')];
+      State._findBack = { hash: location.hash, ref: a.dataset.ref, top: a.getBoundingClientRect().top, open: books.filter(b => b.open).map(b => +b.dataset.k), upto: Object.fromEntries(books.map(b => [b.dataset.k, +b.dataset.upto || 20])) };
+    }));
   };
+  const fills = [];
   qsa('.find-book').forEach(d => {
     d.addEventListener('toggle', () => { if (d.open && !d.dataset.done) fill(d, 20); });
-    if (d.open) fill(d, 20);
+    if (d.open) fills.push(fill(d, back ? back.upto[d.dataset.k] || 20 : 20));
+  });
+  if (back) Promise.all(fills).then(() => {
+    const a = [...qsa('.find-src')].find(n => n.dataset.ref === back.ref);
+    if (!a || renderToken !== State._renderToken) return;
+    window.scrollTo({ top: window.scrollY + a.getBoundingClientRect().top - back.top, behavior: 'instant' });
+    a.closest('.find-item').classList.add('asent-here');
   });
 }
 

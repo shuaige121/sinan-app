@@ -116,7 +116,7 @@
   },
   "corpus_hash_legacy": "sha256:69bc415c21e6a9ab95203306d8e9209a0ab959330b263d5181da443912597e31",
   "corpus_manifest_semantic": {
-   "bazhai-mingjing.json": "sha256:b1a8e63518e9ca3e7e2b3d30f6622ddeb7f9265075763fa34e55da1ce02f6e28",
+   "bazhai-mingjing.json": "sha256:2ce90f96354472e6b17a041cca8df71d9e1108e6ed01a19bcb632f6792876d5a",
    "boshan-pian.json": "sha256:ebe8fed54ebfb8fd4beac6ff18961a0600542b6110133e9b79a834253739d06d",
    "dili-bianzheng.json": "sha256:5a34feb816330daf59c46dca5fa73cb52dc935b0f52c0ed4e4d80db98816d514",
    "dili-renzi.json": "sha256:3fa58a5dca6e64e2cee295d194681f7ffebf412e16fc1d48c521339e9a0efc78",
@@ -134,13 +134,13 @@
    "tonghua-lu.json": "sha256:a0df6013f2855b6b80d647f774729f6c3526406eca77940392b8df27486d5e9f",
    "xinji-bianfang.json": "sha256:0824c7acec05a3ff7539ae5dd95953f6fb92cb39ede08b5ed45498e3a1f76323",
    "yangzhai-sanyao.json": "sha256:6933b2fc060ed373e2f4ee746c5edab2eacab52b280f6ec63455a6c3991373a7",
-   "yangzhai-shishu.json": "sha256:2529b92eb4fa379579b48e5852aa9fa3ca0833112b042344be98e8d8083bf658",
+   "yangzhai-shishu.json": "sha256:db6be2ebc8c4895f7a53f2c6ae413b5ecfb788cd227e61e7818d1294a5209daf",
    "yilong-jing.json": "sha256:57daca9c83b6141cbd325c2c7caa23780edfaa07e614ec879836aeb0dab5e944",
    "yuanhai-ziping.json": "sha256:bc47138c7b462c554bc59edf0c880a3b1a1d225c8781216ea6d015ff59309921",
    "zangshu.json": "sha256:de7d7da50afadcb92b7ddadaf1cfbb0df827ad7a1ff37d3e3fa7b26453fdf6a5",
    "ziping-zhenquan.json": "sha256:d8ec696f542b5aca3409dded2a03dbb158e7369be903a50867e2bd5b401e3225"
   },
-  "corpus_hash_semantic": "sha256:2124229af3454b0b2b5b86c526dac6289aefae92fa5d24192dfadc58f9632066",
+  "corpus_hash_semantic": "sha256:85bda1552e2cc28977c77c3c09411f9d21297bd3af225ab2576113a7ba25cbde",
   "provenance_note": "语义 hash = canonical JSON of [{book,ch,i,NFC(orig)}] 的 sha256；只绑原文，注释层(bai/gloss)编辑不影响。verify: provenance_tool.py verify。旧整文件 hash 存于 *_legacy 仅作存档。"
  },
  "rules": [

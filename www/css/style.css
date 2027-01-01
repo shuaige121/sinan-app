@@ -1590,7 +1590,7 @@ input[type=radio], input[type=checkbox] { accent-color: var(--gold); }
 /* 模拟朝向滑杆：无指南针环境（桌面等）2.4s 收不到方向事件才浮现 */
 #sim-row {
   display: none; position: absolute; left: 50%; z-index: 8; pointer-events: auto;
-  bottom: 108px; transform: translateX(-50%);
+  bottom: calc(var(--kanyu-ctrl-h, 90px) + 16px); transform: translateX(-50%);
   width: min(94vw, 480px); align-items: center; gap: 10px;
   background: rgba(20, 18, 14, .82); border: var(--hairline) solid var(--border-soft);
   border-radius: var(--radius-pill); padding: 7px 14px; backdrop-filter: blur(3px);
@@ -1614,7 +1614,7 @@ input[type=radio], input[type=checkbox] { accent-color: var(--gold); }
    改为底部横向滚动条：贴控制条之上、居中、单行横滑，整条落在罗盘下缘之下，绝不压盘。 */
 #yangzhai-toolbar {
   position: absolute; left: 50%; transform: translateX(-50%);
-  bottom: calc(env(safe-area-inset-bottom) + 66px);   /* 叠在控制条（bottom:10·约54px高）之上 */
+  bottom: calc(var(--kanyu-ctrl-h, 90px) + 16px);   /* 叠在控制条之上，控制条可能折成两行 */
   width: min(94vw, 480px); z-index: 7; pointer-events: auto;
   display: none; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 6px;
   overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
@@ -2622,7 +2622,7 @@ input[type=radio], input[type=checkbox] { accent-color: var(--gold); }
 
 /* 黄历人话摘要行（宜/忌之上·小白第一眼）：字号略大于宜忌行(14px)；单行以守今日页常驻高度预算 */
 .yj-plain { font-size: 14.5px; line-height: 1.35; color: var(--paper); margin: 5px 0 0; letter-spacing: .005em;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  text-wrap: pretty; }
 .yj-plain[hidden] { display: none; }
 .yj-plain b { color: var(--gold-soft); font-weight: 700; }
 
@@ -2713,7 +2713,7 @@ html[lang="en"] .ch-sc-ke {
 /* ===== 分享卡生成器（share-card.js） ===== */
 /* 卡角落分享小钮：墨底金字胶囊，绝对定位于卡右上角 */
 #today-almanac-card, #bazi-pillars-card { position: relative; }
-#today-almanac-card > #today-shengxiao { margin-right: 66px; }   /* 让位角落分享钮，不与「属X年」相压 */
+#today-almanac-card > #today-shengxiao { margin-right: 96px; }   /* 让位角落分享钮，不与「属X年」相压 */
 .share-corner-btn {
   position: absolute; top: 10px; right: 10px; z-index: 2;
   min-height: 30px; padding: 4px 12px;
@@ -2850,3 +2850,23 @@ html[lang="en"] .ch-sc-ke {
 }
 /* EN 模式：外层折叠摊平，避免与 renderVerdictEN 自带的「原文（中文）」折叠叠成两层。 */
 .bazi-master-fold.is-flat > summary { display: none; }
+
+/* ===== 用户走查后的修正（2027-01-02）===== */
+/* 说明卡展开后盖住罗盘，能读全；收起后罗盘照旧露全 */
+#kanyu-top.reading { z-index: 12; max-height: calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom) - var(--kanyu-top-offset) - var(--kanyu-ctrl-h, 90px) - 30px); }
+#kanyu-top.reading #kanyu-read { background: #1a1814; }
+#dial-tap-hint {
+  position: absolute; left: 50%; top: calc(50% + min(41vw, 170px) + 24px); transform: translateX(-50%);
+  z-index: 7; pointer-events: none; white-space: nowrap; padding: 5px 13px; border-radius: 999px;
+  background: rgba(20, 18, 14, .86); border: 1px solid var(--border-soft); color: var(--gold-soft); font-size: 12.5px;
+}
+#dial-tap-hint[hidden], #page-kanyu.hud-collapsed #dial-tap-hint, #page-kanyu.dial-flipped #dial-tap-hint,
+#page-kanyu.yz-open #dial-tap-hint, #page-kanyu.fp-wizard-active #dial-tap-hint { display: none; }
+.short-only { display: none; }
+@media (max-height: 740px) { #dial-tap-hint { display: none; } .short-only { display: inline; } }
+@media (max-width: 480px) {
+  #today-almanac-card > #today-shengxiao { float: none !important; margin: 0 0 0 6px; }
+  #today-almanac-card > .share-corner-btn { position: static; float: right; margin: 0 0 4px 8px; }   /* 窄屏排进行内，日期自己绕开，不再压住字 */
+}
+
+#tour-skip[hidden] { display: none; }

@@ -70,6 +70,7 @@
     if (isSentence(t)) {
       return base + '/#/read/' + t.book + '/' + encodeURIComponent(t.ch) + '/s' + t.i;
     }
+    if (t.book && t.ch != null) return base + '/#/read/' + t.book + '/' + encodeURIComponent(t.ch) + (t.q ? '/q-' + encodeURIComponent(t.q) : '');
     return base + '/#/book/' + t.book;
   }
   // 供外部（app.js 罗盘原句卡「读上下文」）异步设锚点 href，走同源 /dian/。
@@ -133,7 +134,9 @@
   function renderBook(b, base, t) {
     var linkHref = deepLink(base, t);
     var meta = [b.dynasty, b.author].filter(Boolean).join(' · ');
-    var desc = b.statusNote || b.authorNote || b.subtitle || '';
+    // statusNote 是编目维护备注，不给读者看
+    var desc = b.authorNote || b.subtitle || (b.sourceName ? L('cite.base_text') + b.sourceName : '');
+    if (t.chLabel) meta = [meta, t.chLabel].filter(Boolean).join(' · ');
     body.innerHTML =
       '<div class="cite-seal-row"><span class="cite-seal">阁</span>'
       + '<span class="cite-src-head">' + esc('《' + b.title + '》') + '</span></div>'

@@ -310,7 +310,7 @@
     { key: 's3', target: () => document.querySelector('.tabbar button[data-tab="bazi"]') },
     { key: 's4', target: null }
   ];
-  let tourOpen = false, tourIdx = -1;
+  let tourOpen = false, tourIdx = -1, tourLen = TOUR_SCREENS.length;
 
   function tourSetLine(el, key) {
     if (!el) return;
@@ -345,7 +345,7 @@
   function showTourScreen(i, instant) {
     if (!tourOpen) return;
     if (i < 0) i = 0;
-    if (i >= TOUR_SCREENS.length) { endTour(true); return; }
+    if (i >= tourLen) { endTour(true); return; }
     const s = TOUR_SCREENS[i];
     const body = $('tour-body');
     const paint = () => {
@@ -357,7 +357,7 @@
       const dots = $('tour-dots');
       if (dots) for (let k = 0; k < dots.children.length; k++) dots.children[k].classList.toggle('on', k === i);
       const next = $('tour-next');
-      if (next) next.textContent = tt(i === TOUR_SCREENS.length - 1 ? 'tour.done' : 'tour.next');
+      if (next) next.textContent = tt(i === tourLen - 1 ? 'tour.done' : 'tour.next');
       layoutTour(s);
       if (body) body.classList.remove('swap');
     };
@@ -372,16 +372,18 @@
     else if (e.key === 'ArrowLeft') { e.preventDefault(); showTourScreen(tourIdx - 1); }
   }
 
-  function startTour() {
+  function startTour(firstOnly) {
     const root = $('tour');
     if (!root || tourOpen) return;
+    tourLen = firstOnly ? 1 : TOUR_SCREENS.length;
     tourOpen = true; tourIdx = -1;
     const dots = $('tour-dots');
     if (dots && dots.children.length !== TOUR_SCREENS.length) {
       dots.innerHTML = '';
       TOUR_SCREENS.forEach(() => { const d = document.createElement('i'); d.className = 'tour-dot'; dots.appendChild(d); });
     }
-    const skip = $('tour-skip'); if (skip) skip.textContent = tt('tour.skip');
+    if (dots) dots.style.visibility = firstOnly ? 'hidden' : '';
+    const skip = $('tour-skip'); if (skip) { skip.textContent = tt('tour.skip'); skip.hidden = !!firstOnly; }
     root.hidden = false; root.setAttribute('aria-hidden', 'false');
     requestAnimationFrame(() => root.classList.add('shown'));
     showTourScreen(0, true);
@@ -408,7 +410,7 @@
     const today = document.getElementById('page-today');
     if (!today || !today.classList.contains('active')) return;
     if (document.querySelector('.cite-backdrop.shown')) return;
-    startTour();
+    startTour(true);
   }
   function replayTour() { if (!tourOpen) startTour(); }
   window._replayTour = replayTour;  // 供验证脚本/手动重放
@@ -674,7 +676,10 @@
     const frame = $('shuge-frame');
     if (!frame || !hash) return;
     try {
-      if (frame.contentWindow && frame.contentWindow.location) { frame.contentWindow.location.hash = hash; return; }
+      if (frame.contentWindow && frame.contentWindow.location) {
+        const loc = frame.contentWindow.location;
+        loc.replace(loc.pathname + loc.search + hash); return;
+      }
     } catch (e) { /* 跨源无权访问：退回换 src */ }
     shugeBaseP().then(base => { frame.src = shugeRoot(base) + hash; });
   }
@@ -692,6 +697,7 @@
     if (hash.length < 2) return;                        // 空 hash（尚未就绪）：放行默认
     e.preventDefault();
     if (window.CitePop && window.CitePop.closeCite) window.CitePop.closeCite();
+    askdirClose(); hideQuoteOverlay();   // 从方位档案、原句卡点进古籍：弹层一起收，别盖在书上
     openInShugeHash(hash);
   }, true);
 
@@ -899,12 +905,12 @@
       + '<span style="font-size:11px;color:var(--paper-dim)">此方位宜静不宜动土（《协纪辨方书》）</span></span></div>'
       + '<div class="ly-item ly-suipo"><span>🔶</span><span>'
       + `<b>岁破在${C.LY_BRANCHES[(ly.zhi.idx + 6) % 12]}·${ly.suipo.gong}宫·${ly.suipo.dir}</b>（太岁对冲）</span></div>`
-      + '<p class="ly-src">出处：<span class="cite-chip" data-cite="xinji-bianfang" role="button" tabindex="0">《钦定协纪辨方书》</span>卷三·论太岁（清乾隆四年重修，何国宗、梅瑴成编纂）；二十四山15°支位</p>'
+      + '<p class="ly-src">出处：<span class="cite-chip" data-cite="xieji-suisha" role="button" tabindex="0">《钦定协纪辨方书》</span>卷三·论太岁（清乾隆四年重修，何国宗、梅瑴成编纂）；二十四山15°支位</p>'
       + `<p class="ly-section-title">三煞（${ly.sansha.map(s => s.name).join('·')}三山·${ssDir}）</p>`
       + '<div class="ly-item ly-sansha"><span>⚠️</span><span>'
       + `<b>三煞方位：${ssTxt}</b><br>`
       + '<span style="font-size:11px;color:var(--paper-dim)">三煞方不可坐向，修造须避（《协纪辨方书》）</span></span></div>'
-      + '<p class="ly-src">出处：<span class="cite-chip" data-cite="xinji-bianfang" role="button" tabindex="0">《钦定协纪辨方书》</span>卷三（劫煞/灾煞/岁煞，15°三山，乾隆四年重修，何国宗、梅瑴成）</p>'
+      + '<p class="ly-src">出处：<span class="cite-chip" data-cite="xieji-suisha" role="button" tabindex="0">《钦定协纪辨方书》</span>卷三（劫煞/灾煞/岁煞，15°三山，乾隆四年重修，何国宗、梅瑴成）</p>'
       + (ly.wuhuang
         ? '<p class="ly-section-title">年五黄方</p>'
           + '<div class="ly-item ly-wuhuang"><span>🔴</span><span>'
@@ -1188,7 +1194,8 @@
   function renderYiJiDerive(term, isJi) {
     const d = _almanacDerive, panel = $('yj-derive');
     if (!panel || !d) return;
-    const chip = '<span class="cite-chip" data-cite="xinji-bianfang" role="button" tabindex="0">《协纪辨方书》</span>';
+    const chipTo = (key, label) => `<span class="cite-chip" data-cite="${key}" role="button" tabindex="0">《协纪辨方书》${label}</span>`;
+    const chip = chipTo('xieji-jianchu', '卷四');
     const posName = (d.pos >= 0 ? ZHIXING_ORDER[d.pos] : '') || d.zhiXing;
     let h = `<div class="yj-dv-head"><b class="${isJi ? 'kw-ji' : 'kw-yi'}">「${escapeHtml(term)}」</b>`
       + `<span class="dim"> · 今日所${isJi ? '忌' : '宜'}之一，溯其历理</span></div>`;
@@ -1199,10 +1206,11 @@
       h += `<div class="yj-dv-row is-plain"><span class="yj-dv-tag">这是什么</span><span class="yj-dv-body">`
         + `${escapeHtml(entry.plain)}${entry.more ? ` <span class="dim">${escapeHtml(entry.more)}</span>` : ''}</span></div>`;
     }
-    h += '<details class="yj-dv-method"><summary>查看这条宜忌的历法依据</summary>';
+    h += '<details class="yj-dv-method"><summary>查看这条宜忌的历法依据</summary>'
+      + '<p class="yj-dv-foot">这份宜忌清单由历法库按月份、建除和值神的对照表算出，不是从某一部书逐条抄来的。下面是它用到的三项。</p>';
     h += `<div class="yj-dv-row"><span class="yj-dv-tag">${renderTerm('值神')}</span><span class="yj-dv-body">`
       + `今日值神 <b>${renderTerm(d.zhiShen)}</b>${d.zhiShenType ? `（<b>${renderTerm(d.zhiShenType)}</b>日）` : ''}。`
-      + `十二值神逐日轮值，古历据以别宜忌之纲。${chip}</span></div>`;
+      + `十二值神逐日轮值，古历据以别宜忌之纲。${chipTo('xieji-huangdao', '卷七')}</span></div>`;
     h += `<div class="yj-dv-row"><span class="yj-dv-tag">${renderTerm('建除十二神', '建除')}</span><span class="yj-dv-body">`
       + `今日 <b>${renderTerm(d.zhiXing)}</b>日。建除十二神（建·除·满·平·定·执·破·危·成·收·开·闭）循月建递转。${chip}</span></div>`;
     if (d.monthZhi && d.dayZhi && d.pos >= 0) {
@@ -2181,7 +2189,7 @@
     const measured = headingSource === 'sensor';
     const page = $('page-kanyu');
     if (page) page.classList.toggle('heading-unmeasured', !measured);
-    $('compass-face').textContent = tt('kanyu.facing_read', { deg: Math.round(d * 10) / 10, name: r.facing.name, trigram: r.trigram });
+    $('compass-face').textContent = tt('kanyu.facing_read', { deg: Math.round(d * 10) / 10, name: r.facing.name, trigram: r.trigram }) + ' · ' + (isEN() ? gong8(d).key : gong8(d).dir);
     // 没量到就当场说清楚，别把默认值伪装成读数。
     let flag = document.getElementById('compass-unmeasured');
     if (!measured) {
@@ -2493,7 +2501,7 @@
       else if (q && q.note) s = en ? (star + ' · best left dormant') : q.note; // 凶星：EN 短式（宜伏），zh 九星配属注
       else s = en ? (star + ' · ' + (lucky ? 'auspicious sector' : 'best left dormant')) : (star + ' · ' + (lucky ? '四吉方' : '四凶方 · 宜伏'));
     }
-    if (!s) s = en ? (r.facing.name + ' Mountain · ' + elEN(r.facing.el)) : (r.facing.name + '山 · 此向属' + r.facing.el); // 末位兜底
+    if (!s) s = en ? (r.facing.name + ' Mountain · ' + elEN(r.facing.el)) : (r.facing.name + '向 · 五行属' + r.facing.el); // 末位兜底
     return s;
   }
   function teaserClip(s, n) {
@@ -3205,8 +3213,8 @@
     const rows = [
       ['二十四山向环', '罗盘定向说明', null, ''],
       ['游年八星环', '《八宅明镜》', 'bazhai-dayouniange', ''],
-      ['流年方位弧', '《协纪辨方书》卷三', 'xinji-bianfang', ''],
-      ['宜忌 · 吉神', '历法库 lunar-javascript 推算', null, ''],
+      ['流年方位弧', '《协纪辨方书》卷三', 'xieji-suisha', ''],
+      ['宜忌 · 吉神', '开源历法库推算', null, ''],
       ['时辰 · 月建游标', '传统干支纪时', null, ''],
     ];
     let h = '<button class="db-close" type="button" aria-label="翻回盘面">✕</button>';
@@ -3329,11 +3337,13 @@
     const deg = fmtDeg(r.facing.center - 7.5) + '°–' + fmtDeg(r.facing.center + 7.5) + '°';
     const elHex = C.EL_HEX[r.facing.el] || 'var(--paper)';
     return '<div class="askdir-headrow">'
-      + '<span class="askdir-mtn">' + renderTerm(r.facing.name) + (en ? ' Mtn' : '山') + '</span>'
+      + '<span class="askdir-mtn">' + renderTerm(r.facing.name) + (en ? ' sector' : '方') + '</span>'
       + '<span class="askdir-deg">' + deg + '</span></div>'
       + '<div class="askdir-palace">' + escapeHtml(t.symbol || '') + ' ' + renderTerm(r.trigram) + (en ? ' Palace' : '宫')
       + ' · <span style="color:' + elHex + '">' + (en ? 'palace phase ' + elEN(r.facing.el) : '宫位五行 ' + r.facing.el) + '</span></div>'
-      + '<div class="askdir-zx">' + escapeHtml(r.zuoXiang) + '</div>';
+      // 行话：坐乾朝巽叫「乾山巽向」，不能叫「巽山」
+      + '<div class="askdir-zx">' + escapeHtml(en ? 'Facing this way: ' + r.sitting.name + '山' + r.facing.name + '向 · backing onto it: ' + r.facing.name + '山' + r.sitting.name + '向'
+        : '朝这边是' + r.sitting.name + '山' + r.facing.name + '向，坐这边是' + r.facing.name + '山' + r.sitting.name + '向') + '</div>';
   }
   // 排盘态：该宫游年星（吉金/凶墨青）+ 双声部行（复用契合行渲染，含宫五行 vs 喜用忌神）
   function askdirFitHtml(r, en) {
@@ -3390,10 +3400,9 @@
     const r = C.directionReading(C.norm(bearing));
     const seal = $('askdir-seal'); if (seal) seal.textContent = en ? 'Sector Dossier' : '方位档案';
     sheet.setAttribute('aria-label', en ? 'Sector dossier' : '方位档案');
-    const title = $('askdir-title'); if (title) title.innerHTML = renderTerm(r.facing.name) + (en ? ' Mtn' : '山');
-    body.innerHTML = askdirHeaderHtml(r, en) + askdirFitHtml(r, en)
-      + '<div id="askdir-g2">' + askdirG2Head(askdirYearGZ(), en) + '<p class="askdir-note">' + (en ? 'Checking almanac…' : '查历书中…') + '</p></div>'
-      + '<div id="askdir-find"></div>';
+    const title = $('askdir-title'); if (title) title.innerHTML = renderTerm(r.facing.name) + (en ? ' sector · ' + gong8(bearing).key : '方 · ' + gong8(bearing).dir);
+    body.innerHTML = askdirHeaderHtml(r, en) + '<div id="askdir-find"></div>' + askdirFitHtml(r, en)
+      + '<div id="askdir-g2">' + askdirG2Head(askdirYearGZ(), en) + '<p class="askdir-note">' + (en ? 'Checking almanac…' : '查历书中…') + '</p></div>';
     askdirFindLinks([r.facing.name, r.trigram], en, function (html) {
       const box = $('askdir-find'); if (tk === askdirToken && box) box.innerHTML = html;
     });
@@ -3417,15 +3426,34 @@
   }
   // 长按环带 0.8s → 弹方位档案。捕获相位挂 #page-kanyu：罗盘 canvas pointer-events:none，拖动透传地图；
   // 静止长按不触发地图平移，移动>阈值即取消（拖动地图不触发）；盘心翻面区（<天池半径）与控件目标一律不认。
+  function markDialTapSeen() {
+    const h = $('dial-tap-hint'); if (h) h.hidden = true;
+    try { localStorage.setItem('dial-tap-seen', '1'); } catch (e) { /* 私密模式忽略 */ }
+  }
+  // 底部控制条按钮会折成两行，叠在它上面的几条要按实际高度让位
+  function wireCtrlHeight() {
+    const page = $('page-kanyu'), ctrl = $('kanyu-ctrl'); if (!page || !ctrl) return;
+    const set = () => { if (ctrl.offsetHeight) page.style.setProperty('--kanyu-ctrl-h', ctrl.offsetHeight + 'px'); };
+    set();
+    if (window.ResizeObserver) new ResizeObserver(set).observe(ctrl); else window.addEventListener('resize', set);
+  }
   function wireDirArchiveLongPress() {
+    wireCtrlHeight();
+    try { const h = $('dial-tap-hint'); if (h) h.hidden = localStorage.getItem('dial-tap-seen') === '1'; } catch (e) { /* 忽略 */ }
     if (askdirWired) return;
     const page = $('page-kanyu'); if (!page) return;
     askdirWired = true;
     let timer = null, sx = 0, sy = 0, pending = 0;
+    // 点一下就开：长按没人发现得了。正在往图上摆床门灶时，点按留给摆放用。
+    function onUp() {
+      const tap = !!timer && !page.classList.contains('yz-open') && !page.classList.contains('fp-wizard-active');
+      clear();
+      if (tap) { markDialTapSeen(); askdirOpen(pending); }
+    }
     function clear() {
       if (timer) { clearTimeout(timer); timer = null; }
       document.removeEventListener('pointermove', onMove, true);
-      document.removeEventListener('pointerup', clear, true);
+      document.removeEventListener('pointerup', onUp, true);
       document.removeEventListener('pointercancel', clear, true);
     }
     function onMove(e) { if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) clear(); }
@@ -3446,10 +3474,10 @@
       timer = setTimeout(function () {
         timer = null;
         try { if (navigator.vibrate) navigator.vibrate(18); } catch (_) {}
-        askdirOpen(pending);
+        markDialTapSeen(); askdirOpen(pending);
       }, 800);
       document.addEventListener('pointermove', onMove, true);
-      document.addEventListener('pointerup', clear, true);
+      document.addEventListener('pointerup', onUp, true);
       document.addEventListener('pointercancel', clear, true);
     }, true);
   }
@@ -3807,7 +3835,7 @@
       }
     });
     $('kanyu-expand').addEventListener('click', () => {
-      $('kanyu-read').classList.toggle('expanded'); // 详读展开：#kanyu-top 统一滚动，无需再重定位原句卡
+      $('kanyu-top').classList.toggle('reading', $('kanyu-read').classList.toggle('expanded')); // 详读展开：#kanyu-top 统一滚动，无需再重定位原句卡
       // HUD 展开 → 地支棋盘连线闪现 2.5s（常态盘面不留线，守克制）
       if ($('kanyu-read').classList.contains('expanded') && window._dizhiFlashLines) window._dizhiFlashLines('hud');
     });
@@ -4754,7 +4782,7 @@
     function showShaResult(luChong, chuanXin, bear) {
       if (!shaCt) return;
       const trig = C.trigramAt(bear), mtn = C.mountainAt(bear);
-      let h = `<p class="dim" style="font-size:12px;margin-bottom:10px">门向 ${Math.round(bear)}°（${trig}宫·${mtn.name}山），扫描半径 200 m</p>`;
+      let h = `<p class="dim" style="font-size:12px;margin-bottom:10px">门向 ${Math.round(bear)}°（${trig}宫·${mtn.name}向），扫描半径 200 m</p>`;
       let anyFound = false;
       if (luChong.found) {
         anyFound = true;
@@ -4836,7 +4864,7 @@
     function showSandwaterResult(sandResult, sandMethod, waterRows, jadeBelt, waterLock, mingGuaName, doorBear) {
       if (!swCt) return;
       const trig = C.trigramAt(doorBear), mtn = C.mountainAt(doorBear);
-      let h = `<p class="dim" style="font-size:11px;margin:0 0 8px">门向 ${Math.round(doorBear)}°（${trig}宫·${mtn.name}山）／砂法：${sandMethod}</p>`;
+      let h = `<p class="dim" style="font-size:11px;margin:0 0 8px">门向 ${Math.round(doorBear)}°（${trig}宫·${mtn.name}向）／砂法：${sandMethod}</p>`;
 
       // 砂法四象
       h += `<div class="sw-section"><span class="seal">砂法</span> <span class="dim" style="font-size:12px">${sandResult.score}/${sandResult.maxScore} 护穴</span>`;
@@ -5367,7 +5395,7 @@
         <span><b>岁破在${suipoName}山 ${tsInfo.suipoDeg}°</b>（太岁对冲）<br>
         <span style="font-size:11px;color:var(--paper-dim)">地图已标注橙色扇形</span></span>
       </div>`;
-      h += `<p class="ly-src">出处：<span class="cite-chip" data-cite="xinji-bianfang" role="button" tabindex="0">《钦定协纪辨方书》</span>卷三·论太岁（清乾隆四年重修，何国宗、梅瑴成编纂）；二十四山15°支位</p>`;
+      h += `<p class="ly-src">出处：<span class="cite-chip" data-cite="xieji-suisha" role="button" tabindex="0">《钦定协纪辨方书》</span>卷三·论太岁（清乾隆四年重修，何国宗、梅瑴成编纂）；二十四山15°支位</p>`;
 
       // 三煞
       h += `<p class="ly-section-title">三煞（${sansha.map(m=>m.name).join('·')}三山）</p>`;
@@ -5377,7 +5405,7 @@
         <span><b>三煞方位：${ssNames}</b><br>
         <span style="font-size:11px;color:var(--paper-dim)">地图已标注红色扇形；三煞方不可坐向，修造须避（《协纪辨方书》）</span></span>
       </div>`;
-      h += `<p class="ly-src">出处：<span class="cite-chip" data-cite="xinji-bianfang" role="button" tabindex="0">《钦定协纪辨方书》</span>卷三（劫煞/灾煞/岁煞，15°三山，乾隆四年重修，何国宗、梅瑴成）；三煞三山以15°支位显示</p>`;
+      h += `<p class="ly-src">出处：<span class="cite-chip" data-cite="xieji-suisha" role="button" tabindex="0">《钦定协纪辨方书》</span>卷三（劫煞/灾煞/岁煞，15°三山，乾隆四年重修，何国宗、梅瑴成）；三煞三山以15°支位显示</p>`;
 
       // 年紫白凶方提示（五黄/二黑）
       let wuhuangDir = '', erbeiDir = '';
@@ -5588,7 +5616,7 @@
           : compassFallback
             ? '罗盘磁北 · 误差±2°–5°'
             : 'WGS-84 真北 · 卫星楼顶对齐读出，不依赖罗盘';
-        $('lock-zuoxiang').innerHTML = '<b>坐' + sMtn31.n + '山&nbsp;向' + fMtn31.n + '山</b>'
+        $('lock-zuoxiang').innerHTML = '<b>' + sMtn31.n + '山' + fMtn31.n + '向</b>'
           + jiXiangLbl31
           + '<span class="dim" style="font-size:11px;display:block;margin-top:2px">'
           + compassNote + '</span>';
@@ -5815,7 +5843,7 @@
       const c = ls.anchor || {};
       const mtn = window._fpLockMtn;
       const zx = (mtn && mtn.sit && mtn.face)
-        ? '坐<b>' + mtn.sit + '</b>山 · 向<b>' + mtn.face + '</b>山'
+        ? '<b>' + mtn.sit + '</b>山<b>' + mtn.face + '</b>向'
         : '向 <b>' + face + '°</b> · 坐 ' + bear + '°';
       const lat = (c.lat != null) ? c.lat.toFixed(5) : '—';
       const lng = (c.lng != null) ? c.lng.toFixed(5) : '—';
@@ -6681,6 +6709,16 @@
         cityInput.value = cityInputLabel(match, cities);
       }
     }
+    // 全境经度差不到 1 度（太阳时差不到 4 分钟）时，补一个「全境」选项，经度取各城市的平均值
+    function withWholeCountry(country) {
+      const regions = country.s || [];
+      if (!regions.length || regions.some(r => r[0] === 'ALL')) return country;
+      const lons = regions.flatMap(r => (r[3] || []).map(c => +c[3])).filter(Number.isFinite);
+      if (!lons.length || Math.max(...lons) - Math.min(...lons) > 1) return country;
+      const row = birthCountries.find(c => c[0] === country.c) || [country.c, country.c, country.c];
+      const mid = Math.round(lons.reduce((a, b) => a + b, 0) / lons.length * 1e4) / 1e4;
+      return Object.assign({}, country, { s: [['ALL', 'Entire country / region', '全境', [['c-' + country.c, row[1], row[2] || row[1], mid]]]].concat(regions) });
+    }
     async function fillBirthRegions(countryCode, selectedRegion, selectedCity) {
       const token = ++birthPlaceToken;
       clearBirthRegions();
@@ -6689,9 +6727,9 @@
       try {
         const country = await birthPlaceApi.loadCountry(countryCode);
         if (token !== birthPlaceToken || countrySel.value !== countryCode) return;
-        activeBirthCountry = country;
-        const saved = findSavedBirthPlace(country, selectedRegion, selectedCity);
-        const regions = regionsForCountry(country);
+        activeBirthCountry = withWholeCountry(country);
+        const saved = findSavedBirthPlace(activeBirthCountry, selectedRegion, selectedCity);
+        const regions = regionsForCountry(activeBirthCountry);
         regionSel.innerHTML = `<option value="">${isEN() ? 'Select state / province' : '选择州/省'}</option>`;
         regions.forEach(region => regionSel.add(new Option(regionLabel(region), region[0])));
         fillPlaceList(regionList, regions, regionLabel);
@@ -6701,10 +6739,12 @@
           regionSel.value = saved.region[0];
           regionInput.value = regionLabel(saved.region);
           fillBirthCities(saved.region[0], saved.city && saved.city[0]);
-        } else if (regions.length === 1) {
+        } else if (regions.length === 1 || regions[0][0] === 'ALL') {
           regionSel.value = regions[0][0];
           regionInput.value = regionLabel(regions[0]);
-          fillBirthCities(regions[0][0], selectedCity);
+          const only = (regions[0][3] || []).length === 1 ? regions[0][3][0] : null;
+          fillBirthCities(regions[0][0], selectedCity || (only && only[0]));
+          if (only) setBirthCity(only);
         }
       } catch (error) {
         if (token !== birthPlaceToken) return;
@@ -6729,8 +6769,8 @@
       countryInput.value = countryLabel(country);
       if (countrySel.value === country[0] && activeBirthCountry) return;
       countrySel.value = country[0];
-      await fillBirthRegions(country[0], '', '');
       setBirthPlace(null);
+      await fillBirthRegions(country[0], '', '');
     }
     function chooseBirthRegion(value) {
       const region = regionsForCountry(activeBirthCountry).find(row => matchesPlace(value, row));
@@ -7181,6 +7221,8 @@
   function renderGujiCard(input) {
     const box = $('bazi-guji');
     if (!box || !window.RuleKit || !window.ChartFacts) return;
+    const toGuji = $('bazi-to-guji');
+    if (toGuji) { toGuji.hidden = true; toGuji.onclick = () => box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     box.style.display = 'none';
     box.innerHTML = '';
     const eff = C.solarAdjustInput(input); // 真太阳时：以重排后的盘喂 ChartFacts/规则（幂等，flag 已清，ChartFacts 内 computeBazi 不再二次换算）
@@ -7249,6 +7291,7 @@
       html += `<p class="gjl-foot">${enG ? 'A cultural interpretation, not a scientific diagnosis or a promise of outcomes.' : '这是传统文化视角，不是科学诊断，也不代表现实结果。'}</p>`;
       box.innerHTML = html;
       box.style.display = '';
+      if (toGuji) toGuji.hidden = false;
     }).catch(() => { /* 静默降级：不显卡、不报错 */ });
   }
 
@@ -7402,7 +7445,7 @@
       + `<span class="dim">${escapeHtml(alm.solarText)}</span></div>`
       + `<p class="bday-phrase">${sentence}</p>`
       + `<p class="bday-meta">${meta}</p>`
-      + '<div class="bday-foot"><span>宜忌由历法库 lunar-javascript 推算；卦象按梅花易数由出生时间排出（今人方法）</span>'
+      + '<div class="bday-foot"><span>宜忌由开源历法库推算；卦象按梅花易数由出生时间排出（今人方法）</span>'
       + '<span class="bday-share">长按可保存这张卡</span></div>'
       + '</div>';
   }

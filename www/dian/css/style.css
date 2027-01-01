@@ -49,8 +49,9 @@ body {
   min-height: 100vh;
   -webkit-tap-highlight-color: transparent;
   transition: background 0.3s, color 0.3s;
-  /* 与 html 一并收掉整页横向滚动（离屏抽屉/竖排容器）；仅锁 x 轴，纵向滚动与 window.scrollY 不受影响 */
-  overflow-x: hidden;
+  /* 收掉整页横向滚动（离屏抽屉/竖排容器）。必须用 clip：写成 hidden 时 body 自己会变成一个滚动容器，
+     吞掉滚轮和触摸，吸顶的工具条也跟着失效。 */
+  overflow-x: clip;
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -627,7 +628,7 @@ mark { background: #fff176; color: inherit; padding: 0 1px; border-radius: 2px; 
 .bai-hint { font-size: .72em; opacity: .55; }
 .asent { margin: 0 0 1.15em; }
 .asent-orig { font-size: 1.04em; line-height: 1.95; }
-.asent-orig .asent-more { font-size: .62em; border: 1px solid currentColor; border-radius: 4px; padding: 0 .35em; margin-left: .5em; opacity: .55; cursor: pointer; vertical-align: middle; }
+.asent-orig .asent-more { font-size: .68em; border: 1px solid currentColor; border-radius: 4px; padding: .1em .5em; margin-left: .5em; opacity: .8; cursor: pointer; vertical-align: middle; }
 .asent-orig .asent-more:hover { opacity: 1; }
 .asent.is-title .asent-orig { font-weight: 600; }
 .asent.is-modern { padding: .55em .75em; border: 1px dashed currentColor; border-radius: 6px; }
@@ -759,7 +760,6 @@ html.embedded body {
   background:
     radial-gradient(110% 58% at 50% -5%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 62%),
     linear-gradient(180deg, color-mix(in srgb, var(--bg) 92%, #100d08), var(--bg));
-  overscroll-behavior-y: contain;
 }
 html.embedded body::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
@@ -1195,3 +1195,35 @@ button.drawer-item:focus-visible { outline: 2px solid var(--accent); outline-off
 .find-collation { margin-top: .35em; font-size: .8rem; line-height: 1.7; opacity: .8; }
 .find-src { display: inline-block; margin-top: .35em; padding: .3em 0; font-size: .8rem; }
 .find-more { margin: 0 0 1.2rem; }
+
+/* ─── 用户走查后的修正（2027-01-02）─── */
+/* 书目卡是浅色纸面，夜间模式的浅字压在上面看不见 */
+.book-detail-header .book-detail-title { color: #2c2016; }
+.book-detail-header .book-detail-subtitle { color: #5d4b38; }
+[data-theme="night"] .book-nav-bar .back-btn { color: #d9c79a; }
+input[type="search"]::-webkit-search-cancel-button { display: none; }
+.asent { scroll-margin-top: 110px; }
+.asent.asent-here, .passage-block.asent-here { background: color-mix(in srgb, #e0a637 16%, transparent); box-shadow: 0 0 0 6px color-mix(in srgb, #e0a637 16%, transparent); border-radius: 6px; }
+.cite-copy { margin-top: .5rem; padding: 6px 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--tag-bg); color: var(--text); font-size: .78rem; }
+.find-hint-btn { display: block; width: 100%; margin: .2rem 0 .9rem; padding: .8rem 1rem; text-align: left; border: 1px solid var(--accent-light); border-radius: 10px; background: var(--bg-card); color: var(--text); font-size: .92rem; }
+.ft-rest > summary { padding: .5rem .2rem; cursor: pointer; font-size: .8rem; color: var(--text-muted); }
+#shelf-results:has(> .empty-why) { min-height: 0; }
+#shelf-results > .empty-why { margin: .2rem 0 .8rem; font-size: .86rem; color: var(--text-muted); }
+.en-note { margin: .6rem 1rem .9rem; font-size: .9rem; line-height: 1.6; color: var(--text); }
+.en-note a { color: var(--accent-light); text-decoration: underline; }
+
+/* 查原句结果页 */
+.find-show { position: sticky; bottom: .6rem; display: block; width: 100%; margin: .8rem 0 .2rem; padding: .75rem 1rem; border-radius: 10px; background: var(--accent); color: #fff; font-size: .95rem; box-shadow: 0 4px 14px var(--shadow); }
+.find-jump { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 .9rem; }
+.find-book { scroll-margin-top: .5rem; }
+.find-unsure { margin-top: .35rem; font-size: .82rem; color: var(--accent-light); }
+.find-gloss { margin-top: .4rem; font-size: .84rem; color: var(--text-muted); }
+.find-gloss > summary { cursor: pointer; padding: .2rem 0; }
+.find-gloss .gloss { display: block; margin: .15rem 0; line-height: 1.6; }
+.ft-only { display: flex; align-items: center; gap: .6rem; margin: 0 0 .6rem; font-size: .92rem; color: var(--text); }
+.ft-only button { padding: .3rem .7rem; border: 1px solid var(--border); border-radius: 999px; font-size: .82rem; color: var(--accent-light); }
+.asent-more { white-space: nowrap; display: inline-block; }
+
+/* 夜间阅读页：顶栏的返回键和章名要看得清 */
+[data-theme="night"] .reader-toolbar .back-btn, html.embedded[data-theme="night"][data-view="read"] .reader-toolbar .back-btn { color: #e0c078; opacity: 1; }
+[data-theme="night"] .reader-toolbar .breadcrumb { color: #cdb98d; }
